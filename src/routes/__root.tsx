@@ -172,11 +172,11 @@ export const Route = createRootRoute({
 
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
-      <body className="pb-[env(safe-area-inset-bottom)]">
+      <body className="pb-[env(safe-area-inset-bottom)]" suppressHydrationWarning>
         <SkipLink />
         {children}
         <Scripts />

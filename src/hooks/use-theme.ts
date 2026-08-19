@@ -16,10 +16,14 @@ function applyTheme(theme: Theme) {
 }
 
 export function useTheme() {
-  const [theme, setThemeState] = useState<Theme>(() => {
-    if (typeof window === "undefined") return "light";
-    return (localStorage.getItem(THEME_KEY) as Theme) || "light";
-  });
+  const [theme, setThemeState] = useState<Theme>("light");
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+    const stored = (localStorage.getItem(THEME_KEY) as Theme) || "light";
+    setThemeState(stored);
+  }, []);
 
   const setTheme = useCallback((t: Theme) => {
     setThemeState(t);
@@ -40,5 +44,5 @@ export function useTheme() {
 
   const resolved = theme === "system" ? getSystemTheme() : theme;
 
-  return { theme, resolved, setTheme };
+  return { theme, resolved, setTheme, mounted };
 }
