@@ -48,6 +48,7 @@ async function buildVercelOutput() {
     runtime: "nodejs22.x",
     handler: "index.mjs",
     launcherType: "Nodejs",
+    shouldAddHelpers: true,
     supportsResponseStreaming: true,
   };
   fs.writeFileSync(
@@ -69,15 +70,18 @@ export default async function handler(req, res) {
   try {
     const protocol = req.headers["x-forwarded-proto"] || "https";
     const host = req.headers["x-forwarded-host"] || req.headers.host || "localhost";
-    const fullUrl = new URL(req.url, \`\${protocol}://\${host}\`);
+    const rawUrl = req.url || "/";
+    const fullUrl = new URL(rawUrl, \`\${protocol}://\${host}\`);
 
     const headers = new Headers();
-    for (const [key, value] of Object.entries(req.headers)) {
-      if (value !== undefined) {
-        if (Array.isArray(value)) {
-          for (const v of value) headers.append(key, v);
-        } else {
-          headers.set(key, String(value));
+    if (req.headers) {
+      for (const [key, value] of Object.entries(req.headers)) {
+        if (value !== undefined && value !== null) {
+          if (Array.isArray(value)) {
+            for (const v of value) headers.append(key, String(v));
+          } else {
+            headers.set(key, String(value));
+          }
         }
       }
     }
@@ -91,14 +95,16 @@ export default async function handler(req, res) {
       for await (const chunk of req) {
         chunks.push(chunk);
       }
-      body = Buffer.concat(chunks);
+      if (chunks.length > 0) {
+        body = Buffer.concat(chunks);
+      }
     }
 
     const request = new Request(fullUrl.toString(), {
       method,
       headers,
       body,
-      duplex: "half",
+      duplex: body ? "half" : undefined,
     });
 
     const response = await server.fetch(request);
@@ -122,12 +128,14 @@ export default async function handler(req, res) {
       res.end();
     }
   } catch (err) {
-    console.error("Vercel Function Error:", err);
+    console.error("Vercel Function Handler Error:", err);
     if (!res.headersSent) {
       res.statusCode = 500;
-      res.setHeader("content-type", "text/plain");
+      res.setHeader("content-type", "text/html; charset=utf-8");
+      res.end(\`<!DOCTYPE html><html><body><h1>Internal Server Error</h1><pre>\${err?.stack || err?.message || String(err)}</pre></body></html>\`);
+    } else {
+      res.end();
     }
-    res.end("Internal Server Error: " + (err?.message || String(err)));
   }
 }
 `;
