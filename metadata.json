@@ -1,0 +1,6 @@
+{
+  "name": "Shine Ark Dental",
+  "description": "Modern dentistry clinic web application for Shine Ark Dental in RT Nagar, Bengaluru featuring appointments, services, reviews, and interactive dental guides.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

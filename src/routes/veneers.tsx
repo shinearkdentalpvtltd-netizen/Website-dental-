@@ -1,0 +1,54 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { ServiceDetailPage, serviceJsonLd } from "@/components/ServiceDetailPage";
+
+const DATA = {
+  eyebrow: "Smile transformation",
+  title: "Porcelain Veneers",
+  accent: "designed in 3D.",
+  intro: "Hand-crafted porcelain veneers that look like nature, not a Hollywood prop. We design your smile in 3D, mock it up on your teeth, and only place when you say yes.",
+  priceFrom: "$1,400/tooth",
+  duration: "2 hr",
+  visits: "2 over 2-3 wks",
+  benefits: [
+    { title: "Try before you commit", description: "We mock the design directly onto your teeth (no drilling) so you can see and feel the result first." },
+    { title: "Minimally prepped", description: "We preserve as much natural enamel as possible. In many cases, no shots and no drilling are needed." },
+    { title: "Master ceramist", description: "Every veneer is hand-layered by our dedicated lab artist — never stock-shape, never mass-produced." },
+    { title: "5-year warranty", description: "We back our cosmetic work with a 5-year craftsmanship warranty on chips, cracks, or de-bonding." },
+  ],
+  process: [
+    { step: "1", title: "Smile design consult", description: "We take photos, scans and design your new smile digitally. You approve every detail." },
+    { step: "2", title: "Mock-up try-in", description: "We place a temporary preview of the design on your teeth so you can live with it for a few days." },
+    { step: "3", title: "Prep & temporary", description: "Minimal enamel reshaping, impressions taken, beautiful temporaries placed while your veneers are crafted." },
+    { step: "4", title: "Bond & polish", description: "Veneers cemented permanently — typically a 2-hour appointment. You leave with your new smile." },
+  ],
+  includes: [
+    "Full digital smile design",
+    "Pre-treatment mock-up & photos",
+    "Hand-layered porcelain veneers",
+    "All temporaries and bite adjustments",
+    "Custom night guard (protects your investment)",
+    "5-year craftsmanship warranty",
+  ],
+  faqs: [
+    { q: "How many veneers do I need?", a: "Most smile makeovers use 6, 8, or 10 veneers (the teeth that show when you smile). We'll recommend the minimum needed for a natural look." },
+    { q: "Will they look fake?", a: "Not when done well. We use translucent porcelain and natural layering. The goal is 'you, on your best day' — not 'someone else's teeth'." },
+    { q: "How long do they last?", a: "15-20 years on average with good care. The 5-year warranty covers craftsmanship issues. We replace them only when they wear out, not regularly." },
+    { q: "Will my teeth be damaged?", a: "Veneer prep removes only 0.3-0.5 mm of enamel — about the thickness of a fingernail. With proper bonding, your teeth stay strong and protected." },
+  ],
+};
+
+export const Route = createFileRoute("/veneers")({
+  head: () => ({
+    meta: [
+      { title: "Porcelain Veneers in RT Nagar, Bangalore from ₹1,400/Tooth — Custom Smile Design | Shine Ark Dental" },
+      { name: "description", content: "Hand-crafted porcelain veneers in RT Nagar, Bengaluru. Digital smile design, try-before-you-buy mock-up, minimal prep, from ₹1,400/tooth. 5-year warranty." },
+      { name: "keywords", content: "porcelain veneers Bengaluru, veneers cost Bangalore, cosmetic dentist RT Nagar, smile makeover Bangalore, dental veneers Bengaluru, Lumineers Bangalore, hollywood smile" },
+      { property: "og:title", content: "Porcelain Veneers in RT Nagar, Bangalore from ₹1,400/Tooth | Shine Ark Dental" },
+      { property: "og:description", content: "Smile design that looks like nature, not a Hollywood prop." },
+      { property: "og:url", content: "/veneers" },
+    ],
+    links: [{ rel: "canonical", href: "/veneers" }],
+    scripts: serviceJsonLd({ name: "Porcelain Veneers", description: DATA.intro, url: "/veneers", faqs: DATA.faqs, priceFrom: "1400" }).map((j) => ({ type: "application/ld+json", children: JSON.stringify(j) })),
+  }),
+  component: () => <ServiceDetailPage data={DATA} />,
+});
