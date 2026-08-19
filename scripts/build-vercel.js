@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import esbuild from "esbuild";
 
 async function buildVercelOutput() {
   const root = process.cwd();
@@ -54,37 +55,15 @@ async function buildVercelOutput() {
     JSON.stringify(vcConfig, null, 2),
   );
 
-  // 4. Copy dist/server inside functions folder or write index.mjs
-  // Copy dist/server to functions/index.func/dist/server so it's self-contained
-  const fnDistServer = path.join(functionsDir, "dist", "server");
-  if (fs.existsSync(distServerDir)) {
-    fs.cpSync(distServerDir, fnDistServer, { recursive: true });
-  }
-
-  // Also copy package.json for module resolution
-  const pkgPath = path.join(root, "package.json");
-  if (fs.existsSync(pkgPath)) {
-    const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf-8"));
-    // Keep dependencies in function package.json
-    fs.writeFileSync(
-      path.join(functionsDir, "package.json"),
-      JSON.stringify(
-        {
-          type: "module",
-          dependencies: pkg.dependencies || {},
-        },
-        null,
-        2,
-      ),
-    );
-  }
-
   const serverEntryName = fs.existsSync(path.join(distServerDir, "server.js"))
     ? "server.js"
     : "index.js";
 
-  // Write function entry
-  const fnCode = `import server from "./dist/server/${serverEntryName}";
+  const serverPath = path.resolve(distServerDir, serverEntryName);
+
+  // Temporary entry file for esbuild to bundle
+  const tempEntryPath = path.join(vercelOutputDir, "temp-entry.mjs");
+  const entryCode = `import server from ${JSON.stringify(serverPath)};
 
 export default async function handler(req, res) {
   try {
@@ -106,7 +85,6 @@ export default async function handler(req, res) {
     const method = req.method || "GET";
     const hasBody = method !== "GET" && method !== "HEAD";
     
-    // Read body buffer if needed
     let body = undefined;
     if (hasBody) {
       const chunks = [];
@@ -135,7 +113,9 @@ export default async function handler(req, res) {
       while (true) {
         const { done, value } = await reader.read();
         if (done) break;
-        res.write(value);
+        if (value) {
+          res.write(Buffer.isBuffer(value) ? value : Buffer.from(value));
+        }
       }
       res.end();
     } else {
@@ -147,13 +127,34 @@ export default async function handler(req, res) {
       res.statusCode = 500;
       res.setHeader("content-type", "text/plain");
     }
-    res.end("Internal Server Error");
+    res.end("Internal Server Error: " + (err?.message || String(err)));
   }
 }
 `;
 
-  fs.writeFileSync(path.join(functionsDir, "index.mjs"), fnCode);
-  console.log("Successfully generated .vercel/output for Vercel deployment!");
+  fs.writeFileSync(tempEntryPath, entryCode);
+
+  // Bundle the function entry into a self-contained bundle for Vercel
+  console.log("Bundling Vercel serverless function with esbuild...");
+  await esbuild.build({
+    entryPoints: [tempEntryPath],
+    bundle: true,
+    platform: "node",
+    target: "node22",
+    format: "esm",
+    outfile: path.join(functionsDir, "index.mjs"),
+    banner: {
+      js: `import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);`,
+    },
+    logLevel: "info",
+  });
+
+  // Clean up temporary entry
+  if (fs.existsSync(tempEntryPath)) {
+    fs.unlinkSync(tempEntryPath);
+  }
+
+  console.log("Successfully generated self-contained .vercel/output for Vercel deployment!");
 }
 
 buildVercelOutput().catch((err) => {
