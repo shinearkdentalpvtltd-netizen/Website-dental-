@@ -1,0 +1,1 @@
+import{j as o,al as n}from"./main-CxPXacKG.js";const e=()=>o.jsxDEV(n,{},void 0,!1,{fileName:"/app/applet/src/routes/blog.$slug.tsx?tsr-split=notFoundComponent",lineNumber:2,columnNumber:38},void 0);export{e as notFoundComponent};

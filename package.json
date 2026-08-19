@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build",
-    "vercel-build": "npm run build",
+    "build": "vite build && node scripts/build-vercel.js",
+    "vercel-build": "vite build && node scripts/build-vercel.js",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint ."
