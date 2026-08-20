@@ -1,9 +1,0 @@
-User-agent: *
-Allow: /
-
-Disallow: /app
-Disallow: /settings
-Disallow: /login
-Disallow: /insights
-
-Sitemap: /sitemap.xml

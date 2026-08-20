@@ -1,1 +1,0 @@
-import{j as o,al as e}from"./main-BmEWbMG4.js";const t=()=>o.jsxDEV(e,{},void 0,!1,{fileName:"/app/applet/src/routes/blog.$slug.tsx?tsr-split=errorComponent",lineNumber:2,columnNumber:35},void 0);export{t as errorComponent};

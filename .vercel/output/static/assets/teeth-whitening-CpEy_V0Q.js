@@ -1,1 +1,0 @@
-import{j as e,S as t,c as n}from"./main-BmEWbMG4.js";const s=()=>e.jsxDEV(t,{data:n},void 0,!1,{fileName:"/app/applet/src/routes/teeth-whitening.tsx?tsr-split=component",lineNumber:3,columnNumber:30},void 0);export{s as component};
