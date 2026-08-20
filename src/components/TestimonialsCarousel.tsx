@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Quote, Star, ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { SectionHeader } from "@/components/SectionHeader";
 
@@ -68,10 +68,10 @@ export function TestimonialsCarousel() {
     return () => window.clearInterval(id);
   }, [paused, playingVideo, total]);
 
-  const go = (n: number) => {
+  const go = useCallback((n: number) => {
     setPlayingVideo(false);
     setIndex(((n % total) + total) % total);
-  };
+  }, [total]);
 
   // Keyboard
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -85,7 +85,7 @@ export function TestimonialsCarousel() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [index]);
+  }, [go, index]);
 
   const active = REVIEWS[index];
 

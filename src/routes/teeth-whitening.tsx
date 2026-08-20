@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ServiceDetailPage, serviceJsonLd } from "@/components/ServiceDetailPage";
+import { ServiceDetailPage } from "@/components/ServiceDetailPage";
+import { serviceJsonLd } from "@/lib/service-jsonld";
 
 const DATA = {
   eyebrow: "Brighter in one visit",

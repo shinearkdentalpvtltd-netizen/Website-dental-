@@ -4,26 +4,8 @@ import { useRouter } from "@tanstack/react-router";
 /**
  * Lightweight GA4 loader + SPA pageview tracker.
  * Set VITE_GA_MEASUREMENT_ID (e.g. "G-XXXXXXXXXX") in env to enable.
- *
- * Conversion events fire via the global helper:
- *   import { trackEvent } from "@/components/Analytics";
- *   trackEvent("booking_request_submitted", { service });
  */
 const GA_ID = import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined;
-
-declare global {
-  interface Window {
-    dataLayer?: unknown[];
-    gtag?: (...args: unknown[]) => void;
-  }
-}
-
-export function trackEvent(name: string, params: Record<string, unknown> = {}) {
-  if (typeof window === "undefined") return;
-  if (typeof window.gtag === "function") {
-    window.gtag("event", name, params);
-  }
-}
 
 export function Analytics() {
   const router = useRouter();
@@ -42,7 +24,6 @@ export function Analytics() {
       s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
       document.head.appendChild(s);
       window.dataLayer = window.dataLayer || [];
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       window.gtag = function gtag(...args: unknown[]) {
         (window.dataLayer as unknown[]).push(args);
       };

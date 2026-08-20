@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { NAP, TEL_HREF, MAILTO_HREF, HOURS } from "@/lib/site-config";
-import { trackEvent } from "@/components/Analytics";
+import { trackEvent } from "@/lib/analytics";
 import { sendBookingEmail } from "@/server/send-booking-email";
 
 export const Route = createFileRoute("/contact")({

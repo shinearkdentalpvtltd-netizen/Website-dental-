@@ -1,5 +1,5 @@
 import { createClient, type SanityClient } from "@sanity/client";
-import imageUrlBuilder from "@sanity/image-url";
+import createImageUrlBuilder from "@sanity/image-url";
 
 // ──────────────────────────────────────────────────────────────────────────
 // CMS CONFIG
@@ -24,7 +24,7 @@ export const sanityClient: SanityClient | null = isSanityConfigured
     })
   : null;
 
-const builder = sanityClient ? imageUrlBuilder(sanityClient) : null;
+const builder = sanityClient ? createImageUrlBuilder(sanityClient) : null;
 
 export function urlFor(source: unknown): string | null {
   if (!builder || !source) return null;

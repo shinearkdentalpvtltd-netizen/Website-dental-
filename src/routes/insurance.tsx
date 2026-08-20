@@ -6,7 +6,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { supabase } from "@/integrations/supabase/client";
 import { INSURANCE_CARRIERS, NAP } from "@/lib/site-config";
-import { trackEvent } from "@/components/Analytics";
+import { trackEvent } from "@/lib/analytics";
 
 export const Route = createFileRoute("/insurance")({
   head: () => ({

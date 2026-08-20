@@ -1,0 +1,1 @@
+import{j as e,S as t,m as s}from"./main-BmEWbMG4.js";const o=()=>e.jsxDEV(t,{data:s},void 0,!1,{fileName:"/app/applet/src/routes/invisalign.tsx?tsr-split=component",lineNumber:3,columnNumber:30},void 0);export{o as component};

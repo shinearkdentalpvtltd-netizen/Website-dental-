@@ -1,1 +1,0 @@
-import{j as e,S as t,v as s}from"./main-CxPXacKG.js";const n=()=>e.jsxDEV(t,{data:s},void 0,!1,{fileName:"/app/applet/src/routes/dental-implants.tsx?tsr-split=component",lineNumber:3,columnNumber:30},void 0);export{n as component};

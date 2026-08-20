@@ -162,10 +162,8 @@ function devServerFnErrorLogger() {
 
 export default defineConfig(({ command, mode }) => {
   const useCloudflare =
-    command === "build" &&
-    !process.env.VERCEL &&
-    !process.env.NOW_BUILDER &&
-    process.env.DEPLOY_TARGET !== "vercel";
+    process.env.DEPLOY_TARGET === "cloudflare" ||
+    process.env.CLOUDFLARE === "1";
 
   // Load VITE_ env vars and define them for SSR
   const env = loadEnv(mode, process.cwd(), "VITE_");

@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { trackEvent } from "@/components/Analytics";
+import { trackEvent } from "@/lib/analytics";
 import { NAP, TEL_HREF } from "@/lib/site-config";
 
 export const Route = createFileRoute("/thank-you")({
