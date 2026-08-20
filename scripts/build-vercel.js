@@ -45,7 +45,7 @@ async function buildVercelOutput() {
 
   // 3. Write function config
   const vcConfig = {
-    runtime: "nodejs22.x",
+    runtime: "nodejs20.x",
     handler: "index.mjs",
     launcherType: "Nodejs",
     shouldAddHelpers: true,
@@ -70,7 +70,15 @@ export default async function handler(req, res) {
   try {
     const protocol = req.headers["x-forwarded-proto"] || "https";
     const host = req.headers["x-forwarded-host"] || req.headers.host || "localhost";
-    const rawUrl = req.url || "/";
+    
+    // Determine the actual path requested (Vercel routes via dest: /index)
+    let rawUrl = req.headers["x-forwarded-url"] || req.headers["x-matched-path"] || req.url || "/";
+    if (rawUrl === "/index") {
+      rawUrl = "/";
+    } else if (rawUrl.startsWith("/index?")) {
+      rawUrl = "/" + rawUrl.slice("/index".length);
+    }
+
     const fullUrl = new URL(rawUrl, \`\${protocol}://\${host}\`);
 
     const headers = new Headers();
@@ -86,7 +94,7 @@ export default async function handler(req, res) {
       }
     }
 
-    const method = req.method || "GET";
+    const method = (req.method || "GET").toUpperCase();
     const hasBody = method !== "GET" && method !== "HEAD";
     
     let body = undefined;
@@ -103,15 +111,25 @@ export default async function handler(req, res) {
     const request = new Request(fullUrl.toString(), {
       method,
       headers,
-      body,
+      body: body || undefined,
       duplex: body ? "half" : undefined,
     });
 
     const response = await server.fetch(request);
     
     res.statusCode = response.status;
+
+    if (typeof response.headers.getSetCookie === "function") {
+      const setCookies = response.headers.getSetCookie();
+      if (setCookies && setCookies.length > 0) {
+        res.setHeader("set-cookie", setCookies);
+      }
+    }
+
     response.headers.forEach((val, key) => {
-      res.setHeader(key, val);
+      if (key.toLowerCase() !== "set-cookie") {
+        res.setHeader(key, val);
+      }
     });
 
     if (response.body) {
@@ -148,7 +166,7 @@ export default async function handler(req, res) {
     entryPoints: [tempEntryPath],
     bundle: true,
     platform: "node",
-    target: "node22",
+    target: "node20",
     format: "esm",
     outfile: path.join(functionsDir, "index.mjs"),
     banner: {

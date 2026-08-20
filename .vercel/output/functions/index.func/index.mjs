@@ -40340,16 +40340,16 @@ var init_esm5 = __esm({
   }
 });
 
-// dist/server/assets/_tanstack-start-manifest_v-JduxC8Lq.js
-var tanstack_start_manifest_v_JduxC8Lq_exports = {};
-__export(tanstack_start_manifest_v_JduxC8Lq_exports, {
+// dist/server/assets/_tanstack-start-manifest_v-DHNtiS1J.js
+var tanstack_start_manifest_v_DHNtiS1J_exports = {};
+__export(tanstack_start_manifest_v_DHNtiS1J_exports, {
   tsrStartManifest: () => tsrStartManifest
 });
 var tsrStartManifest;
-var init_tanstack_start_manifest_v_JduxC8Lq = __esm({
-  "dist/server/assets/_tanstack-start-manifest_v-JduxC8Lq.js"() {
+var init_tanstack_start_manifest_v_DHNtiS1J = __esm({
+  "dist/server/assets/_tanstack-start-manifest_v-DHNtiS1J.js"() {
     "use strict";
-    tsrStartManifest = () => ({ "routes": { "__root__": { "filePath": "/app/applet/src/routes/__root.tsx", "children": ["/", "/about", "/blog", "/cleanings", "/contact", "/dental-implants", "/emergency-dentist", "/hipaa", "/insurance", "/invisalign", "/pricing", "/privacy", "/reviews", "/services", "/sitemap.xml", "/teeth-whitening", "/terms", "/thank-you", "/veneers"], "preloads": ["/assets/main-BmEWbMG4.js"], "assets": [] }, "/": { "filePath": "/app/applet/src/routes/index.tsx", "assets": [], "preloads": ["/assets/index-Bupxrd5O.js", "/assets/dental-smile-C86aLCKJ.js", "/assets/Marquee-Dkr8UHmU.js", "/assets/quote-TFw1SphV.js", "/assets/tslib.es6-Creh2C7M.js", "/assets/circle-alert-D1fv51Wb.js", "/assets/clock-DqoCW_TD.js", "/assets/book-open-uqJwrFD1.js"] }, "/about": { "filePath": "/app/applet/src/routes/about.tsx", "assets": [], "preloads": ["/assets/about-QDbrZtGq.js", "/assets/dental-smile-C86aLCKJ.js"] }, "/blog": { "filePath": "/app/applet/src/routes/blog.tsx", "children": ["/blog/$slug"], "assets": [], "preloads": ["/assets/blog-qCQX84zM.js", "/assets/book-open-uqJwrFD1.js", "/assets/clock-DqoCW_TD.js"] }, "/cleanings": { "filePath": "/app/applet/src/routes/cleanings.tsx", "assets": [], "preloads": ["/assets/cleanings-BnbT173k.js"] }, "/contact": { "filePath": "/app/applet/src/routes/contact.tsx", "assets": [], "preloads": ["/assets/contact-BCDf9ZLv.js", "/assets/clock-DqoCW_TD.js"] }, "/dental-implants": { "filePath": "/app/applet/src/routes/dental-implants.tsx", "assets": [], "preloads": ["/assets/dental-implants-DKCLcd00.js"] }, "/emergency-dentist": { "filePath": "/app/applet/src/routes/emergency-dentist.tsx", "assets": [], "preloads": ["/assets/emergency-dentist-C5hyz2fk.js", "/assets/circle-alert-D1fv51Wb.js", "/assets/clock-DqoCW_TD.js"] }, "/hipaa": { "filePath": "/app/applet/src/routes/hipaa.tsx", "assets": [], "preloads": ["/assets/hipaa-BRkJblt4.js"] }, "/insurance": { "filePath": "/app/applet/src/routes/insurance.tsx", "assets": [], "preloads": ["/assets/insurance-Bmkzr1sx.js", "/assets/tslib.es6-Creh2C7M.js"] }, "/invisalign": { "filePath": "/app/applet/src/routes/invisalign.tsx", "assets": [], "preloads": ["/assets/invisalign-DFD7csSy.js"] }, "/pricing": { "filePath": "/app/applet/src/routes/pricing.tsx", "assets": [], "preloads": ["/assets/pricing-QLVuhzMZ.js"] }, "/privacy": { "filePath": "/app/applet/src/routes/privacy.tsx", "assets": [], "preloads": ["/assets/privacy-DNqmRlD_.js"] }, "/reviews": { "filePath": "/app/applet/src/routes/reviews.tsx", "assets": [], "preloads": ["/assets/reviews-B_jY3QO6.js", "/assets/quote-TFw1SphV.js"] }, "/services": { "filePath": "/app/applet/src/routes/services.tsx", "assets": [], "preloads": ["/assets/services-B98KKFoT.js", "/assets/Marquee-Dkr8UHmU.js"] }, "/sitemap.xml": { "filePath": "/app/applet/src/routes/sitemap[.]xml.ts" }, "/teeth-whitening": { "filePath": "/app/applet/src/routes/teeth-whitening.tsx", "assets": [], "preloads": ["/assets/teeth-whitening-CpEy_V0Q.js"] }, "/terms": { "filePath": "/app/applet/src/routes/terms.tsx", "assets": [], "preloads": ["/assets/terms-Cx01adqS.js"] }, "/thank-you": { "filePath": "/app/applet/src/routes/thank-you.tsx", "assets": [], "preloads": ["/assets/thank-you-X1B77sKn.js"] }, "/veneers": { "filePath": "/app/applet/src/routes/veneers.tsx", "assets": [], "preloads": ["/assets/veneers-CZTKK5kc.js"] }, "/blog/$slug": { "filePath": "/app/applet/src/routes/blog.$slug.tsx", "assets": [], "preloads": ["/assets/blog._slug-Drn-k4Ip.js"] } }, "clientEntry": "/assets/main-BmEWbMG4.js" });
+    tsrStartManifest = () => ({ "routes": { "__root__": { "filePath": "/app/applet/src/routes/__root.tsx", "children": ["/", "/about", "/blog", "/cleanings", "/contact", "/dental-implants", "/emergency-dentist", "/hipaa", "/insurance", "/invisalign", "/pricing", "/privacy", "/reviews", "/services", "/sitemap.xml", "/teeth-whitening", "/terms", "/thank-you", "/veneers"], "preloads": ["/assets/main-9RvH4DH_.js"], "assets": [] }, "/": { "filePath": "/app/applet/src/routes/index.tsx", "assets": [], "preloads": ["/assets/index-AnI3b1JF.js", "/assets/dental-smile-DF7iysFS.js", "/assets/Marquee-CTvQbrPp.js", "/assets/SectionHeader-BePsShyp.js", "/assets/FAQ-2_m1U552.js", "/assets/TrustBar-Ch0_dtT6.js", "/assets/quote-ChVwhdfF.js", "/assets/star-FZeC1h4e.js", "/assets/tslib.es6-Creh2C7M.js", "/assets/circle-check-CchtyLpm.js", "/assets/circle-alert-zPwXObcI.js", "/assets/clock-B2lhMkoD.js", "/assets/book-open-hEjLduSl.js"] }, "/about": { "filePath": "/app/applet/src/routes/about.tsx", "assets": [], "preloads": ["/assets/about-Nz-ND1Xo.js", "/assets/SectionHeader-BePsShyp.js", "/assets/TrustBar-Ch0_dtT6.js", "/assets/dental-smile-DF7iysFS.js", "/assets/star-FZeC1h4e.js"] }, "/blog": { "filePath": "/app/applet/src/routes/blog.tsx", "children": ["/blog/$slug"], "assets": [], "preloads": ["/assets/blog-CVVGAQOl.js", "/assets/SectionHeader-BePsShyp.js", "/assets/book-open-hEjLduSl.js", "/assets/clock-B2lhMkoD.js"] }, "/cleanings": { "filePath": "/app/applet/src/routes/cleanings.tsx", "assets": [], "preloads": ["/assets/cleanings-DWUWT2Qr.js", "/assets/ServiceDetailPage-d3EgQgpV.js", "/assets/SectionHeader-BePsShyp.js", "/assets/FAQ-2_m1U552.js", "/assets/TrustBar-Ch0_dtT6.js", "/assets/star-FZeC1h4e.js", "/assets/circle-check-CchtyLpm.js"] }, "/contact": { "filePath": "/app/applet/src/routes/contact.tsx", "assets": [], "preloads": ["/assets/contact-DjF1-9b6.js", "/assets/analytics-B5iWygKB.js", "/assets/clock-B2lhMkoD.js"] }, "/dental-implants": { "filePath": "/app/applet/src/routes/dental-implants.tsx", "assets": [], "preloads": ["/assets/dental-implants-CJbp05lO.js", "/assets/ServiceDetailPage-d3EgQgpV.js", "/assets/SectionHeader-BePsShyp.js", "/assets/FAQ-2_m1U552.js", "/assets/TrustBar-Ch0_dtT6.js", "/assets/star-FZeC1h4e.js", "/assets/circle-check-CchtyLpm.js"] }, "/emergency-dentist": { "filePath": "/app/applet/src/routes/emergency-dentist.tsx", "assets": [], "preloads": ["/assets/emergency-dentist-CFl39de1.js", "/assets/SectionHeader-BePsShyp.js", "/assets/FAQ-2_m1U552.js", "/assets/circle-alert-zPwXObcI.js", "/assets/clock-B2lhMkoD.js", "/assets/circle-check-CchtyLpm.js"] }, "/hipaa": { "filePath": "/app/applet/src/routes/hipaa.tsx", "assets": [], "preloads": ["/assets/hipaa-iQjOAi2_.js"] }, "/insurance": { "filePath": "/app/applet/src/routes/insurance.tsx", "assets": [], "preloads": ["/assets/insurance-BhtCH5Ee.js", "/assets/tslib.es6-Creh2C7M.js", "/assets/analytics-B5iWygKB.js"] }, "/invisalign": { "filePath": "/app/applet/src/routes/invisalign.tsx", "assets": [], "preloads": ["/assets/invisalign-Cg-6CfJt.js", "/assets/ServiceDetailPage-d3EgQgpV.js", "/assets/SectionHeader-BePsShyp.js", "/assets/FAQ-2_m1U552.js", "/assets/TrustBar-Ch0_dtT6.js", "/assets/star-FZeC1h4e.js", "/assets/circle-check-CchtyLpm.js"] }, "/pricing": { "filePath": "/app/applet/src/routes/pricing.tsx", "assets": [], "preloads": ["/assets/pricing-CwKolSVR.js", "/assets/SectionHeader-BePsShyp.js", "/assets/FAQ-2_m1U552.js", "/assets/circle-check-CchtyLpm.js"] }, "/privacy": { "filePath": "/app/applet/src/routes/privacy.tsx", "assets": [], "preloads": ["/assets/privacy-CQl0dmoI.js"] }, "/reviews": { "filePath": "/app/applet/src/routes/reviews.tsx", "assets": [], "preloads": ["/assets/reviews-C-7-xjlr.js", "/assets/SectionHeader-BePsShyp.js", "/assets/star-FZeC1h4e.js", "/assets/quote-ChVwhdfF.js"] }, "/services": { "filePath": "/app/applet/src/routes/services.tsx", "assets": [], "preloads": ["/assets/services-D0X43S1q.js", "/assets/SectionHeader-BePsShyp.js", "/assets/Marquee-CTvQbrPp.js", "/assets/FAQ-2_m1U552.js", "/assets/TrustBar-Ch0_dtT6.js", "/assets/circle-check-CchtyLpm.js"] }, "/sitemap.xml": { "filePath": "/app/applet/src/routes/sitemap[.]xml.ts" }, "/teeth-whitening": { "filePath": "/app/applet/src/routes/teeth-whitening.tsx", "assets": [], "preloads": ["/assets/teeth-whitening-CE-SQY2G.js", "/assets/ServiceDetailPage-d3EgQgpV.js", "/assets/SectionHeader-BePsShyp.js", "/assets/FAQ-2_m1U552.js", "/assets/TrustBar-Ch0_dtT6.js", "/assets/star-FZeC1h4e.js", "/assets/circle-check-CchtyLpm.js"] }, "/terms": { "filePath": "/app/applet/src/routes/terms.tsx", "assets": [], "preloads": ["/assets/terms-BkBP39n8.js"] }, "/thank-you": { "filePath": "/app/applet/src/routes/thank-you.tsx", "assets": [], "preloads": ["/assets/thank-you-BTqQSYPQ.js", "/assets/analytics-B5iWygKB.js", "/assets/circle-check-CchtyLpm.js"] }, "/veneers": { "filePath": "/app/applet/src/routes/veneers.tsx", "assets": [], "preloads": ["/assets/veneers-BfDiQJ-P.js", "/assets/ServiceDetailPage-d3EgQgpV.js", "/assets/SectionHeader-BePsShyp.js", "/assets/FAQ-2_m1U552.js", "/assets/TrustBar-Ch0_dtT6.js", "/assets/star-FZeC1h4e.js", "/assets/circle-check-CchtyLpm.js"] }, "/blog/$slug": { "filePath": "/app/applet/src/routes/blog.$slug.tsx", "assets": [], "preloads": ["/assets/blog._slug-sPClSMCA.js"] } }, "clientEntry": "/assets/main-9RvH4DH_.js" });
   }
 });
 
@@ -45679,60 +45679,4 @@ var init_dist4 = __esm({
           region: payload.region,
           custom_return_path: payload.customReturnPath,
           open_tracking: payload.openTracking,
-          click_tracking: payload.clickTracking,
-          tracking_subdomain: payload.trackingSubdomain
-        }, options);
-      }
-      async get(domainId) {
-        return await this.resend.get(`/domains/${domainId}/claim`);
-      }
-      async verify(domainId) {
-        return await this.resend.post(`/domains/${domainId}/claim/verify`);
-      }
-    };
-    Domains = class {
-      constructor(resend) {
-        this.resend = resend;
-        this.claims = new DomainClaims(this.resend);
-      }
-      async create(payload, options = {}) {
-        return await this.resend.post("/domains", parseDomainToApiOptions(payload), options);
-      }
-      async list(options = {}) {
-        const url = buildPaginationUrl("/domains", options);
-        return await this.resend.get(url);
-      }
-      async get(id) {
-        return await this.resend.get(`/domains/${id}`);
-      }
-      async update(payload) {
-        return await this.resend.patch(`/domains/${payload.id}`, {
-          click_tracking: payload.clickTracking,
-          open_tracking: payload.openTracking,
-          tls: payload.tls,
-          capabilities: payload.capabilities,
-          tracking_subdomain: payload.trackingSubdomain
-        });
-      }
-      async remove(id) {
-        return await this.resend.delete(`/domains/${id}`);
-      }
-      async verify(id) {
-        return await this.resend.post(`/domains/${id}/verify`);
-      }
-    };
-    Attachments$1 = class {
-      constructor(resend) {
-        this.resend = resend;
-      }
-      async get(options) {
-        const { emailId, id } = options;
-        return await this.resend.get(`/emails/${emailId}/attachments/${id}`);
-      }
-      async list(options) {
-        const { emailId } = options;
-        const url = buildPaginationUrl(`/emails/${emailId}/attachments`, options);
-        return await this.resend.get(url);
-      }
-    };
-  
+          click_tracking: payload.clickTra

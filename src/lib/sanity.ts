@@ -1,5 +1,5 @@
 import { createClient, type SanityClient } from "@sanity/client";
-import createImageUrlBuilder from "@sanity/image-url";
+import { createImageUrlBuilder } from "@sanity/image-url";
 
 // ──────────────────────────────────────────────────────────────────────────
 // CMS CONFIG

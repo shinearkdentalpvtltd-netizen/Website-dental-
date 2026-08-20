@@ -1,0 +1,1 @@
+import{j as o,af as e}from"./main-9RvH4DH_.js";const t=()=>o.jsxDEV(e,{},void 0,!1,{fileName:"/app/applet/src/routes/blog.$slug.tsx?tsr-split=errorComponent",lineNumber:2,columnNumber:35},void 0);export{t as errorComponent};
