@@ -48,7 +48,7 @@ async function buildVercelOutput() {
     runtime: "nodejs20.x",
     handler: "index.mjs",
     launcherType: "Nodejs",
-    shouldAddHelpers: true,
+    shouldAddHelpers: false,
     supportsResponseStreaming: true,
   };
   fs.writeFileSync(
@@ -66,17 +66,67 @@ async function buildVercelOutput() {
   const tempEntryPath = path.join(vercelOutputDir, "temp-entry.mjs");
   const entryCode = `import server from ${JSON.stringify(serverPath)};
 
-export default async function handler(req, res) {
+async function readRequestBody(req) {
+  if (req.body !== undefined && req.body !== null) {
+    if (Buffer.isBuffer(req.body)) return req.body;
+    if (typeof req.body === "string") return Buffer.from(req.body);
+    if (typeof req.body === "object") return Buffer.from(JSON.stringify(req.body));
+  }
+  if (req.rawBody) {
+    if (Buffer.isBuffer(req.rawBody)) return req.rawBody;
+    if (typeof req.rawBody === "string") return Buffer.from(req.rawBody);
+  }
+  
+  if (typeof req[Symbol.asyncIterator] === "function") {
+    try {
+      const chunks = [];
+      for await (const chunk of req) {
+        chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+      }
+      return chunks.length > 0 ? Buffer.concat(chunks) : undefined;
+    } catch {
+      // Fallback if asyncIterator fails
+    }
+  }
+
+  if (typeof req.on === "function" && !req.readableEnded) {
+    return new Promise((resolve) => {
+      const chunks = [];
+      let settled = false;
+      const done = () => {
+        if (settled) return;
+        settled = true;
+        resolve(chunks.length > 0 ? Buffer.concat(chunks) : undefined);
+      };
+      req.on("data", (chunk) => {
+        chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+      });
+      req.on("end", done);
+      req.on("error", done);
+      setTimeout(done, 2000); // Guard timeout
+    });
+  }
+
+  return undefined;
+}
+
+export async function handler(req, res) {
   try {
     const protocol = req.headers["x-forwarded-proto"] || "https";
     const host = req.headers["x-forwarded-host"] || req.headers.host || "localhost";
     
-    // Determine the actual path requested (Vercel routes via dest: /index)
-    let rawUrl = req.headers["x-forwarded-url"] || req.headers["x-matched-path"] || req.url || "/";
-    if (rawUrl === "/index") {
+    // Determine the actual path requested
+    let rawUrl = "/";
+    if (req.headers["x-forwarded-url"]) {
+      rawUrl = req.headers["x-forwarded-url"];
+    } else if (req.url && req.url !== "/index" && !req.url.startsWith("/index?")) {
+      rawUrl = req.url;
+    } else if (req.headers["x-matched-path"] && req.headers["x-matched-path"] !== "/index") {
+      rawUrl = req.headers["x-matched-path"];
+    } else if (req.url && req.url.startsWith("/index?")) {
+      rawUrl = "/" + req.url.slice("/index".length);
+    } else {
       rawUrl = "/";
-    } else if (rawUrl.startsWith("/index?")) {
-      rawUrl = "/" + rawUrl.slice("/index".length);
     }
 
     const fullUrl = new URL(rawUrl, \`\${protocol}://\${host}\`);
@@ -85,11 +135,13 @@ export default async function handler(req, res) {
     if (req.headers) {
       for (const [key, value] of Object.entries(req.headers)) {
         if (value !== undefined && value !== null) {
-          if (Array.isArray(value)) {
-            for (const v of value) headers.append(key, String(v));
-          } else {
-            headers.set(key, String(value));
-          }
+          try {
+            if (Array.isArray(value)) {
+              for (const v of value) headers.append(key, String(v));
+            } else {
+              headers.set(key, String(value));
+            }
+          } catch {}
         }
       }
     }
@@ -99,13 +151,7 @@ export default async function handler(req, res) {
     
     let body = undefined;
     if (hasBody) {
-      const chunks = [];
-      for await (const chunk of req) {
-        chunks.push(chunk);
-      }
-      if (chunks.length > 0) {
-        body = Buffer.concat(chunks);
-      }
+      body = await readRequestBody(req);
     }
 
     const request = new Request(fullUrl.toString(), {
@@ -128,20 +174,27 @@ export default async function handler(req, res) {
 
     response.headers.forEach((val, key) => {
       if (key.toLowerCase() !== "set-cookie") {
-        res.setHeader(key, val);
+        try {
+          res.setHeader(key, val);
+        } catch {}
       }
     });
 
     if (response.body) {
-      const reader = response.body.getReader();
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        if (value) {
-          res.write(Buffer.isBuffer(value) ? value : Buffer.from(value));
+      try {
+        const reader = response.body.getReader();
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          if (value) {
+            res.write(Buffer.isBuffer(value) ? value : Buffer.from(value));
+          }
         }
+      } catch (streamErr) {
+        console.error("Stream reading error:", streamErr);
+      } finally {
+        res.end();
       }
-      res.end();
     } else {
       res.end();
     }
@@ -156,6 +209,8 @@ export default async function handler(req, res) {
     }
   }
 }
+
+export default handler;
 `;
 
   fs.writeFileSync(tempEntryPath, entryCode);
