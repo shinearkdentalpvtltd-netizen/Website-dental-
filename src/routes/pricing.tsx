@@ -4,74 +4,92 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SectionHeader } from "@/components/SectionHeader";
 import { FAQ } from "@/components/FAQ";
+import { rupees } from "@/lib/site-config";
 
-type Row = { service: string; price: string; note?: string };
+/**
+ * Indicative fees for the Bengaluru market, in rupees.
+ *
+ * Amounts are numbers so `rupees()` decides formatting in one place and the
+ * Indian digit grouping (2,75,000) stays consistent everywhere.
+ *
+ * TODO_FEES: confirm every figure against the practice's actual fee schedule
+ * before launch. These are realistic local market rates, not quoted prices.
+ */
+type Row = { service: string; amount: number; from?: boolean; note?: string };
+
 const TABLES: { title: string; rows: Row[] }[] = [
   {
     title: "Preventive",
     rows: [
-      { service: "New patient exam + X-rays", price: "$149" },
-      { service: "Adult cleaning (healthy gums)", price: "$179" },
-      { service: "Child cleaning (under 13)", price: "$129" },
-      { service: "Deep cleaning (per quadrant)", price: "$289" },
-      { service: "Fluoride varnish", price: "$45" },
-      { service: "Custom night guard", price: "$549" },
+      { service: "New patient exam + X-rays", amount: 500 },
+      { service: "Scaling & polishing (healthy gums)", amount: 1500 },
+      { service: "Child cleaning (under 13)", amount: 1000 },
+      { service: "Deep cleaning / root planing (per quadrant)", amount: 2500 },
+      { service: "Fluoride varnish", amount: 800 },
+      { service: "Custom night guard", amount: 6000 },
     ],
   },
   {
     title: "Emergency / Triage",
     rows: [
-      { service: "Triage exam + targeted X-ray", price: "$120" },
-      { service: "Temporary filling", price: "From $145" },
-      { service: "Crown re-cement", price: "From $130" },
-      { service: "Abscess drainage", price: "From $190" },
-      { service: "Simple extraction", price: "From $220" },
-      { service: "Root canal (pain relief start)", price: "From $385" },
+      { service: "Triage exam + targeted X-ray", amount: 400 },
+      { service: "Temporary filling", amount: 800, from: true },
+      { service: "Crown re-cementation", amount: 1000, from: true },
+      { service: "Abscess drainage", amount: 1500, from: true },
+      { service: "Simple extraction", amount: 1200, from: true },
+      { service: "Root canal (pain relief start)", amount: 2500, from: true },
     ],
   },
   {
     title: "Restorative",
     rows: [
-      { service: "Tooth-colored filling (1 surface)", price: "From $199" },
-      { service: "Root canal — front tooth", price: "From $899" },
-      { service: "Root canal — molar", price: "From $1,395" },
-      { service: "Porcelain crown", price: "From $1,495" },
-      { service: "CEREC same-day crown", price: "From $1,595" },
-      { service: "Tooth extraction", price: "From $249" },
+      { service: "Tooth-coloured filling (1 surface)", amount: 1200, from: true },
+      { service: "Root canal — front tooth", amount: 4500, from: true },
+      { service: "Root canal — molar", amount: 7000, from: true },
+      { service: "Porcelain-fused-to-metal crown", amount: 6000, from: true },
+      { service: "Zirconia crown", amount: 12000, from: true },
+      { service: "Surgical / wisdom tooth extraction", amount: 4000, from: true },
     ],
   },
   {
     title: "Cosmetic",
     rows: [
-      { service: "In-office whitening", price: "$399" },
-      { service: "Take-home whitening kit", price: "$249" },
-      { service: "Composite bonding (per tooth)", price: "From $349" },
-      { service: "Porcelain veneer (per tooth)", price: "From $1,400" },
+      { service: "In-clinic whitening", amount: 12000 },
+      { service: "Take-home whitening kit", amount: 7000 },
+      { service: "Composite bonding (per tooth)", amount: 3000, from: true },
+      { service: "Porcelain veneer (per tooth)", amount: 14000, from: true },
     ],
   },
   {
-    title: "Implants & Ortho",
+    title: "Implants & Aligners",
     rows: [
-      { service: "Single tooth implant (all-inclusive)", price: "From $3,200" },
-      { service: "All-on-4 full arch", price: "From $24,500" },
-      { service: "Invisalign Lite", price: "From $2,800" },
-      { service: "Invisalign Comprehensive", price: "From $3,800" },
+      { service: "Single tooth implant (all-inclusive)", amount: 30000, from: true },
+      { service: "Full-arch fixed teeth (per arch)", amount: 275000, from: true },
+      { service: "Metal braces", amount: 30000, from: true },
+      { service: "Clear aligners — Lite", amount: 90000, from: true },
+      { service: "Clear aligners — Comprehensive", amount: 180000, from: true },
     ],
   },
 ];
 
+/** "From ₹30,000" / "₹1,500" */
+function priceLabel(row: Row): string {
+  return row.from ? `From ${rupees(row.amount)}` : rupees(row.amount);
+}
+
 const FAQ_ITEMS = [
-  { q: "Are these final prices?", a: "These are starting fees for a typical case. After your exam we provide a written, itemized treatment plan with exact costs — no surprises." },
-  { q: "Do you take insurance?", a: "We're in-network with Delta Dental PPO, Cigna and Aetna. Most other PPOs are accepted out-of-network with full benefits. We verify your benefits for free." },
-  { q: "What if I don't have insurance?", a: "Our Shine Ark Care Plan covers two cleanings, two exams, all routine X-rays, plus 20% off any treatment — $349/year. Designed for uninsured adults." },
-  { q: "Do you offer payment plans?", a: "Yes — 0% APR financing for up to 24 months through CareCredit and Cherry. Plus an in-house payment plan for larger treatments." },
+  { q: "Are these final prices?", a: "These are starting fees for a straightforward case. After your exam we give you a written, itemised treatment plan with exact costs — no surprises later." },
+  { q: "Does health insurance cover dental treatment?", a: "In India routine dentistry is usually paid out of pocket. Cover normally comes through a corporate or group OPD plan, an OPD rider on your health policy, or cashless approval for surgical procedures. Share your policy details and we will check what applies to you, free." },
+  { q: "Do you offer EMI or payment plans?", a: "Yes. No-cost EMI over 3, 6 or 9 months is available on most debit and credit cards for treatments above ₹10,000, and we can split larger implant or full-mouth plans across stages of treatment." },
+  { q: "How do I pay?", a: "UPI, cash, debit and credit cards, and net banking. A GST invoice is issued for every payment." },
+  { q: "Is there a plan for patients without any cover?", a: "Yes — the Shine Ark Care Plan covers two scalings, two exams and routine X-rays for the year, plus 20% off any further treatment, for ₹4,000 a year." },
 ];
 
 export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
       { title: "Transparent Dental Pricing in RT Nagar, Bangalore" },
-      { name: "description", content: "Transparent dental pricing in RT Nagar, Bengaluru. Cleanings from ₹179, crowns from ₹1,495, implants from ₹3,200. Insurance verified free, 0% financing." },
+      { name: "description", content: "Transparent dental pricing in RT Nagar, Bengaluru. Scaling from ₹1,500, crowns from ₹6,000, implants from ₹30,000. No-cost EMI available and free policy checks." },
       { name: "keywords", content: "dental prices Bengaluru, dental cost Bangalore, cleaning cost RT Nagar, crown cost, implant cost Bangalore, transparent dental pricing" },
       { property: "og:title", content: "Transparent Dental Pricing — RT Nagar, Bengaluru" },
       { property: "og:description", content: "Real prices, no surprises. Every starting fee, in one place." },
@@ -124,7 +142,7 @@ function PricingPage() {
                     {t.rows.map((r) => (
                       <tr key={r.service} className="border-b border-border/40 last:border-0">
                         <td className="px-5 py-4 text-foreground">{r.service}</td>
-                        <td className="px-5 py-4 text-right font-display font-semibold text-foreground whitespace-nowrap">{r.price}</td>
+                        <td className="px-5 py-4 text-right font-display font-semibold text-foreground whitespace-nowrap">{priceLabel(r)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -141,7 +159,7 @@ function PricingPage() {
             <div className="lg:col-span-3 text-primary-foreground">
               <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest bg-white/15 backdrop-blur px-2.5 py-1 rounded-full mb-4">Shine Ark Care Plan</span>
               <h2 className="font-display text-3xl lg:text-4xl font-bold tracking-tight" style={{ lineHeight: "1.1" }}>No insurance? Pay one flat fee.</h2>
-              <p className="mt-4 text-primary-foreground/85 max-w-md">Two cleanings, two exams, all X-rays, and 20% off any treatment — for $349/year.</p>
+              <p className="mt-4 text-primary-foreground/85 max-w-md">Two cleanings, two exams, all X-rays, and 20% off any treatment — for ₹4,000 a year.</p>
               <Link to="/contact" className="mt-6 inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold bg-card text-primary hover:bg-card/90 transition">Join the plan <ArrowRight className="w-4 h-4" /></Link>
             </div>
             <ul className="lg:col-span-2 space-y-3 text-sm text-primary-foreground">

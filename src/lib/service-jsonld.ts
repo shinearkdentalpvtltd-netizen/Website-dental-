@@ -34,7 +34,7 @@ export function serviceJsonLd(opts: {
             offers: {
               "@type": "Offer",
               price: opts.priceFrom,
-              priceCurrency: "USD",
+              priceCurrency: "INR",
               availability: "https://schema.org/InStock",
             },
           }

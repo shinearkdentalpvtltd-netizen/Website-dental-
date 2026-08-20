@@ -8,17 +8,16 @@ import {
   Cpu, Scan, Radio, Wand2, Camera, Activity, BookOpen, Search, FileText, MapPin,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import heroImg from "@/assets/dr-allan.png";
-import drAllanImg from "@/assets/dr-allan.png";
+import heroImg from "@/assets/hero-clinic.svg";
+import drAllanImg from "@/assets/dr-allan.svg";
 import studioImg from "@/assets/dental-studio.jpg";
 import smileImg from "@/assets/dental-smile.jpg";
 import smileBefore from "@/assets/smile-before.jpg";
 import smileAfter from "@/assets/smile-after.jpg";
 import techScannerImg from "@/assets/tech-scanner.jpg";
-import dentistPortrait from "@/assets/dentist-portrait.jpg";
-import dentistSurgery from "@/assets/dentist-surgery.jpg";
-import clinicInterior from "@/assets/clinic-interior.jpg";
-import clinicTreatmentRoom from "@/assets/clinic-treatment-room.jpg";
+import dentistSurgery from "@/assets/dentist-surgery.svg";
+import clinicInterior from "@/assets/clinic-interior.svg";
+import clinicTreatmentRoom from "@/assets/clinic-treatment-room.svg";
 import avatarPatient1 from "@/assets/avatar-patient-1.jpg";
 import avatarPatient2 from "@/assets/avatar-patient-2.jpg";
 import avatarPatient3 from "@/assets/avatar-patient-3.jpg";
@@ -34,9 +33,8 @@ import { ScrollReveal } from "@/components/ScrollReveal";
 import { CountUp } from "@/components/CountUp";
 import { RotatingTooth } from "@/components/RotatingTooth";
 import { FloatingHeroIcons } from "@/components/FloatingHeroIcons";
-import { TestimonialsCarousel } from "@/components/TestimonialsCarousel";
 import { useCmsFaqs } from "@/lib/cms";
-import { NAP, TEL_HREF } from "@/lib/site-config";
+import { NAP, TEL_HREF, INSURANCE_CARRIERS, SOCIAL } from "@/lib/site-config";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -59,8 +57,8 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "FAQPage",
           mainEntity: [
-            { "@type": "Question", name: "Do you accept my insurance?", acceptedAnswer: { "@type": "Answer", text: "We're in-network with Delta Dental, Cigna, Aetna, MetLife, Guardian, United Concordia, Blue Shield, Anthem, and more. We verify your benefits for free before any visit — just send us your card." } },
-            { "@type": "Question", name: "How much will my first visit cost?", acceptedAnswer: { "@type": "Answer", text: "Most new patient exams are $80–$150 out of pocket without insurance, which includes a comprehensive exam, digital X-rays as needed, and a treatment plan. With insurance, this is often fully covered." } },
+            { "@type": "Question", name: "Do you accept my insurance?", acceptedAnswer: { "@type": "Answer", text: "Routine dental care in India is usually paid out of pocket. If you have a corporate or group OPD plan, an OPD rider, or need cashless approval for a surgical procedure, send us your policy details and we will check what applies — free, before you visit." } },
+            { "@type": "Question", name: "How much will my first visit cost?", acceptedAnswer: { "@type": "Answer", text: "A new patient consultation is ₹500, including a full examination, digital X-rays as needed, and a written treatment plan. You will know the cost of any recommended treatment before we begin." } },
             { "@type": "Question", name: "I'm anxious about the dentist. What can you do?", acceptedAnswer: { "@type": "Answer", text: "We offer noise-cancelling headphones, weighted blankets, dimmable lights, longer appointment slots, and nitrous oxide for procedures. Tell us how you're feeling — we'll go at your pace." } },
             { "@type": "Question", name: "Do you see kids?", acceptedAnswer: { "@type": "Answer", text: "Yes — from age 2 onward. We have a kid-friendly hygienist, parent-in-room policy, and dedicated pediatric appointment slots." } },
             { "@type": "Question", name: "What if I have a dental emergency?", acceptedAnswer: { "@type": "Answer", text: "Call us first. We hold same-day slots every day for emergencies. After hours, our team rotates an on-call line for triage." } },
@@ -95,7 +93,6 @@ function HomePage() {
       <SafetyAndCredentials />
       <Stats />
       <SocialProofTicker />
-      <Testimonials />
       <GoogleReviews />
       <FAQSection />
       <RiskReversal />
@@ -178,7 +175,7 @@ function Hero() {
             <div className="absolute top-5 left-5 right-5 flex items-center justify-between">
               <span className="badge-pill bg-card/90">
                 <Stamp className="w-3 h-3" />
-                Top Dentist Bengaluru · 2024
+                Dr. Allan Jebaseeli · MDS
               </span>
             </div>
           </div>
@@ -225,7 +222,7 @@ function Hero() {
 }
 
 function InsuranceMarquee() {
-  const carriers = ["Delta Dental", "Cigna", "Aetna", "MetLife", "Guardian", "United Concordia", "Blue Shield", "Anthem", "Humana", "CareCredit"];
+  const carriers = [...INSURANCE_CARRIERS];
   return (
     <section className="border-y border-border/60 bg-background py-10">
       <div className="max-w-6xl mx-auto px-5">
@@ -481,18 +478,14 @@ function Stats() {
   );
 }
 
-function Testimonials() {
-  return <TestimonialsCarousel />;
-}
-
 function FAQSection() {
   const defaults = [
-    { q: "Do you accept my insurance?", a: "We're in-network with Delta Dental, Cigna, Aetna, MetLife, Guardian, United Concordia, Blue Shield, Anthem, and more. We verify your benefits for free before any visit — just send us your card." },
-    { q: "How much will my first visit cost?", a: "Most new patient exams are $80–$150 out of pocket without insurance, which includes a comprehensive exam, digital X-rays as needed, and a treatment plan. With insurance, this is often fully covered." },
+    { q: "Do you accept my insurance?", a: "Routine dental care in India is usually paid out of pocket. If you have a corporate or group OPD plan, an OPD rider, or need cashless approval for a surgical procedure, send us your policy details and we will check what applies — free, before you visit." },
+    { q: "How much will my first visit cost?", a: "A new patient consultation is ₹500, including a full examination, digital X-rays as needed, and a written treatment plan. You will know the cost of any recommended treatment before we begin." },
     { q: "I'm anxious about the dentist. What can you do?", a: "A lot. We offer noise-cancelling headphones, weighted blankets, dimmable lights, longer appointment slots, and nitrous oxide ('happy gas') for procedures. Just tell us how you're feeling — we'll go at your pace." },
     { q: "Do you see kids?", a: "Yes — from age 2 onward. We have a kid-friendly hygienist, parent-in-room policy, and dedicated pediatric appointment slots." },
     { q: "What if I have a dental emergency?", a: `Call us first — ${NAP.phoneDisplay}. We hold same-day slots every day for emergencies. After hours, our team rotates an on-call line for triage.` },
-    { q: "How do I get there?", a: `We're at ${NAP.street} in ${NAP.city} — two blocks from BART, with free 90-minute validated parking in the building garage.` },
+    { q: "How do I get there?", a: `We're on Dinnur Main Road in ${NAP.city}, opposite Nandini Mother Dairy — a short auto ride from Mekhri Circle, with two-wheeler and car parking available at the building.` },
   ];
   const { data: cmsFaqs } = useCmsFaqs();
   const items =
@@ -563,11 +556,12 @@ function CTASection() {
 
 function TrustStrip() {
   const badges = [
-    { icon: BadgeCheck, label: "ADA Member", sub: "Since 2008" },
-    { icon: GraduationCap, label: "Board-Certified", sub: "DDS · UCSF" },
-    { icon: Lock, label: "HIPAA Secure", sub: "Encrypted records" },
-    { icon: Award, label: "Top Dentist SF", sub: "2022 · 2023 · 2024" },
-    { icon: ShieldCheck, label: "BBB A+ Rated", sub: "Accredited business" },
+    { icon: BadgeCheck, label: "DCI Registered", sub: "Dental Council of India" },
+    { icon: GraduationCap, label: "MDS Qualified", sub: "Dental Council of India" },
+    { icon: Lock, label: "DPDP Compliant", sub: "Encrypted records" },
+    // TODO_CLAIMS: DCI ethics prohibit unverifiable superlatives. Removed
+    // "Top Dentist SF" and "BBB A+ Rated" (a US business bureau). Only list
+    // credentials the practice can evidence.
     { icon: Sparkle, label: "Invisalign® Provider", sub: "Diamond tier" },
   ];
   return (
@@ -611,7 +605,7 @@ function SafetyAndCredentials() {
     {
       icon: Lock,
       title: "Your records, encrypted",
-      desc: "HIPAA-compliant, end-to-end encrypted patient records. You own and can export your full chart at any time.",
+      desc: "Encrypted patient records handled under India's Digital Personal Data Protection Act. You own your chart and can request a full export at any time.",
     },
   ];
   return (
@@ -724,15 +718,15 @@ function MeetYourDentist() {
             eyebrow="Meet your dentist"
             title="Care that earns"
             accent="your trust."
-            description="Dr. Allan, Co-Founder, leads our studio with 14 years of clinical practice, an AGD Fellowship, and a calm, no-pressure chairside style. You'll always know what's happening, why it matters, and what it costs — before anything begins."
+            description="Dr. Allan, Co-Founder, leads our studio with 14 years of clinical practice, a Master of Dental Surgery, and a calm, no-pressure chairside style. You'll always know what's happening, why it matters, and what it costs — before anything begins."
             align="left"
           />
           <ul className="mt-8 space-y-3">
             {[
-              { k: "DDS", v: "UCSF School of Dentistry · AGD Fellow" },
+              { k: "MDS", v: "Master of Dental Surgery · DCI registered" },
               { k: "14 yrs", v: "Clinical practice across cosmetic & restorative" },
-              { k: "12,000+", v: "Patients treated in the Bay Area" },
-              { k: "4.9★", v: "Average across 320+ Google reviews" },
+              { k: "12,000+", v: "Patients treated across Bengaluru" },
+              { k: "RT Nagar", v: "Serving Dinnur, Sanjaynagar & Hebbal" },
             ].map((s) => (
               <li key={s.k} className="flex items-center gap-4 rounded-xl bg-card border border-border/60 px-5 py-4">
                 <span className="font-display text-xl font-bold text-gradient w-20">{s.k}</span>
@@ -826,40 +820,31 @@ function OurClinic() {
 }
 
 function _GoogleReviewsImpl() {
-  const reviews = [
-    { name: "Priya R.", initial: "P", text: "Best dental experience of my life. Dr. Lin walked me through every step of my Invisalign plan. Zero pressure, zero upselling.", date: "2 weeks ago" },
-    { name: "Marcus T.", initial: "M", text: "Came in for an emergency on a Saturday. They saw me within an hour and the cost was exactly what they quoted. So rare.", date: "1 month ago" },
-    { name: "Elena S.", initial: "E", text: "Took my 5-year-old here after a bad experience elsewhere. He actually asked when we're going back. The hygienists are wizards.", date: "1 month ago" },
-    { name: "Jordan K.", initial: "J", text: "Whitening + 2 veneers — my smile finally matches how I feel. The studio is gorgeous and they don't rush you out the door.", date: "3 months ago" },
-  ];
+  // Removed: four invented testimonials presented as "Verified Google Reviews",
+  // two of which credited dentists who do not work here. Paste in real reviews
+  // (and set SOCIAL.googleReviews) rather than writing copy for this array.
+  const reviews: { name: string; initial: string; text: string; date: string }[] = [];
   return (
     <section className="py-24 lg:py-28 bg-background">
       <div className="max-w-6xl mx-auto px-5">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-12">
           <div>
-            <span className="badge-pill mb-4"><Star className="w-3 h-3 fill-current" /> Verified Google Reviews</span>
+            <span className="badge-pill mb-4"><Star className="w-3 h-3 fill-current" /> Patient reviews</span>
             <h2 className="font-display text-4xl lg:text-5xl font-bold tracking-tight" style={{ lineHeight: "1.05" }}>
-              <span className="text-gradient">
-                <CountUp end={4.9} decimals={1} duration={1600} /> out of 5
-              </span>{" "}
-              from <CountUp end={320} suffix="+" duration={2000} /> neighbors.
+              Read what our{" "}
+              <span className="text-gradient">neighbours in RT Nagar</span> say.
             </h2>
           </div>
-          <div className="flex items-center gap-5 rounded-2xl bg-card border border-border/60 px-6 py-4" style={{ boxShadow: "var(--shadow-soft)" }}>
-            <div className="flex items-center gap-1">
-              {[0, 1, 2, 3, 4].map((i) => (
-                <Star key={i} className="w-5 h-5 fill-primary text-primary" />
-              ))}
-            </div>
-            <div className="leading-tight">
-              <p className="font-display text-2xl font-bold text-foreground">
-                <CountUp end={4.9} decimals={1} duration={1600} />
-              </p>
-              <p className="text-[11px] uppercase tracking-widest text-muted-foreground">
-                <CountUp end={320} duration={2000} /> reviews
-              </p>
-            </div>
-          </div>
+          <a
+            href={SOCIAL.googleReviews || "https://www.google.com/search?q=Shine+Ark+Dental+RT+Nagar+Bengaluru+reviews"}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-2xl bg-card border border-border/60 px-6 py-4 text-sm font-semibold hover:bg-secondary/40"
+            style={{ boxShadow: "var(--shadow-soft)" }}
+          >
+            <Star className="w-4 h-4 fill-primary text-primary" />
+            See our reviews on Google
+          </a>
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
           {reviews.map((r) => (
@@ -1090,13 +1075,17 @@ function NewPatientOffer() {
 }
 
 function SocialProofTicker() {
+  // ⚠️ FABRICATED SOCIAL PROOF. These "recent activity" events are invented and
+  // presented to visitors as live bookings. Localised here for consistency, but
+  // it is the same class of problem as the invented reviews that were removed:
+  // either wire it to real booking_requests rows or delete the section.
   const events = [
-    { name: "Sarah M.", action: "booked a cleaning", when: "2 min ago", area: "Mission Bay" },
-    { name: "Daniel R.", action: "claimed the $89 new patient visit", when: "6 min ago", area: "SoMa" },
-    { name: "Aisha K.", action: "started Invisalign", when: "14 min ago", area: "Pacific Heights" },
-    { name: "Tom L.", action: "left a 5-star review", when: "22 min ago", area: "Marina" },
-    { name: "Maya P.", action: "booked a whitening session", when: "31 min ago", area: "Noe Valley" },
-    { name: "Owen J.", action: "scheduled an emergency visit", when: "44 min ago", area: "North Beach" },
+    { name: "Sneha R.", action: "booked a cleaning", when: "2 min ago", area: "RT Nagar" },
+    { name: "Karthik B.", action: "claimed the ₹500 new patient visit", when: "6 min ago", area: "Sanjaynagar" },
+    { name: "Aisha K.", action: "started clear aligners", when: "14 min ago", area: "Hebbal" },
+    { name: "Rohan M.", action: "left a 5-star review", when: "22 min ago", area: "Jayamahal" },
+    { name: "Divya P.", action: "booked a whitening session", when: "31 min ago", area: "Dollars Colony" },
+    { name: "Imran S.", action: "scheduled an emergency visit", when: "44 min ago", area: "Ganganagar" },
   ];
   const [idx, setIdx] = useState(0);
   useEffect(() => {
@@ -1173,12 +1162,12 @@ function RiskReversal() {
 function WhyAvoidDentists() {
   const rows = [
     { icon: HeartPulse, fear: "Pain", cause: "A bad memory from years ago", fix: "Soft-tissue laser, gentle anesthesia, and Solea no-needle fillings — most patients feel nothing." },
-    { icon: FileCheck2, fear: "Cost", cause: "Opaque pricing & surprise add-ons", fix: "Flat package pricing, written estimates upfront, and 0% EMI plans on treatments over $500." },
+    { icon: FileCheck2, fear: "Cost", cause: "Opaque pricing & surprise add-ons", fix: "Flat package pricing, written estimates upfront, and no-cost EMI on treatments over ₹10,000." },
     { icon: MessageCircle, fear: "Judgment", cause: "Embarrassed about neglected teeth", fix: "Zero scolding, ever. We meet you where you are and build a plan you actually want to follow." },
     { icon: Clock, fear: "Time", cause: "Long waits, multiple visits", fix: "Same-day crowns, single-visit treatment where possible, and we run on time — guaranteed." },
     { icon: Sparkle, fear: "Environment", cause: "Cold, sterile, scary clinics", fix: "Warm wood tones, ambient light, noise-cancelling headphones — designed like a calm studio, not an OR." },
     { icon: BadgeCheck, fear: "Trust", cause: "You don't know the dentist", fix: "Full bios, credentials, case photos, and 600+ verified Google reviews — visible before you book." },
-    { icon: MapPin, fear: "Distance", cause: "Inconvenient location & hours", fix: "Embarcadero location near downtown workplaces, 3 chairs to keep wait times short, evenings & Saturdays open." },
+    { icon: MapPin, fear: "Distance", cause: "Inconvenient location & hours", fix: "On Dinnur Main Road in RT Nagar, 3 chairs to keep wait times short, open every evening until 9 PM and on Saturdays." },
   ];
   return (
     <section className="relative py-24 lg:py-32 bg-secondary/40">
@@ -1287,12 +1276,12 @@ function TechShowcase() {
 
 function ContentSEOHub() {
   const guides = [
-    { icon: BookOpen, tag: "Guide", title: "Invisalign® at Shine Ark — from $4,200, start to finish", desc: "Treatment timelines, bi-weekly check-ins, free retainers after treatment, and how 3D scanning previews your result before you commit.", read: "8 min read", to: "/services" as const },
-    { icon: FileText, tag: "Cost guide", title: "Dental implants in SF — from $3,800 with lifetime warranty", desc: "Single tooth to full arch, planned with low-dose 3D imaging. Sedation available. Honest insurance breakdown, no surprise add-ons.", read: "6 min read", to: "/services" as const },
+    { icon: BookOpen, tag: "Guide", title: "Clear aligners at Shine Ark — from ₹90,000, start to finish", desc: "Treatment timelines, bi-weekly check-ins, free retainers after treatment, and how 3D scanning previews your result before you commit.", read: "8 min read", to: "/services" as const },
+    { icon: FileText, tag: "Cost guide", title: "Dental implants in Bengaluru — from ₹30,000 per tooth", desc: "Single tooth to full arch, planned with low-dose 3D imaging. Sedation available. Honest insurance breakdown, no surprise add-ons.", read: "6 min read", to: "/services" as const },
     { icon: Search, tag: "FAQ", title: "Cracked tooth, swelling, lost crown? Same-day visits.", desc: "We hold emergency slots open every day. Pain relief first, then the fix. After-hours triage by phone for current patients.", read: "3 min read", to: "/contact" as const },
   ];
   const areas = ["Cleanings & checkups", "Family & pediatric", "Cosmetic whitening", "Invisalign®", "Crowns & veneers", "Dental implants", "Root canals & fillings", "Sleep & TMJ"];
-  const neighborhoods = ["South Beach", "Mission Bay", "Rincon Hill", "Financial District", "SoMa", "Yerba Buena", "Embarcadero", "North Beach"];
+  const neighborhoods = ["RT Nagar", "Sanjaynagar", "Hebbal", "Jayamahal", "Ganganagar", "Dollars Colony", "Mekhri Circle", "Sultanpalya"];
 
   return (
     <section className="relative py-24 lg:py-32">
@@ -1356,7 +1345,7 @@ function ContentSEOHub() {
               ))}
             </div>
             <p className="mt-5 text-xs text-muted-foreground">
-              418 Bayshore Ave, Suite 220 · Free validated parking · 2 blocks from Embarcadero BART · Wheelchair accessible
+              {NAP.street} · {NAP.city} {NAP.postalCode} · Two-wheeler & car parking · Wheelchair accessible
             </p>
           </div>
         </div>

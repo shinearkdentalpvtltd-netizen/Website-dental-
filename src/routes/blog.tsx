@@ -1,11 +1,36 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BookOpen, Clock } from "lucide-react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useMemo } from "react";
+import { ArrowRight, BookOpen, Clock, Search, X } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SectionHeader } from "@/components/SectionHeader";
 import { BLOG_POSTS } from "@/lib/blog-posts";
 
+/**
+ * `category` travels as a slug ("cost-insurance"), never the display label.
+ * A label like "Cost & Insurance" is serialised with a bare `&`, which splits
+ * the query string — the link then loads with no category at all.
+ */
+type BlogSearch = { q?: string; category?: string };
+
+const categorySlug = (label: string) =>
+  label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/** Slug -> display label, for every category present in the posts. */
+const CATEGORY_BY_SLUG = new Map(
+  BLOG_POSTS.map((p) => [categorySlug(p.category), p.category as string]),
+);
+
 export const Route = createFileRoute("/blog")({
+  validateSearch: (search: Record<string, unknown>): BlogSearch => {
+    const raw = search["category"];
+    const slug = typeof raw === "string" ? categorySlug(raw) : "";
+    return {
+      q: typeof search["q"] === "string" && search["q"].trim() ? search["q"] : undefined,
+      // Unknown slugs fall back to "all" rather than rendering an empty page.
+      category: CATEGORY_BY_SLUG.has(slug) ? slug : undefined,
+    };
+  },
   head: () => ({
     meta: [
       { title: "Dental Blog | Shine Ark Dental RT Nagar, Bengaluru" },
@@ -40,10 +65,47 @@ export const Route = createFileRoute("/blog")({
   component: BlogIndex,
 });
 
-const CATEGORIES = ["All", "Treatments", "Prevention", "Cost & Insurance", "Emergencies"] as const;
+/** Derived from the posts so the filter bar can never drift from the content. */
+const CATEGORIES = ["All", ...Array.from(new Set(BLOG_POSTS.map((p) => p.category)))];
+
+function matches(post: (typeof BLOG_POSTS)[number], query: string) {
+  const haystack = [post.title, post.excerpt, post.category, ...post.keywords]
+    .join(" ")
+    .toLowerCase();
+  // Every term must appear somewhere, so extra words narrow rather than widen.
+  return query
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean)
+    .every((term) => haystack.includes(term));
+}
 
 function BlogIndex() {
-  const [featured, ...rest] = BLOG_POSTS;
+  const navigate = useNavigate({ from: "/blog" });
+  const { q, category } = Route.useSearch();
+  const query = q ?? "";
+  const activeCategory = (category && CATEGORY_BY_SLUG.get(category)) || "All";
+
+  const setSearch = (next: BlogSearch) => {
+    navigate({
+      search: (prev: BlogSearch) => ({ ...prev, ...next }),
+      replace: true,
+      resetScroll: false,
+    });
+  };
+
+  const results = useMemo(() => {
+    const trimmed = query.trim();
+    return BLOG_POSTS.filter(
+      (p) =>
+        (activeCategory === "All" || p.category === activeCategory) &&
+        (!trimmed || matches(p, trimmed)),
+    );
+  }, [query, activeCategory]);
+
+  const isFiltering = Boolean(query.trim()) || activeCategory !== "All";
+  const [featured, ...rest] = results;
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
@@ -61,7 +123,71 @@ function BlogIndex() {
         </div>
       </section>
 
-      {/* Featured */}
+      {/* Search + category filter */}
+      <section className="pt-12 lg:pt-16">
+        <div className="max-w-6xl mx-auto px-5">
+          <div className="relative">
+            <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
+            <label htmlFor="blog-search" className="sr-only">
+              Search articles
+            </label>
+            <input
+              id="blog-search"
+              type="search"
+              value={query}
+              onChange={(e) => setSearch({ q: e.target.value || undefined })}
+              placeholder="Search articles — implants, whitening, cost…"
+              // blog-search-input hides the native WebKit clear button, which
+              // would otherwise sit next to our own clear control.
+              className="blog-search-input w-full rounded-2xl border border-border/60 bg-card py-3.5 pl-11 pr-11 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setSearch({ q: undefined })}
+                aria-label="Clear search"
+                className="absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 inline-flex items-center justify-center rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground transition"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+
+          <div className="mt-4 flex flex-wrap gap-2">
+            {CATEGORIES.map((c) => {
+              const active = c === activeCategory;
+              return (
+                <button
+                  key={c}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setSearch({ category: c === "All" ? undefined : categorySlug(c) })}
+                  className={`text-sm px-4 py-2 rounded-full border transition-all ${
+                    active
+                      ? "border-primary bg-primary text-primary-foreground font-medium"
+                      : "border-border bg-background text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                  }`}
+                >
+                  {c}
+                </button>
+              );
+            })}
+          </div>
+
+          {isFiltering && (
+            <p className="mt-5 text-sm text-muted-foreground" role="status" aria-live="polite">
+              {results.length === 0
+                ? "No articles matched."
+                : `${results.length} article${results.length === 1 ? "" : "s"}`}
+              {query.trim() && <> for “<span className="text-foreground">{query.trim()}</span>”</>}
+              {activeCategory !== "All" && <> in {activeCategory}</>}
+            </p>
+          )}
+        </div>
+      </section>
+
+      {/* Featured — only when browsing the unfiltered journal */}
+      {!isFiltering && featured && (
       <section className="py-16 lg:py-20">
         <div className="max-w-6xl mx-auto px-5">
           <Link
@@ -91,24 +217,38 @@ function BlogIndex() {
           </Link>
         </div>
       </section>
-
-      {/* Categories filter (visual only — static) */}
-      <section className="pb-6">
-        <div className="max-w-6xl mx-auto px-5">
-          <div className="flex flex-wrap gap-2">
-            {CATEGORIES.map((c) => (
-              <span key={c} className="badge-pill bg-secondary/50">{c}</span>
-            ))}
-          </div>
-        </div>
-      </section>
+      )}
 
       {/* Posts grid */}
       <section className="py-12 lg:py-16">
         <div className="max-w-6xl mx-auto px-5">
-          <SectionHeader eyebrow="All articles" title="Latest" accent="from our journal." />
+          {isFiltering ? (
+            <SectionHeader eyebrow="Results" title="Matching" accent="articles." />
+          ) : (
+            <SectionHeader eyebrow="All articles" title="Latest" accent="from our journal." />
+          )}
+
+          {results.length === 0 && (
+            <div className="mt-12 rounded-3xl border border-border/60 bg-card p-10 text-center">
+              <p className="font-display text-xl font-semibold text-foreground">
+                Nothing matched that search.
+              </p>
+              <p className="mt-3 text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
+                Try a broader term, or clear the filters to browse everything we've written.
+              </p>
+              <button
+                type="button"
+                onClick={() => setSearch({ q: undefined, category: undefined })}
+                className="mt-6 inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-primary-foreground active:scale-[0.98]"
+                style={{ background: "var(--gradient-primary)" }}
+              >
+                Clear filters
+              </button>
+            </div>
+          )}
+
           <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {rest.map((p) => (
+            {(isFiltering ? results : rest).map((p) => (
               <Link
                 key={p.slug}
                 to="/blog/$slug"
@@ -136,6 +276,11 @@ function BlogIndex() {
       </section>
 
       <SiteFooter />
+
+      <style>{`
+        .blog-search-input::-webkit-search-cancel-button,
+        .blog-search-input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+      `}</style>
     </div>
   );
 }

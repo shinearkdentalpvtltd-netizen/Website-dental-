@@ -8,6 +8,7 @@ import teamImg from "@/assets/dental-team.jpg";
 import studioImg from "@/assets/dental-studio.jpg";
 import smileImg from "@/assets/dental-smile.jpg";
 import heroImg from "@/assets/hero-bg.jpg";
+import { DOCTORS } from "@/lib/site-config";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -27,10 +28,9 @@ export const Route = createFileRoute("/about")({
 });
 
 const TEAM = [
-  { name: "Dr. Amelia Park", role: "Founder & Lead Dentist", bio: "20 years of practice. UCSF trained, AGD Fellow. Believes good dentistry should feel uneventful.", initials: "AP", credentials: ["DDS", "FAGD", "UCSF"] },
-  { name: "Dr. Marcus Chen", role: "Cosmetic & Implants", bio: "Specializes in implants and full-mouth restoration. Invisalign Diamond Provider since 2019.", initials: "MC", credentials: ["DDS", "MS Prosth.", "Invisalign Diamond+"] },
-  { name: "Sara Okonkwo, RDH", role: "Lead Hygienist", bio: "Beloved by anxious patients and curious kids alike. Has the lightest touch on the team.", initials: "SO", credentials: ["RDH", "BSDH"] },
-  { name: "Jamie Reyes", role: "Patient Coordinator", bio: "Your first hello and your warm goodbye. Insurance whisperer and CareCredit specialist.", initials: "JR", credentials: ["DA", "Bilingual EN/ES"] },
+  // Sourced from DOCTORS in site-config so the team is defined in exactly one place.
+  ...DOCTORS.map((d) => ({ name: d.name, role: d.role, bio: d.bio, initials: d.initials, credentials: d.credentials })),
+  // TODO_TEAM: replace with the practice's actual hygienist and coordinator.
 ];
 
 const VALUES = [
@@ -41,10 +41,8 @@ const VALUES = [
 ];
 
 const AWARDS = [
-  { label: "Top Dentist SF", year: "2023 · 2024" },
-  { label: "Invisalign Diamond+", year: "Provider since 2019" },
-  { label: "ADA Member Practice", year: "Since 2004" },
-  { label: "Google", year: "4.9 ★ · 320+ reviews" },
+  // TODO_AWARDS: list only credentials the practice actually holds, with evidence.
+  { label: "Dental Council of India", year: "Registered practice" },
 ];
 
 function AboutPage() {
@@ -114,7 +112,7 @@ function AboutPage() {
               care is coordinated, calm, and never rushed. Every operatory uses iTero digital scanners and CBCT 3D imaging — no goopy impressions, no guesswork.
             </p>
             <p>
-              We're proud to be HIPAA-compliant, ADA-accredited, and a Top Dentist SF practice for two years running.
+              We're registered with the Dental Council of India, handle patient data under the Digital Personal Data Protection Act, and follow current infection-control protocol on every instrument we use.
               But what we really care about is the small stuff — the warm towel, the right music, the moment we sit down and actually listen.
             </p>
           </div>

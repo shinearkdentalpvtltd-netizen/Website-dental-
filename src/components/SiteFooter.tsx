@@ -1,7 +1,11 @@
 import { Link } from "@tanstack/react-router";
+import { useState } from "react";
 import { MapPin, Phone, Mail, Instagram, ArrowUpRight, ShieldCheck, Award, BadgeCheck } from "lucide-react";
-import logo from "@/assets/logo.png";
-import { NAP, TEL_HREF, MAILTO_HREF, HOURS, SOCIAL } from "@/lib/site-config";
+import { toast } from "sonner";
+import logo from "@/assets/logo.svg";
+import { NAP, TEL_HREF, MAILTO_HREF, HOURS, SOCIAL, formatHours } from "@/lib/site-config";
+import { trackEvent } from "@/lib/analytics";
+import { subscribeToNewsletter } from "@/server/subscribe-newsletter";
 
 const LINKS_PRACTICE = [
   { label: "Services", to: "/services" as const },
@@ -39,19 +43,7 @@ export function SiteFooter() {
                 One short email. Real advice from our dentists. No spam — ever.
               </p>
             </div>
-            <form
-              onSubmit={(e) => e.preventDefault()}
-              className="flex flex-col sm:flex-row gap-2 lg:justify-end"
-            >
-              <input
-                type="email"
-                placeholder="you@example.com"
-                className="flex-1 lg:max-w-xs rounded-xl bg-white/95 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-white/40"
-              />
-              <button className="rounded-xl bg-foreground text-background px-5 py-3 text-sm font-semibold hover:opacity-90 transition active:scale-[0.97]">
-                Subscribe
-              </button>
-            </form>
+            <NewsletterForm />
           </div>
         </div>
 
@@ -64,8 +56,8 @@ export function SiteFooter() {
               Calm, modern dentistry in RT Nagar, Bengaluru. We treat patients of every age with care, precision, and a gentle touch.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Badge icon={ShieldCheck} label="HIPAA" />
-              <Badge icon={Award} label="ADA member" />
+              <Badge icon={ShieldCheck} label="DPDP compliant" />
+              <Badge icon={Award} label="DCI registered" />
               <Badge icon={BadgeCheck} label="Invisalign Diamond+" />
             </div>
           </div>
@@ -119,7 +111,7 @@ export function SiteFooter() {
               {HOURS.map((h) => (
                 <span key={h.day} className="contents">
                   <span>{h.day}</span>
-                  <span className="text-foreground text-right">{h.hours}</span>
+                  <span className="text-foreground text-right">{formatHours(h)}</span>
                 </span>
               ))}
             </div>
@@ -131,7 +123,7 @@ export function SiteFooter() {
           <div className="flex items-center gap-6">
             <Link to="/privacy" className="hover:text-foreground">Privacy</Link>
             <Link to="/terms" className="hover:text-foreground">Terms</Link>
-            <Link to="/hipaa" className="hover:text-foreground">HIPAA</Link>
+            <Link to="/data-protection" className="hover:text-foreground">Data protection</Link>
             {SOCIAL.instagram ? (
               <a href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-foreground inline-flex items-center gap-1.5"><Instagram className="w-3.5 h-3.5" /> Instagram</a>
             ) : null}
@@ -139,6 +131,68 @@ export function SiteFooter() {
         </div>
       </div>
     </footer>
+  );
+}
+
+function NewsletterForm() {
+  const [email, setEmail] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [done, setDone] = useState(false);
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const value = email.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+      toast.error("Please enter a valid email address.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const result = await subscribeToNewsletter({ data: { email: value, source: "site_footer" } });
+      trackEvent("newsletter_subscribed", { is_new: result.isNew });
+      toast.success(
+        result.isNew
+          ? "You're on the list — first tips land next month."
+          : "You're already subscribed — nothing more to do.",
+      );
+      setEmail("");
+      setDone(true);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Please try again.";
+      toast.error(`Couldn't sign you up. ${message}`);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <form onSubmit={submit} className="flex flex-col sm:flex-row gap-2 lg:justify-end">
+      <label htmlFor="newsletter-email" className="sr-only">
+        Email address
+      </label>
+      <input
+        id="newsletter-email"
+        type="email"
+        name="email"
+        autoComplete="email"
+        value={email}
+        onChange={(e) => {
+          setEmail(e.target.value);
+          if (done) setDone(false);
+        }}
+        disabled={submitting}
+        placeholder="you@example.com"
+        className="flex-1 lg:max-w-xs rounded-xl bg-white/95 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-white/40 disabled:opacity-70"
+      />
+      <button
+        type="submit"
+        disabled={submitting}
+        className="rounded-xl bg-foreground text-background px-5 py-3 text-sm font-semibold hover:opacity-90 transition active:scale-[0.97] disabled:opacity-70"
+      >
+        {submitting ? "Signing up…" : done ? "Subscribed ✓" : "Subscribe"}
+      </button>
+    </form>
   );
 }
 

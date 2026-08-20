@@ -5,18 +5,29 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SectionHeader } from "@/components/SectionHeader";
 import { SOCIAL } from "@/lib/site-config";
 
-type Review = { name: string; rating: number; date: string; source: "Google" | "Yelp"; service: string; text: string };
+/**
+ * Patient reviews.
+ *
+ * The eight testimonials that used to live here were invented placeholder copy
+ * carrying real-looking names, dates and "Google"/"Yelp" attributions — two of
+ * them crediting dentists who do not work at this practice. Publishing invented
+ * testimonials as genuine is a consumer-protection problem, so they were removed
+ * rather than rewritten with Indian names.
+ *
+ * To populate this page, paste in reviews the practice has actually received
+ * (Google Business Profile is the usual source) and set SOCIAL.googleReviews.
+ * Keep `source` accurate to where each review was really posted.
+ */
+type Review = {
+  name: string;
+  rating: number;
+  date: string;
+  source: "Google" | "JustDial" | "Practo";
+  service: string;
+  text: string;
+};
 
-const REVIEWS: Review[] = [
-  { name: "Priya R.", rating: 5, date: "May 2026", source: "Google", service: "Invisalign", text: "Six months in and my smile is already where I hoped it would be at the end. Dr. Chen explained every step, and the 3D preview was wild — it actually matched the result." },
-  { name: "Marcus T.", rating: 5, date: "Apr 2026", source: "Google", service: "Emergency", text: "Cracked a molar on a Saturday. They saw me within 90 minutes and had me out of pain before noon. No upsell, just real care." },
-  { name: "Jenna L.", rating: 5, date: "Apr 2026", source: "Yelp", service: "Veneers", text: "I'd been quoted veneers at two other places and walked out. Shine Ark took the time to do a mock-up first so I could see and feel the result. Game-changer." },
-  { name: "David K.", rating: 5, date: "Mar 2026", source: "Google", service: "Cleanings", text: "First time I've ever looked forward to a cleaning. The GBT method is so much gentler — no scraping, no jaw fatigue, and my teeth feel polished for weeks." },
-  { name: "Sarah M.", rating: 5, date: "Mar 2026", source: "Google", service: "Implants", text: "Single implant, top molar. The digital guide made the surgery feel routine. Three months in, I forget which tooth it is." },
-  { name: "Aaron P.", rating: 5, date: "Feb 2026", source: "Yelp", service: "Whitening", text: "Eight shades brighter in an hour. Zero sensitivity, no fake feeling. The take-home kit keeps it stable." },
-  { name: "Lena G.", rating: 5, date: "Feb 2026", source: "Google", service: "Family care", text: "Three kids under 8, and every one of them is happy to come back. The team makes it feel like a treat, not a chore." },
-  { name: "Carlos V.", rating: 5, date: "Jan 2026", source: "Google", service: "Care Plan", text: "Lost my dental insurance after switching jobs. The Care Plan paid for itself in two visits and saved me a fortune on a crown." },
-];
+const REVIEWS: Review[] = [];
 
 export const Route = createFileRoute("/reviews")({
   head: () => ({
@@ -40,12 +51,12 @@ function ReviewsPage() {
 
       <section className="relative overflow-hidden mesh-bg">
         <div className="relative max-w-5xl mx-auto px-5 py-20 lg:py-28 text-center">
-          <span className="badge-pill mx-auto"><Star className="w-3 h-3" /> 4.9 stars, 800+ reviews</span>
+          <span className="badge-pill mx-auto"><Star className="w-3 h-3" /> Verified patient reviews</span>
           <h1 className="font-display mt-5 text-5xl lg:text-6xl font-bold tracking-tight" style={{ lineHeight: "1.05" }}>
             What our patients <span className="italic font-normal text-gradient">actually say.</span>
           </h1>
           <p className="mt-5 text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed">
-            Verified reviews from Google and Yelp. No filtering, no incentives — just what real patients wrote after their visits.
+            Reviews our patients left on Google after their visits. No filtering, no incentives — and nothing written by us.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             {SOCIAL.googleReviews && (
@@ -53,9 +64,9 @@ function ReviewsPage() {
                 Read all Google reviews <ArrowRight className="w-4 h-4" />
               </a>
             )}
-            {SOCIAL.yelp && (
-              <a href={SOCIAL.yelp} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold border border-border bg-card hover:bg-secondary/40">
-                Read on Yelp <ArrowRight className="w-4 h-4" />
+            {SOCIAL.justdial && (
+              <a href={SOCIAL.justdial} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold border border-border bg-card hover:bg-secondary/40">
+                Read on JustDial <ArrowRight className="w-4 h-4" />
               </a>
             )}
           </div>
@@ -64,6 +75,31 @@ function ReviewsPage() {
 
       <section className="py-20">
         <div className="max-w-6xl mx-auto px-5">
+          {REVIEWS.length === 0 && (
+            <div className="rounded-3xl border border-border/60 bg-card p-10 text-center max-w-2xl mx-auto">
+              <Quote className="w-7 h-7 text-primary mx-auto mb-4" />
+              <p className="font-display text-xl font-semibold">Our reviews live on Google.</p>
+              <p className="mt-3 text-sm text-muted-foreground leading-relaxed max-w-md mx-auto">
+                We would rather send you to the unedited source than hand-pick quotes for our own website.
+                Read what patients in RT Nagar have written, then judge for yourself.
+              </p>
+              <div className="mt-7 flex flex-wrap justify-center gap-3">
+                <a
+                  href={SOCIAL.googleReviews || "https://www.google.com/search?q=Shine+Ark+Dental+RT+Nagar+Bengaluru+reviews"}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-primary-foreground"
+                  style={{ background: "var(--gradient-primary)" }}
+                >
+                  Read our Google reviews <ArrowRight className="w-4 h-4" />
+                </a>
+                <Link to="/contact" className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold border border-border bg-background hover:bg-secondary/50">
+                  Book a visit
+                </Link>
+              </div>
+            </div>
+          )}
+
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             {REVIEWS.map((r) => (
               <article key={r.name + r.date} className="rounded-3xl bg-card border border-border/60 p-7 ring-frame">

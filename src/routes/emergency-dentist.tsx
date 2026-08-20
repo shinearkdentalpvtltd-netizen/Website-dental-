@@ -56,19 +56,19 @@ const DIAGNOSIS_STEPS = [
 ];
 
 const PRICING = [
-  { label: "Triage Exam + Targeted X-Ray", price: "$120", flat: true },
-  { label: "Extraction (simple)", price: "from $220" },
-  { label: "Temporary Filling", price: "from $145" },
-  { label: "Crown Re-cement", price: "from $130" },
-  { label: "Root Canal (start / pain relief)", price: "from $385" },
-  { label: "Abscess Drainage", price: "from $190" },
+  { label: "Triage Exam + Targeted X-Ray", price: "₹400", flat: true },
+  { label: "Extraction (simple)", price: "from ₹1,200" },
+  { label: "Temporary Filling", price: "from ₹800" },
+  { label: "Crown Re-cementation", price: "from ₹1,000" },
+  { label: "Root Canal (start / pain relief)", price: "from ₹2,500" },
+  { label: "Abscess Drainage", price: "from ₹1,500" },
 ];
 
 const FAQ_ITEMS = [
   { q: "What counts as a dental emergency?", a: "Severe pain, swelling, knocked-out tooth, broken tooth with sharp edges, lost crown or filling, dental trauma after an accident, or uncontrolled bleeding after extraction. When in doubt — call us." },
   { q: "Do you take walk-ins?", a: "Yes. Call first if possible so we can prepare and minimize your wait, but we never turn away a true emergency during open hours." },
   { q: "What if I'm not a current patient?", a: "Emergency care is open to everyone — no prior relationship required. Bring ID, insurance card if you have one, and any medications you're taking." },
-  { q: "How much does an emergency visit cost?", a: "The triage exam + targeted X-ray is a flat $120. Treatment (extraction, root canal start, temporary filling) is quoted at the visit before we proceed. Most PPO insurance accepted." },
+  { q: "How much does an emergency visit cost?", a: "The triage exam and targeted X-ray is a flat ₹400. Any treatment — extraction, root canal start, temporary filling — is quoted to you at the visit before we proceed. UPI, cards and cash accepted." },
   { q: "Knocked-out tooth — what do I do?", a: "Pick it up by the crown (never the root). Rinse gently with milk or saline. If you can, place it back in the socket; otherwise store in milk and call us immediately. Re-implantation success drops sharply after 60 minutes." },
 ];
 
@@ -257,7 +257,7 @@ function EmergencyPage() {
 
           <aside className="rounded-3xl bg-card border border-border/60 p-7 ring-frame lg:sticky lg:top-24">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">Estimated diagnostic fee</p>
-            <p className="font-display text-3xl font-bold mt-2">$120</p>
+            <p className="font-display text-3xl font-bold mt-2">₹400</p>
             <p className="text-sm text-muted-foreground mt-1">Emergency Exam + Targeted X-Ray</p>
             <Link
               to="/contact"
@@ -311,7 +311,7 @@ function EmergencyPage() {
             ))}
           </div>
           <p className="mt-4 text-xs text-muted-foreground text-center">
-            Final treatment quoted at the visit before we proceed. Most PPO insurance accepted.
+            Final treatment quoted at the visit before we proceed. UPI, cards and cash accepted.
           </p>
         </div>
       </section>
@@ -344,7 +344,7 @@ function EmergencyPage() {
                   Head straight to the ER instead.
                 </h3>
                 <p className="mt-4 text-muted-foreground leading-relaxed">
-                  If your dental emergency is joined by marked facial swelling extending into your jaw or neck, a fever above <strong className="text-foreground">101.5°F</strong>, or any difficulty breathing, swallowing, or closing your airway — seek immediate treatment at <strong className="text-foreground">San Francisco General Hospital</strong> or your nearest hospital ER.
+                  If your dental emergency is joined by marked facial swelling extending into your jaw or neck, a fever above <strong className="text-foreground">38.5°C</strong>, or any difficulty breathing, swallowing, or closing your airway — seek immediate treatment at your nearest hospital emergency department.
                 </p>
                 <p className="mt-3 text-muted-foreground leading-relaxed">
                   These symptoms signal systemic bacterial spread that requires immediate emergency IV antibiotics — care a dental office cannot deliver.

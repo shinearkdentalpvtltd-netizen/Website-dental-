@@ -12,7 +12,7 @@ export const SITE: {
   logoPath: string;
 } = {
   name: "Shine Ark Dental",
-  legalName: "Shine Ark Dental, PC", // TODO_LEGAL_NAME
+  legalName: "Shine Ark Dental", // TODO_LEGAL_NAME — exact registered entity name
   tagline: "Gentle, modern dentistry in RT Nagar, Bengaluru",
   description:
     "Calm, modern dental care for the whole family. Cleanings, whitening, Invisalign, implants, veneers and more.",
@@ -53,17 +53,60 @@ export const NAP: {
   googleCalendarBookingUrl: "", // TODO_GCAL_BOOKING_URL
 };
 
-export const HOURS = [
-  { day: "Mon – Wed", hours: "10PM – 9PM" },
-  { day: "Thursday", hours: "10PM – 9PM" },
-  { day: "Friday", hours: "10PM – 9PM" },
-  { day: "Saturday", hours: "6PM -9PM" },
-] as const;
+export type OpeningHours = {
+  /** Label shown in the footer and on /contact. */
+  day: string;
+  /** schema.org day names this row covers. */
+  dayOfWeek: string[];
+  /** 24h "HH:MM", or null when closed. */
+  opens: string | null;
+  closes: string | null;
+};
+
+/**
+ * Single source of truth for opening hours — the footer, /contact and the
+ * LocalBusiness JSON-LD all render from this array.
+ *
+ * TODO_HOURS: confirm these against the real schedule. The previous display
+ * strings read "10PM – 9PM" (an impossible window, read as 10:00) and the
+ * JSON-LD independently claimed 09:00–18:00, so the two never agreed.
+ */
+export const HOURS: OpeningHours[] = [
+  { day: "Mon – Wed", dayOfWeek: ["Monday", "Tuesday", "Wednesday"], opens: "10:00", closes: "21:00" },
+  { day: "Thursday", dayOfWeek: ["Thursday"], opens: "10:00", closes: "21:00" },
+  { day: "Friday", dayOfWeek: ["Friday"], opens: "10:00", closes: "21:00" },
+  { day: "Saturday", dayOfWeek: ["Saturday"], opens: "18:00", closes: "21:00" },
+  { day: "Sunday", dayOfWeek: ["Sunday"], opens: null, closes: null },
+];
+
+/** "10:00" -> "10:00 AM". */
+function formatTime(value: string): string {
+  const [h, m] = value.split(":").map(Number);
+  const suffix = h < 12 ? "AM" : "PM";
+  const hour = h % 12 === 0 ? 12 : h % 12;
+  return `${hour}:${String(m).padStart(2, "0")} ${suffix}`;
+}
+
+/** Human-readable window for one row, e.g. "10:00 AM – 9:00 PM" or "Closed". */
+export function formatHours(entry: OpeningHours): string {
+  if (!entry.opens || !entry.closes) return "Closed";
+  return `${formatTime(entry.opens)} – ${formatTime(entry.closes)}`;
+}
+
+/** schema.org openingHoursSpecification, derived so it cannot drift from HOURS. */
+export function openingHoursSpecification() {
+  return HOURS.filter((h) => h.opens && h.closes).map((h) => ({
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: h.dayOfWeek.length === 1 ? h.dayOfWeek[0] : h.dayOfWeek,
+    opens: h.opens,
+    closes: h.closes,
+  }));
+}
 
 export const SOCIAL = {
   instagram: "", // TODO_INSTAGRAM_URL
   facebook: "", // TODO_FACEBOOK_URL
-  yelp: "", // TODO_YELP_URL
+  justdial: "", // TODO_JUSTDIAL_URL
   googleReviews: "", // TODO_GOOGLE_REVIEWS_URL
 } as const;
 
@@ -73,43 +116,65 @@ export type Doctor = {
   role: string;
   bio: string;
   credentials: string[];
-  licenseNumber?: string; // TODO add real CA DDS license #
+  /** Dental Council of India / State Dental Council registration number. */
+  licenseNumber?: string; // TODO_DCI_REG_NO
   initials: string;
 };
 
 export const DOCTORS: Doctor[] = [
-  // TODO: replace with real team data.
+  // TODO_TEAM: confirm bios, qualifications and DCI registration numbers.
   {
-    slug: "dr-amelia-park",
-    name: "Dr. Amelia Park",
-    role: "Founder & Lead Dentist",
-    bio: "20 years of practice. UCSF trained, AGD Fellow. Believes good dentistry should feel uneventful.",
-    credentials: ["DDS", "FAGD", "UCSF"],
-    initials: "AP",
-  },
-  {
-    slug: "dr-marcus-chen",
-    name: "Dr. Marcus Chen",
-    role: "Cosmetic & Implants",
-    bio: "Specializes in implants and full-mouth restoration. Invisalign Diamond Provider since 2019.",
-    credentials: ["DDS", "MS Prosth.", "Invisalign Diamond+"],
-    initials: "MC",
+    slug: "dr-allan-jebaseeli",
+    name: "Dr. Allan Jebaseeli",
+    role: "Chief Dentist & Founder",
+    bio: "Master of Dental Surgery. Focused on preventive, restorative, cosmetic and implant dentistry, with a preference for treatment that feels calm and uneventful.",
+    credentials: ["MDS", "Dental Council of India"],
+    initials: "AJ",
   },
 ];
 
-/** Insurance carriers actually accepted (for marquee + verification form). */
+/**
+ * Health insurers and TPAs commonly presented at Indian dental clinics.
+ *
+ * Routine dentistry is usually cash-pay in India — cover generally comes through
+ * a corporate/group OPD plan, an OPD rider, or cashless approval for surgical
+ * work. TODO_INSURERS: trim this to the panels the practice is actually empanelled with.
+ */
 export const INSURANCE_CARRIERS = [
-  "Delta Dental",
-  "Cigna",
-  "Aetna",
-  "MetLife",
-  "Guardian",
-  "United Healthcare",
-  "Blue Shield of California",
-  "Anthem",
-  "Humana",
-  "Principal",
+  "Star Health",
+  "HDFC ERGO",
+  "ICICI Lombard",
+  "Bajaj Allianz",
+  "Niva Bupa",
+  "Care Health",
+  "Tata AIG",
+  "Aditya Birla Health",
+  "New India Assurance",
+  "Corporate / group OPD plan",
 ] as const;
+
+/** Payment routes patients actually use locally. */
+export const PAYMENT_METHODS = [
+  "UPI",
+  "Cash",
+  "Debit & credit cards",
+  "No-cost EMI (3 / 6 / 9 months)",
+  "Net banking",
+] as const;
+
+/** Indian numbering: 250000 -> "2,50,000". */
+export function formatINR(amount: number): string {
+  const s = String(Math.round(amount));
+  if (s.length <= 3) return s;
+  const last3 = s.slice(-3);
+  const rest = s.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ",");
+  return `${rest},${last3}`;
+}
+
+/** "₹25,000" — the single place currency formatting is decided. */
+export function rupees(amount: number): string {
+  return `₹${formatINR(amount)}`;
+}
 
 /** Telephone href helper. */
 export const TEL_HREF = `tel:${NAP.phone.replace(/[^+\d]/g, "")}`;

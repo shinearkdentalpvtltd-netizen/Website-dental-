@@ -4,9 +4,9 @@ import { ArrowRight, MapPin, Phone, Mail, Clock, CalendarDays, ShieldCheck } fro
 import { toast } from "sonner";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { NAP, TEL_HREF, MAILTO_HREF, HOURS } from "@/lib/site-config";
+import { NAP, TEL_HREF, MAILTO_HREF, HOURS, formatHours } from "@/lib/site-config";
 import { trackEvent } from "@/lib/analytics";
-import { sendBookingEmail } from "@/server/send-booking-email";
+import { submitBookingRequest } from "@/server/submit-booking";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -72,15 +72,19 @@ function ContactPage() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.name || !form.email || !form.phone) {
+    if (!form.name.trim() || !form.email.trim() || !form.phone.trim()) {
       toast.error("Please fill in your name, email, and phone.");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      toast.error("That email address doesn't look right.");
       return;
     }
 
     setSubmitting(true);
 
     try {
-      await sendBookingEmail({
+      await submitBookingRequest({
         data: {
           name: form.name.trim(),
           email: form.email.trim(),
@@ -102,7 +106,7 @@ function ContactPage() {
       navigate({ to: "/thank-you" });
     } catch (error) {
       const message = error instanceof Error ? error.message : "Unknown error";
-      toast.error(`Something went wrong while sending the form. ${message}`);
+      toast.error(`We couldn't submit that. Please call us at ${NAP.phoneDisplay}. (${message})`);
     } finally {
       setSubmitting(false);
     }
@@ -156,7 +160,7 @@ function ContactPage() {
                         value={form.name}
                         onChange={(e) => setForm({ ...form, name: e.target.value })}
                         className="input"
-                        placeholder="Amelia Park"
+                        placeholder="Ananya Rao"
                       />
                     </Field>
                     <Field label="Phone" required>
@@ -165,7 +169,7 @@ function ContactPage() {
                         value={form.phone}
                         onChange={(e) => setForm({ ...form, phone: e.target.value })}
                         className="input"
-                        placeholder="(415) 555-0123"
+                        placeholder="+91 98450 00000"
                       />
                     </Field>
                   </div>
@@ -225,7 +229,7 @@ function ContactPage() {
                     Times shown are requests — we'll confirm the exact slot within the day.
                   </p>
                   <div className="flex flex-wrap gap-2 pt-1">
-                    {TIME_SLOTS.slice(0, 4).concat(TIME_SLOTS.slice(4, 8)).slice(0, 4).map((t) => (
+                    {TIME_SLOTS.slice(0, 4).map((t) => (
                         <button
                           type="button"
                           key={t}
@@ -282,7 +286,7 @@ function ContactPage() {
                 {HOURS.map((h) => (
                   <li key={h.day} className="flex justify-between gap-4">
                     <span>{h.day}</span>
-                    <span className="text-foreground">{h.hours}</span>
+                    <span className="text-foreground">{formatHours(h)}</span>
                   </li>
                 ))}
               </ul>

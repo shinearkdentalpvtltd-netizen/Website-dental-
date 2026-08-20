@@ -7,7 +7,7 @@ const DATA = {
   title: "Invisalign",
   accent: "in RT Nagar, Bengaluru.",
   intro: "Straighten your smile discreetly with custom-fit clear aligners. As a Diamond Provider, we plan every case in 3D so you see the final result before you start.",
-  priceFrom: "$3,800",
+  priceFrom: "₹90,000",
   duration: "30-45 min",
   visits: "6-18 mo",
   benefits: [
@@ -32,9 +32,9 @@ const DATA = {
   ],
   faqs: [
     { q: "How long does Invisalign take?", a: "Most adult cases finish in 9-15 months. Minor cases (Invisalign Lite) can be done in as little as 6 months. We give you an exact timeline at your consult." },
-    { q: "Does insurance cover it?", a: "Many PPO plans cover Invisalign as orthodontic treatment (typically $1,500-$3,000 of benefits). We verify your benefits for free." },
+    { q: "Does insurance cover it?", a: "Orthodontic treatment is rarely covered by Indian health policies, though some corporate OPD plans contribute. Send us your policy details and we will check, free. No-cost EMI over 3, 6 or 9 months is available either way." },
     { q: "Is it really invisible?", a: "Yes — the aligners are clear and form-fitting. In normal conversation, almost no one notices them." },
-    { q: "What about payment plans?", a: "We offer 0% APR financing for up to 24 months through CareCredit and Cherry, plus an in-house payment plan." },
+    { q: "What about payment plans?", a: "Yes — no-cost EMI over three, six or nine months on most debit and credit cards, plus an in-house instalment plan tied to your treatment stages." },
   ],
 };
 
@@ -49,7 +49,7 @@ export const Route = createFileRoute("/invisalign")({
       { property: "og:url", content: "/invisalign" },
     ],
     links: [{ rel: "canonical", href: "/invisalign" }],
-    scripts: serviceJsonLd({ name: "Invisalign Clear Aligners", description: DATA.intro, url: "/invisalign", faqs: DATA.faqs, priceFrom: "3800" }).map((j) => ({ type: "application/ld+json", children: JSON.stringify(j) })),
+    scripts: serviceJsonLd({ name: "Invisalign Clear Aligners", description: DATA.intro, url: "/invisalign", faqs: DATA.faqs, priceFrom: "90000" }).map((j) => ({ type: "application/ld+json", children: JSON.stringify(j) })),
   }),
   component: () => <ServiceDetailPage data={DATA} />,
 });

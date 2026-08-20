@@ -7,7 +7,7 @@ const DATA = {
   title: "Dental Implants",
   accent: "that feel like your own.",
   intro: "Replace a single tooth or a full arch with implants planned in 3D and placed with a digital surgical guide. Titanium-grade, biocompatible, built to last decades.",
-  priceFrom: "$3,200",
+  priceFrom: "₹30,000",
   duration: "60-90 min",
   visits: "2-4 over 3-6 mo",
   benefits: [
@@ -34,7 +34,7 @@ const DATA = {
     { q: "Does it hurt?", a: "Most patients report less discomfort than a tooth extraction. Local anesthesia, IV sedation, and a careful surgical protocol keep it manageable. Tylenol or ibuprofen usually covers post-op." },
     { q: "How long do implants last?", a: "With good hygiene, the implant itself often lasts a lifetime. The crown on top is typically replaced every 15-20 years." },
     { q: "Am I a candidate?", a: "Most healthy adults are. We screen for bone density and gum health at your consult. When bone is insufficient we can graft or use zygomatic implants." },
-    { q: "Are implants covered by insurance?", a: "Some PPO plans cover a portion (often $1,000-$2,000 per tooth). We verify benefits and offer 0% financing for the balance." },
+    { q: "Are implants covered by insurance?", a: "Implants are usually paid out of pocket in India, though some corporate OPD plans and cashless approvals contribute towards the surgical component. We check your policy free, and offer no-cost EMI on the balance." },
   ],
 };
 
@@ -49,7 +49,7 @@ export const Route = createFileRoute("/dental-implants")({
       { property: "og:url", content: "/dental-implants" },
     ],
     links: [{ rel: "canonical", href: "/dental-implants" }],
-    scripts: serviceJsonLd({ name: "Dental Implants", description: DATA.intro, url: "/dental-implants", faqs: DATA.faqs, priceFrom: "3200" }).map((j) => ({ type: "application/ld+json", children: JSON.stringify(j) })),
+    scripts: serviceJsonLd({ name: "Dental Implants", description: DATA.intro, url: "/dental-implants", faqs: DATA.faqs, priceFrom: "30000" }).map((j) => ({ type: "application/ld+json", children: JSON.stringify(j) })),
   }),
   component: () => <ServiceDetailPage data={DATA} />,
 });

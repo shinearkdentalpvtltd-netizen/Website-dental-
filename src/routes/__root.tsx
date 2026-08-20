@@ -8,7 +8,7 @@ import { MouseGlow } from "@/components/MouseGlow";
 import { FloatingBookCTA } from "@/components/FloatingBookCTA";
 import { NotFound } from "@/components/NotFound";
 import { RouteError } from "@/components/RouteError";
-import { SITE, NAP } from "@/lib/site-config";
+import { SITE, NAP, openingHoursSpecification } from "@/lib/site-config";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState } from "react";
 
@@ -87,7 +87,7 @@ export const Route = createRootRoute({
               url: SITE.url || "/",
               priceRange: "₹₹",
               currenciesAccepted: "INR",
-              paymentAccepted: "Cash, Credit Card, UPI, Insurance",
+              paymentAccepted: "Cash, UPI, Credit Card, Debit Card, Net Banking, EMI",
               founder: {
                 "@type": "Person",
                 "@id": "#dr-allan",
@@ -114,23 +114,17 @@ export const Route = createRootRoute({
                 email: NAP.email,
                 areaServed: "IN",
               },
-              openingHoursSpecification: [
-                { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday"], opens: "09:00", closes: "18:00" },
-                { "@type": "OpeningHoursSpecification", dayOfWeek: "Thursday", opens: "09:00", closes: "18:00" },
-                { "@type": "OpeningHoursSpecification", dayOfWeek: "Friday", opens: "09:00", closes: "18:00" },
-                { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "10:00", closes: "17:00" },
-              ],
+              openingHoursSpecification: openingHoursSpecification(),
               areaServed: [
                 { "@type": "City", name: "Bengaluru" },
                 { "@type": "AdministrativeArea", name: "Karnataka" },
               ],
               medicalSpecialty: ["CosmeticDentistry","Orthodontic","Pediatric","Endodontic"],
-              aggregateRating: {
-                "@type": "AggregateRating",
-                ratingValue: "4.9",
-                reviewCount: "320",
-                bestRating: "5",
-              },
+              // aggregateRating intentionally omitted. A rating a business
+              // publishes about itself is self-serving markup: it is ineligible
+              // for Google's star snippet, and the 4.9/320 previously declared
+              // here was not backed by any collected review data. Reinstate only
+              // from genuine reviews the practice actually holds.
               knowsAbout: [
                 "Invisalign", "Dental Implants", "Porcelain Veneers",
                 "Teeth Whitening", "Emergency Dentistry", "Root Canal Treatment",
@@ -172,7 +166,7 @@ export const Route = createRootRoute({
 
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en-IN" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>

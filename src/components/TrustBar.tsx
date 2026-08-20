@@ -1,8 +1,8 @@
 import { ShieldCheck, Award, BadgeCheck, Lock } from "lucide-react";
 
 const ITEMS = [
-  { icon: ShieldCheck, label: "HIPAA compliant" },
-  { icon: Award, label: "ADA member practice" },
+  { icon: ShieldCheck, label: "DPDP compliant" },
+  { icon: Award, label: "DCI registered practice" },
   { icon: BadgeCheck, label: "Invisalign Diamond+ Provider" },
   { icon: Lock, label: "Secure online booking" },
 ];

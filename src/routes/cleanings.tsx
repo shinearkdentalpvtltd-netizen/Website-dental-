@@ -7,7 +7,7 @@ const DATA = {
   title: "Cleanings & Exams",
   accent: "the way they should be.",
   intro: "A real cleaning isn't a 15-minute scrape and rinse. We use Guided Biofilm Therapy (GBT) and AirFlow to gently remove plaque, stain and biofilm — even between teeth and below the gum line.",
-  priceFrom: "$179",
+  priceFrom: "₹1,500",
   duration: "45-60 min",
   visits: "2/year",
   benefits: [
@@ -32,7 +32,7 @@ const DATA = {
   ],
   faqs: [
     { q: "How often should I come?", a: "Twice a year for most adults. If you have gum disease, diabetes, or smoke, every 3-4 months is safer. We'll recommend a personalized interval." },
-    { q: "Do you take my insurance?", a: "We're in-network with Delta Dental PPO, Cigna and Aetna. Most other PPOs are accepted out-of-network with full benefit. We verify for free." },
+    { q: "Do you take my insurance?", a: "Routine cleanings are usually paid out of pocket in India. If you have a corporate or group OPD plan, send us the details and we will check what it covers, free, before your visit." },
     { q: "What if I haven't been in years?", a: "Totally welcome. No judgment, no lectures. We start with a comprehensive exam, then build a plan to get you healthy at a pace you're comfortable with." },
     { q: "What's GBT and why use it?", a: "Guided Biofilm Therapy is a research-backed cleaning protocol that uses warm-water AirFlow to remove plaque + stain before scaling. It's gentler, faster, and more thorough than traditional cleanings." },
   ],
@@ -49,7 +49,7 @@ export const Route = createFileRoute("/cleanings")({
       { property: "og:url", content: "/cleanings" },
     ],
     links: [{ rel: "canonical", href: "/cleanings" }],
-    scripts: serviceJsonLd({ name: "Dental Cleaning and Exam", description: DATA.intro, url: "/cleanings", faqs: DATA.faqs, priceFrom: "179" }).map((j) => ({ type: "application/ld+json", children: JSON.stringify(j) })),
+    scripts: serviceJsonLd({ name: "Dental Cleaning and Exam", description: DATA.intro, url: "/cleanings", faqs: DATA.faqs, priceFrom: "1500" }).map((j) => ({ type: "application/ld+json", children: JSON.stringify(j) })),
   }),
   component: () => <ServiceDetailPage data={DATA} />,
 });

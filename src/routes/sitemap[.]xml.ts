@@ -22,7 +22,7 @@ const PAGES = [
   { path: "/thank-you", changefreq: "yearly", priority: "0.3" },
   { path: "/privacy", changefreq: "yearly", priority: "0.3" },
   { path: "/terms", changefreq: "yearly", priority: "0.3" },
-  { path: "/hipaa", changefreq: "yearly", priority: "0.3" },
+  { path: "/data-protection", changefreq: "yearly", priority: "0.3" },
 ];
 
 export const Route = createFileRoute("/sitemap.xml")({

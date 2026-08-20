@@ -4,15 +4,15 @@ import { ShieldCheck, ArrowRight } from "lucide-react";
 import { toast } from "sonner";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { supabase } from "@/integrations/supabase/client";
 import { INSURANCE_CARRIERS, NAP } from "@/lib/site-config";
 import { trackEvent } from "@/lib/analytics";
+import { submitInsuranceVerification } from "@/server/submit-insurance";
 
 export const Route = createFileRoute("/insurance")({
   head: () => ({
     meta: [
-      { title: "Free insurance verification — Shine Ark Dental" },
-      { name: "description", content: "Verify your dental insurance benefits with Shine Ark Dental in under 1 business day. We accept Delta Dental, Cigna, Aetna, MetLife, Guardian, Blue Shield and more." },
+      { title: "Insurance & payment options — Shine Ark Dental, RT Nagar" },
+      { name: "description", content: "Check what your health policy or corporate OPD plan covers at Shine Ark Dental, RT Nagar Bengaluru — free, within 1 working day. No-cost EMI also available." },
       { property: "og:title", content: "Free insurance verification — Shine Ark Dental" },
       { property: "og:description", content: "Submit your insurance info and we'll verify coverage before your visit — free, no commitment." },
       { property: "og:url", content: "/insurance" },
@@ -48,32 +48,41 @@ function InsurancePage() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.full_name || !form.email || !form.phone || !form.member_id) {
+    if (!form.full_name.trim() || !form.email.trim() || !form.phone.trim() || !form.member_id.trim()) {
       toast.error("Please fill in name, email, phone, and member ID.");
       return;
     }
-    setSubmitting(true);
-    const { error } = await supabase.from("insurance_verifications").insert({
-      full_name: form.full_name.trim(),
-      date_of_birth: form.date_of_birth || null,
-      email: form.email.trim(),
-      phone: form.phone.trim(),
-      carrier: form.carrier,
-      member_id: form.member_id.trim(),
-      group_number: form.group_number.trim() || null,
-      subscriber_name: form.subscriber_name.trim() || null,
-      subscriber_dob: form.subscriber_dob || null,
-      relationship_to_subscriber: form.relationship_to_subscriber,
-      notes: form.notes.trim() || null,
-    });
-    setSubmitting(false);
-    if (error) {
-      toast.error(`Something went wrong. Please call us at ${NAP.phoneDisplay}.`);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      toast.error("That email address doesn't look right.");
       return;
     }
-    trackEvent("insurance_verification_submitted", { carrier: form.carrier });
-    toast.success("Got it — we'll email your benefits summary within 1 business day.");
-    navigate({ to: "/thank-you" });
+
+    setSubmitting(true);
+    try {
+      await submitInsuranceVerification({
+        data: {
+          fullName: form.full_name.trim(),
+          dateOfBirth: form.date_of_birth || undefined,
+          email: form.email.trim(),
+          phone: form.phone.trim(),
+          carrier: form.carrier,
+          memberId: form.member_id.trim(),
+          groupNumber: form.group_number.trim() || undefined,
+          subscriberName: form.subscriber_name.trim() || undefined,
+          subscriberDob: form.subscriber_dob || undefined,
+          relationshipToSubscriber: form.relationship_to_subscriber,
+          notes: form.notes.trim() || undefined,
+        },
+      });
+
+      trackEvent("insurance_verification_submitted", { carrier: form.carrier });
+      toast.success("Got it — we'll email you what your policy covers within 1 working day.");
+      navigate({ to: "/thank-you" });
+    } catch {
+      toast.error(`Something went wrong. Please call us at ${NAP.phoneDisplay}.`);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -83,13 +92,13 @@ function InsurancePage() {
       <section className="relative overflow-hidden" style={{ background: "var(--gradient-hero)" }}>
         <div className="max-w-3xl mx-auto px-5 py-20 lg:py-24 text-center">
           <div className="inline-flex items-center gap-2 rounded-full bg-background/70 border border-border/60 px-3 py-1.5 text-xs font-semibold text-primary mb-5">
-            <ShieldCheck className="w-3.5 h-3.5" /> Free · No commitment · 1 business day
+            <ShieldCheck className="w-3.5 h-3.5" /> Free · No commitment · 1 working day
           </div>
           <h1 className="font-display text-4xl lg:text-5xl font-bold tracking-tight" style={{ lineHeight: 1.05 }}>
             Verify your dental <span className="italic font-normal text-primary">benefits.</span>
           </h1>
           <p className="mt-5 text-lg text-muted-foreground leading-relaxed">
-            Send us your insurance details and we'll come back with a clear summary of what's covered — before you book.
+            Most dental care in India is paid out of pocket. Send us your policy details and we'll tell you exactly what — if anything — is covered, before you book. No-cost EMI is available either way.
           </p>
         </div>
       </section>
@@ -120,7 +129,7 @@ function InsurancePage() {
               </Field>
             </div>
 
-            <Field label="Insurance carrier" required>
+            <Field label="Insurer or plan" required>
               <select className="ins-input" value={form.carrier}
                 onChange={(e) => setForm({ ...form, carrier: e.target.value })}>
                 {INSURANCE_CARRIERS.map((c) => <option key={c} value={c}>{c}</option>)}
@@ -129,11 +138,11 @@ function InsurancePage() {
             </Field>
 
             <div className="grid sm:grid-cols-2 gap-5">
-              <Field label="Member / subscriber ID" required>
+              <Field label="Policy / member ID" required>
                 <input type="text" className="ins-input" value={form.member_id}
                   onChange={(e) => setForm({ ...form, member_id: e.target.value })} />
               </Field>
-              <Field label="Group number">
+              <Field label="Corporate / group number">
                 <input type="text" className="ins-input" value={form.group_number}
                   onChange={(e) => setForm({ ...form, group_number: e.target.value })} />
               </Field>
@@ -181,7 +190,7 @@ function InsurancePage() {
               <ArrowRight className="w-4 h-4" />
             </button>
             <p className="text-xs text-muted-foreground text-center">
-              Your information is transmitted securely and used solely to verify your dental benefits. We follow HIPAA-aligned practices.
+              Your information is transmitted securely and used only to check what your policy covers. We handle it under India's Digital Personal Data Protection Act, 2023.
             </p>
           </form>
         </div>

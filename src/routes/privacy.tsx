@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { NAP, MAILTO_HREF } from "@/lib/site-config";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
@@ -33,7 +34,7 @@ function PrivacyPage() {
           <Section title="Information we collect">
             <ul className="list-disc pl-5 space-y-2">
               <li><strong>Contact details</strong> you submit via our booking form (name, email, phone, requested service, preferred time, optional message).</li>
-              <li><strong>Health information</strong> you share at the clinic, governed by HIPAA and our Notice of Privacy Practices.</li>
+              <li><strong>Health information</strong> you share at the clinic, governed by the Digital Personal Data Protection Act, 2023 and our <a href="/data-protection" className="text-primary hover:underline">Data Protection Notice</a>.</li>
               <li><strong>Basic site analytics</strong> (page views, device type) used to improve the site.</li>
             </ul>
           </Section>
@@ -43,11 +44,11 @@ function PrivacyPage() {
           </Section>
 
           <Section title="How we protect it">
-            Booking submissions are transmitted over HTTPS and stored in a secure, access-controlled database. Clinical records are kept in our HIPAA-compliant practice management system.
+            Booking submissions are transmitted over HTTPS and stored in a secure, access-controlled database. Clinical records are kept in an access-controlled practice management system.
           </Section>
 
           <Section title="Your choices">
-            You can request a copy of your records, ask us to correct them, or ask us to delete information that is not required by law to be retained. Email <a href="mailto:hello@northbay.dental" className="text-primary hover:underline">hello@northbay.dental</a>.
+            You can request a copy of your records, ask us to correct them, or ask us to delete information that is not required by law to be retained. Email <a href={MAILTO_HREF} className="text-primary hover:underline">{NAP.email}</a>.
           </Section>
 
           <Section title="Contact">

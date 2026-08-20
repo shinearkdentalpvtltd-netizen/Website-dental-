@@ -7,7 +7,7 @@ const DATA = {
   title: "Teeth Whitening",
   accent: "without the sensitivity.",
   intro: "Professional in-office whitening that lifts your teeth 4-8 shades in under an hour — using a desensitizing protocol so you barely feel a thing.",
-  priceFrom: "$399",
+  priceFrom: "₹12,000",
   duration: "60 min",
   visits: "1",
   benefits: [
@@ -49,7 +49,7 @@ export const Route = createFileRoute("/teeth-whitening")({
       { property: "og:url", content: "/teeth-whitening" },
     ],
     links: [{ rel: "canonical", href: "/teeth-whitening" }],
-    scripts: serviceJsonLd({ name: "Professional Teeth Whitening", description: DATA.intro, url: "/teeth-whitening", faqs: DATA.faqs, priceFrom: "399" }).map((j) => ({ type: "application/ld+json", children: JSON.stringify(j) })),
+    scripts: serviceJsonLd({ name: "Professional Teeth Whitening", description: DATA.intro, url: "/teeth-whitening", faqs: DATA.faqs, priceFrom: "12000" }).map((j) => ({ type: "application/ld+json", children: JSON.stringify(j) })),
   }),
   component: () => <ServiceDetailPage data={DATA} />,
 });

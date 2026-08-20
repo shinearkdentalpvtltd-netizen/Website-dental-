@@ -7,7 +7,7 @@ const DATA = {
   title: "Porcelain Veneers",
   accent: "designed in 3D.",
   intro: "Hand-crafted porcelain veneers that look like nature, not a Hollywood prop. We design your smile in 3D, mock it up on your teeth, and only place when you say yes.",
-  priceFrom: "$1,400/tooth",
+  priceFrom: "₹14,000/tooth",
   duration: "2 hr",
   visits: "2 over 2-3 wks",
   benefits: [
@@ -49,7 +49,7 @@ export const Route = createFileRoute("/veneers")({
       { property: "og:url", content: "/veneers" },
     ],
     links: [{ rel: "canonical", href: "/veneers" }],
-    scripts: serviceJsonLd({ name: "Porcelain Veneers", description: DATA.intro, url: "/veneers", faqs: DATA.faqs, priceFrom: "1400" }).map((j) => ({ type: "application/ld+json", children: JSON.stringify(j) })),
+    scripts: serviceJsonLd({ name: "Porcelain Veneers", description: DATA.intro, url: "/veneers", faqs: DATA.faqs, priceFrom: "14000" }).map((j) => ({ type: "application/ld+json", children: JSON.stringify(j) })),
   }),
   component: () => <ServiceDetailPage data={DATA} />,
 });

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Sparkles, Smile, ShieldCheck, HeartPulse, Stethoscope, CheckCircle2, Baby, Crown, Wrench, ChevronRight, Microscope, Scissors, Anchor, Activity, Siren, Leaf, Moon, Wind, Accessibility, Plane, Cpu, BadgePercent } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { INSURANCE_CARRIERS } from "@/lib/site-config";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Marquee } from "@/components/Marquee";
 import { FAQ } from "@/components/FAQ";
@@ -116,13 +117,13 @@ const TIERS: Tier[] = [
 
 const FAQ_ITEMS = [
   { q: "Are your prices final or estimates?", a: "Every price you see is a starting fee for a typical case. After your exam we provide a written, itemized treatment plan with exact costs — no hidden fees." },
-  { q: "Do you offer payment plans?", a: "Yes. We work with CareCredit and Cherry for 0% APR financing on most treatments, and we offer an in-house Shine Ark Care Plan for uninsured patients." },
+  { q: "Do you offer payment plans?", a: "Yes. No-cost EMI over three, six or nine months is available on treatments above ₹10,000, and the Shine Ark Care Plan covers routine care for families paying out of pocket." },
   { q: "How long do crowns and veneers last?", a: "With normal care, our porcelain crowns and veneers last 15+ years. We back our restorations with a 5-year craftsmanship warranty." },
   { q: "Is whitening safe for my enamel?", a: "Our professional whitening is safe and FDA-approved. We use a desensitizing gel before and after to minimize sensitivity. We don't recommend OTC kits used long-term." },
 ];
 
 function ServicesPage() {
-  const carriers = ["Delta Dental", "Cigna", "Aetna", "MetLife", "Guardian", "United Concordia", "Blue Shield", "Anthem", "Humana", "CareCredit"];
+  const carriers = [...INSURANCE_CARRIERS];
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
@@ -204,7 +205,7 @@ function ServicesPage() {
                 No insurance? Pay one flat fee.
               </h2>
               <p className="mt-4 text-primary-foreground/85 max-w-md">
-                Two cleanings, two exams, all X-rays, and 20% off any treatment — for $349/year. Designed for adults without dental coverage.
+                Two scalings, two exams, all X-rays, and 20% off any treatment — for ₹4,000 a year. Designed for families paying out of pocket.
               </p>
               <Link to="/contact" className="mt-6 inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold bg-card text-primary hover:bg-card/90 transition active:scale-[0.97]">
                 Join the plan <ArrowRight className="w-4 h-4" />

@@ -41,7 +41,7 @@ function TermsPage() {
             The site is provided "as is" without warranties of any kind. To the fullest extent permitted by law, Shine Ark Dental is not liable for any damages arising from your use of the site.
           </Section>
           <Section title="Governing law">
-            These terms are governed by the laws of the State of California.
+            These terms are governed by the laws of India, and the courts at Bengaluru, Karnataka have exclusive jurisdiction.
           </Section>
         </div>
       </article>

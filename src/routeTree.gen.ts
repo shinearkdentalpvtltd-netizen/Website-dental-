@@ -20,9 +20,9 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as InvisalignRouteImport } from './routes/invisalign'
 import { Route as InsuranceRouteImport } from './routes/insurance'
-import { Route as HipaaRouteImport } from './routes/hipaa'
 import { Route as EmergencyDentistRouteImport } from './routes/emergency-dentist'
 import { Route as DentalImplantsRouteImport } from './routes/dental-implants'
+import { Route as DataProtectionRouteImport } from './routes/data-protection'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CleaningsRouteImport } from './routes/cleanings'
 import { Route as BlogRouteImport } from './routes/blog'
@@ -85,11 +85,6 @@ const InsuranceRoute = InsuranceRouteImport.update({
   path: '/insurance',
   getParentRoute: () => rootRouteImport,
 } as any)
-const HipaaRoute = HipaaRouteImport.update({
-  id: '/hipaa',
-  path: '/hipaa',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const EmergencyDentistRoute = EmergencyDentistRouteImport.update({
   id: '/emergency-dentist',
   path: '/emergency-dentist',
@@ -98,6 +93,11 @@ const EmergencyDentistRoute = EmergencyDentistRouteImport.update({
 const DentalImplantsRoute = DentalImplantsRouteImport.update({
   id: '/dental-implants',
   path: '/dental-implants',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DataProtectionRoute = DataProtectionRouteImport.update({
+  id: '/data-protection',
+  path: '/data-protection',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -137,9 +137,9 @@ export interface FileRoutesByFullPath {
   '/blog': typeof BlogRouteWithChildren
   '/cleanings': typeof CleaningsRoute
   '/contact': typeof ContactRoute
+  '/data-protection': typeof DataProtectionRoute
   '/dental-implants': typeof DentalImplantsRoute
   '/emergency-dentist': typeof EmergencyDentistRoute
-  '/hipaa': typeof HipaaRoute
   '/insurance': typeof InsuranceRoute
   '/invisalign': typeof InvisalignRoute
   '/pricing': typeof PricingRoute
@@ -159,9 +159,9 @@ export interface FileRoutesByTo {
   '/blog': typeof BlogRouteWithChildren
   '/cleanings': typeof CleaningsRoute
   '/contact': typeof ContactRoute
+  '/data-protection': typeof DataProtectionRoute
   '/dental-implants': typeof DentalImplantsRoute
   '/emergency-dentist': typeof EmergencyDentistRoute
-  '/hipaa': typeof HipaaRoute
   '/insurance': typeof InsuranceRoute
   '/invisalign': typeof InvisalignRoute
   '/pricing': typeof PricingRoute
@@ -182,9 +182,9 @@ export interface FileRoutesById {
   '/blog': typeof BlogRouteWithChildren
   '/cleanings': typeof CleaningsRoute
   '/contact': typeof ContactRoute
+  '/data-protection': typeof DataProtectionRoute
   '/dental-implants': typeof DentalImplantsRoute
   '/emergency-dentist': typeof EmergencyDentistRoute
-  '/hipaa': typeof HipaaRoute
   '/insurance': typeof InsuranceRoute
   '/invisalign': typeof InvisalignRoute
   '/pricing': typeof PricingRoute
@@ -206,9 +206,9 @@ export interface FileRouteTypes {
     | '/blog'
     | '/cleanings'
     | '/contact'
+    | '/data-protection'
     | '/dental-implants'
     | '/emergency-dentist'
-    | '/hipaa'
     | '/insurance'
     | '/invisalign'
     | '/pricing'
@@ -228,9 +228,9 @@ export interface FileRouteTypes {
     | '/blog'
     | '/cleanings'
     | '/contact'
+    | '/data-protection'
     | '/dental-implants'
     | '/emergency-dentist'
-    | '/hipaa'
     | '/insurance'
     | '/invisalign'
     | '/pricing'
@@ -250,9 +250,9 @@ export interface FileRouteTypes {
     | '/blog'
     | '/cleanings'
     | '/contact'
+    | '/data-protection'
     | '/dental-implants'
     | '/emergency-dentist'
-    | '/hipaa'
     | '/insurance'
     | '/invisalign'
     | '/pricing'
@@ -273,9 +273,9 @@ export interface RootRouteChildren {
   BlogRoute: typeof BlogRouteWithChildren
   CleaningsRoute: typeof CleaningsRoute
   ContactRoute: typeof ContactRoute
+  DataProtectionRoute: typeof DataProtectionRoute
   DentalImplantsRoute: typeof DentalImplantsRoute
   EmergencyDentistRoute: typeof EmergencyDentistRoute
-  HipaaRoute: typeof HipaaRoute
   InsuranceRoute: typeof InsuranceRoute
   InvisalignRoute: typeof InvisalignRoute
   PricingRoute: typeof PricingRoute
@@ -368,13 +368,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InsuranceRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/hipaa': {
-      id: '/hipaa'
-      path: '/hipaa'
-      fullPath: '/hipaa'
-      preLoaderRoute: typeof HipaaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/emergency-dentist': {
       id: '/emergency-dentist'
       path: '/emergency-dentist'
@@ -387,6 +380,13 @@ declare module '@tanstack/react-router' {
       path: '/dental-implants'
       fullPath: '/dental-implants'
       preLoaderRoute: typeof DentalImplantsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/data-protection': {
+      id: '/data-protection'
+      path: '/data-protection'
+      fullPath: '/data-protection'
+      preLoaderRoute: typeof DataProtectionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -450,9 +450,9 @@ const rootRouteChildren: RootRouteChildren = {
   BlogRoute: BlogRouteWithChildren,
   CleaningsRoute: CleaningsRoute,
   ContactRoute: ContactRoute,
+  DataProtectionRoute: DataProtectionRoute,
   DentalImplantsRoute: DentalImplantsRoute,
   EmergencyDentistRoute: EmergencyDentistRoute,
-  HipaaRoute: HipaaRoute,
   InsuranceRoute: InsuranceRoute,
   InvisalignRoute: InvisalignRoute,
   PricingRoute: PricingRoute,

@@ -1,8 +1,8 @@
 # Shine Ark Dental
 
-> Modern, gentle dental care in San Francisco — Invisalign, implants, veneers, whitening, family and emergency dentistry.
+> Modern, gentle dental care in RT Nagar, Bengaluru — Invisalign, implants, veneers, whitening, family and emergency dentistry.
 
-Shine Ark Dental is a full-service dental practice in San Francisco offering preventive, cosmetic, restorative, pediatric and emergency care. The team is UCSF-trained and includes Invisalign Diamond+ providers. The site lists services, pricing, insurance details, patient reviews, and a dentist-written blog.
+Shine Ark Dental is a full-service dental practice in RT Nagar, Bengaluru, led by Dr. Allan Jebaseeli MDS, offering preventive, cosmetic, restorative, pediatric and emergency care. The site lists services, pricing, insurance details, patient reviews, and a dentist-written blog.
 
 ## Pages
 
@@ -17,7 +17,7 @@ Shine Ark Dental is a full-service dental practice in San Francisco offering pre
 
 ## Services
 
-- [Invisalign](/invisalign): Clear aligners from $3,800 in San Francisco.
+- [Invisalign](/invisalign): Clear aligners and teeth alignment.
 - [Dental Implants](/dental-implants): Single tooth to full-arch implants.
 - [Porcelain Veneers](/veneers): Cosmetic veneers and smile design.
 - [Teeth Whitening](/teeth-whitening): In-office and take-home whitening.
@@ -28,4 +28,4 @@ Shine Ark Dental is a full-service dental practice in San Francisco offering pre
 
 - [Privacy Policy](/privacy)
 - [Terms](/terms)
-- [HIPAA Notice](/hipaa)
+- [Data Protection Notice](/data-protection)
