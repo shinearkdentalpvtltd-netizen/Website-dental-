@@ -3,7 +3,7 @@ import { Star, Quote, ArrowRight } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SectionHeader } from "@/components/SectionHeader";
-import { SOCIAL } from "@/lib/site-config";
+import { SOCIAL, absoluteUrl } from "@/lib/site-config";
 
 /**
  * Patient reviews.
@@ -37,9 +37,9 @@ export const Route = createFileRoute("/reviews")({
       { name: "keywords", content: "dentist reviews Bengaluru, patient feedback RT Nagar, best dental clinic Bangalore, Shine Ark Dental reviews" },
       { property: "og:title", content: "Patient Reviews | Shine Ark Dental RT Nagar, Bengaluru" },
       { property: "og:description", content: "Read real patient reviews for Shine Ark Dental in RT Nagar, Bengaluru and see why families trust our gentle dental care." },
-      { property: "og:url", content: "/reviews" },
+      { property: "og:url", content: absoluteUrl("/reviews") },
     ],
-    links: [{ rel: "canonical", href: "/reviews" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/reviews") }],
   }),
   component: ReviewsPage,
 });

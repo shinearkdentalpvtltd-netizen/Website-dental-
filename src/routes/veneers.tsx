@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServiceDetailPage } from "@/components/ServiceDetailPage";
 import { serviceJsonLd } from "@/lib/service-jsonld";
+import { absoluteUrl } from "@/lib/site-config";
 
 const DATA = {
   eyebrow: "Smile transformation",
@@ -41,14 +42,14 @@ const DATA = {
 export const Route = createFileRoute("/veneers")({
   head: () => ({
     meta: [
-      { title: "Porcelain Veneers in RT Nagar, Bangalore from ₹1,400/Tooth — Custom Smile Design | Shine Ark Dental" },
-      { name: "description", content: "Hand-crafted porcelain veneers in RT Nagar, Bengaluru. Digital smile design, try-before-you-buy mock-up, minimal prep, from ₹1,400/tooth. 5-year warranty." },
+      { title: "Porcelain Veneers in RT Nagar from ₹14,000 | Shine Ark Dental" },
+      { name: "description", content: "Hand-crafted porcelain veneers in RT Nagar, Bengaluru. Digital smile design, try-before-you-buy mock-up, minimal prep, from ₹14,000 per tooth. 5-year warranty." },
       { name: "keywords", content: "porcelain veneers Bengaluru, veneers cost Bangalore, cosmetic dentist RT Nagar, smile makeover Bangalore, dental veneers Bengaluru, Lumineers Bangalore, hollywood smile" },
-      { property: "og:title", content: "Porcelain Veneers in RT Nagar, Bangalore from ₹1,400/Tooth | Shine Ark Dental" },
+      { property: "og:title", content: "Porcelain Veneers in RT Nagar from ₹14,000 | Shine Ark Dental" },
       { property: "og:description", content: "Smile design that looks like nature, not a Hollywood prop." },
-      { property: "og:url", content: "/veneers" },
+      { property: "og:url", content: absoluteUrl("/veneers") },
     ],
-    links: [{ rel: "canonical", href: "/veneers" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/veneers") }],
     scripts: serviceJsonLd({ name: "Porcelain Veneers", description: DATA.intro, url: "/veneers", faqs: DATA.faqs, priceFrom: "14000" }).map((j) => ({ type: "application/ld+json", children: JSON.stringify(j) })),
   }),
   component: () => <ServiceDetailPage data={DATA} />,

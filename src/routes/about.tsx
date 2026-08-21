@@ -8,7 +8,7 @@ import teamImg from "@/assets/dental-team.jpg";
 import studioImg from "@/assets/dental-studio.jpg";
 import smileImg from "@/assets/dental-smile.jpg";
 import heroImg from "@/assets/hero-bg.jpg";
-import { DOCTORS } from "@/lib/site-config";
+import { DOCTORS, absoluteUrl } from "@/lib/site-config";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -18,10 +18,10 @@ export const Route = createFileRoute("/about")({
       { name: "keywords", content: "about Shine Ark Dental, dentist team Bengaluru, family dental clinic RT Nagar, modern dental care Bengaluru" },
       { property: "og:title", content: "About Shine Ark Dental | RT Nagar, Bengaluru" },
       { property: "og:description", content: "Meet the Shine Ark Dental team in RT Nagar, Bengaluru and discover our gentle, modern approach to family, cosmetic, and restorative dentistry." },
-      { property: "og:url", content: "/about" },
+      { property: "og:url", content: absoluteUrl("/about") },
     ],
     links: [
-      { rel: "canonical", href: "/about" },
+      { rel: "canonical", href: absoluteUrl("/about") },
     ],
   }),
   component: AboutPage,

@@ -1,16 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { absoluteUrl } from "@/lib/site-config";
 
 export const Route = createFileRoute("/terms")({
   head: () => ({
     meta: [
       { title: "Terms of Use — Shine Ark Dental" },
-      { name: "description", content: "Terms governing your use of the Shine Ark Dental website." },
+      { name: "description", content: "The terms governing your use of the Shine Ark Dental website, appointment bookings and enquiry forms — RT Nagar, Bengaluru." },
       { property: "og:title", content: "Terms of Use — Shine Ark Dental" },
-      { property: "og:url", content: "/terms" },
+      { property: "og:url", content: absoluteUrl("/terms") },
     ],
-    links: [{ rel: "canonical", href: "/terms" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/terms") }],
   }),
   component: TermsPage,
 });

@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Sparkles, Smile, ShieldCheck, HeartPulse, Stethoscope, CheckCircle2, Baby, Crown, Wrench, ChevronRight, Microscope, Scissors, Anchor, Activity, Siren, Leaf, Moon, Wind, Accessibility, Plane, Cpu, BadgePercent } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { INSURANCE_CARRIERS } from "@/lib/site-config";
+import { INSURANCE_CARRIERS, absoluteUrl } from "@/lib/site-config";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Marquee } from "@/components/Marquee";
 import { FAQ } from "@/components/FAQ";
@@ -16,10 +16,10 @@ export const Route = createFileRoute("/services")({
       { name: "keywords", content: "dental services RT Nagar, dentist services Bengaluru, Invisalign RT Nagar, dental implants Bangalore, teeth whitening Bengaluru, veneers RT Nagar, pediatric dental care Bengaluru" },
       { property: "og:title", content: "Dental Services in RT Nagar, Bengaluru | Shine Ark Dental" },
       { property: "og:description", content: "Explore dental services in RT Nagar, Bengaluru including cleanings, Invisalign, implants, whitening, veneers, pediatric care, and emergency dentistry." },
-      { property: "og:url", content: "/services" },
+      { property: "og:url", content: absoluteUrl("/services") },
     ],
     links: [
-      { rel: "canonical", href: "/services" },
+      { rel: "canonical", href: absoluteUrl("/services") },
     ],
     scripts: [
       {

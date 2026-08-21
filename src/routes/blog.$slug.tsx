@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { FAQ } from "@/components/FAQ";
 import { NotFound } from "@/components/NotFound";
 import { getPostBySlug, getRelatedPosts, type BlogSection } from "@/lib/blog-posts";
-import { NAP, TEL_HREF } from "@/lib/site-config";
+import { NAP, TEL_HREF, absoluteUrl } from "@/lib/site-config";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/blog/$slug")({
   head: ({ loaderData }) => {
     const post = loaderData?.post;
     if (!post) return { meta: [{ title: "Article not found" }] };
-    const url = `/blog/${post.slug}`;
+    const url = absoluteUrl(`/blog/${post.slug}`);
     return {
       meta: [
         { title: `${post.title} — Shine Ark Dental` },

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { NAP, MAILTO_HREF } from "@/lib/site-config";
+import { NAP, MAILTO_HREF, absoluteUrl } from "@/lib/site-config";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
@@ -10,9 +10,9 @@ export const Route = createFileRoute("/privacy")({
       { name: "description", content: "How Shine Ark Dental collects, uses, and protects your personal information." },
       { property: "og:title", content: "Privacy Policy — Shine Ark Dental" },
       { property: "og:description", content: "Our commitment to your privacy." },
-      { property: "og:url", content: "/privacy" },
+      { property: "og:url", content: absoluteUrl("/privacy") },
     ],
-    links: [{ rel: "canonical", href: "/privacy" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/privacy") }],
   }),
   component: PrivacyPage,
 });

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServiceDetailPage } from "@/components/ServiceDetailPage";
 import { serviceJsonLd } from "@/lib/service-jsonld";
+import { absoluteUrl } from "@/lib/site-config";
 
 const DATA = {
   eyebrow: "Twice a year",
@@ -41,14 +42,14 @@ const DATA = {
 export const Route = createFileRoute("/cleanings")({
   head: () => ({
     meta: [
-      { title: "Dental Cleanings & Exams in RT Nagar, Bangalore from ₹179 — GBT Hygiene | Shine Ark Dental" },
-      { name: "description", content: "Gentle 45-60 min dental cleanings in RT Nagar, Bengaluru using Guided Biofilm Therapy (GBT). Same hygienist every visit, no upselling. From ₹179." },
+      { title: "Dental Cleaning & Exam in RT Nagar from ₹1,500 | Shine Ark Dental" },
+      { name: "description", content: "Gentle 45-60 min dental cleanings in RT Nagar, Bengaluru using Guided Biofilm Therapy (GBT). Same hygienist every visit, no upselling. From ₹1,500." },
       { name: "keywords", content: "dental cleaning RT Nagar, teeth cleaning Bengaluru, dental hygienist RT Nagar, dental exam Bangalore, Guided Biofilm Therapy, GBT, AirFlow, prophy, professional cleaning Bengaluru, deep cleaning dentist RT Nagar" },
-      { property: "og:title", content: "Dental Cleanings & Exams in RT Nagar, Bangalore from ₹179 | Shine Ark Dental" },
+      { property: "og:title", content: "Dental Cleaning & Exam in RT Nagar from ₹1,500 | Shine Ark Dental" },
       { property: "og:description", content: "Unhurried, thorough cleanings that actually feel good." },
-      { property: "og:url", content: "/cleanings" },
+      { property: "og:url", content: absoluteUrl("/cleanings") },
     ],
-    links: [{ rel: "canonical", href: "/cleanings" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/cleanings") }],
     scripts: serviceJsonLd({ name: "Dental Cleaning and Exam", description: DATA.intro, url: "/cleanings", faqs: DATA.faqs, priceFrom: "1500" }).map((j) => ({ type: "application/ld+json", children: JSON.stringify(j) })),
   }),
   component: () => <ServiceDetailPage data={DATA} />,

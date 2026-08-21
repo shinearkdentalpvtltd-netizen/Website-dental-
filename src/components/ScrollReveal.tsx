@@ -33,7 +33,11 @@ export function ScrollReveal({ children, delay = 0, className = "", as: Tag = "d
   return (
     <Comp
       ref={ref as never}
-      className={`transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      // Transition only compositor-safe properties. `transition-all` animated
+      // every property including height, so any lazily-loaded content inside a
+      // revealed section turned one instant reflow into 700ms of animated
+      // layout shift -- measured at CLS 2.7 across a mobile scroll.
+      className={`motion-safe:transition-[opacity,transform,filter] motion-safe:duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         visible ? "opacity-100 translate-y-0 blur-0" : "opacity-0 translate-y-6 blur-[6px]"
       } ${className}`}
       style={{ transitionDelay: `${delay}ms` }}

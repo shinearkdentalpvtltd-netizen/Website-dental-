@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SectionHeader } from "@/components/SectionHeader";
 import { FAQ } from "@/components/FAQ";
-import { rupees } from "@/lib/site-config";
+import { rupees, absoluteUrl } from "@/lib/site-config";
 
 /**
  * Indicative fees for the Bengaluru market, in rupees.
@@ -93,9 +93,9 @@ export const Route = createFileRoute("/pricing")({
       { name: "keywords", content: "dental prices Bengaluru, dental cost Bangalore, cleaning cost RT Nagar, crown cost, implant cost Bangalore, transparent dental pricing" },
       { property: "og:title", content: "Transparent Dental Pricing — RT Nagar, Bengaluru" },
       { property: "og:description", content: "Real prices, no surprises. Every starting fee, in one place." },
-      { property: "og:url", content: "/pricing" },
+      { property: "og:url", content: absoluteUrl("/pricing") },
     ],
-    links: [{ rel: "canonical", href: "/pricing" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/pricing") }],
     scripts: [
       {
         type: "application/ld+json",

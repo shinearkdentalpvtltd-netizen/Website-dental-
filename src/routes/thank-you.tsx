@@ -4,7 +4,7 @@ import { CheckCircle2 } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { trackEvent } from "@/lib/analytics";
-import { NAP, TEL_HREF } from "@/lib/site-config";
+import { NAP, TEL_HREF, absoluteUrl } from "@/lib/site-config";
 
 export const Route = createFileRoute("/thank-you")({
   head: () => ({
@@ -13,9 +13,9 @@ export const Route = createFileRoute("/thank-you")({
       { name: "description", content: "Your booking request was received. We'll call to confirm a time within the day." },
       { name: "robots", content: "noindex, follow" },
       { property: "og:title", content: "Thanks — we got your request" },
-      { property: "og:url", content: "/thank-you" },
+      { property: "og:url", content: absoluteUrl("/thank-you") },
     ],
-    links: [{ rel: "canonical", href: "/thank-you" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/thank-you") }],
   }),
   component: ThankYouPage,
 });

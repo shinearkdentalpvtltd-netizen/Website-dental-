@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { NAP, SITE, MAILTO_HREF } from "@/lib/site-config";
+import { NAP, SITE, MAILTO_HREF, absoluteUrl } from "@/lib/site-config";
 
 /**
  * Replaces the previous /hipaa route. HIPAA is United States legislation and
@@ -17,9 +17,9 @@ export const Route = createFileRoute("/data-protection")({
       { title: "Data Protection & Patient Privacy — Shine Ark Dental" },
       { name: "description", content: "How Shine Ark Dental in RT Nagar, Bengaluru collects, uses and protects your personal and health data under India's Digital Personal Data Protection Act, 2023." },
       { property: "og:title", content: "Data Protection Notice — Shine Ark Dental" },
-      { property: "og:url", content: "/data-protection" },
+      { property: "og:url", content: absoluteUrl("/data-protection") },
     ],
-    links: [{ rel: "canonical", href: "/data-protection" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/data-protection") }],
   }),
   component: DataProtectionPage,
 });

@@ -4,7 +4,7 @@ import { ArrowRight, MapPin, Phone, Mail, Clock, CalendarDays, ShieldCheck } fro
 import { toast } from "sonner";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { NAP, TEL_HREF, MAILTO_HREF, HOURS, formatHours } from "@/lib/site-config";
+import { NAP, TEL_HREF, MAILTO_HREF, HOURS, formatHours, absoluteUrl } from "@/lib/site-config";
 import { trackEvent } from "@/lib/analytics";
 import { submitBookingRequest } from "@/server/submit-booking";
 
@@ -16,10 +16,10 @@ export const Route = createFileRoute("/contact")({
       { name: "keywords", content: "dentist in RT Nagar, dental Appointment Bengaluru, family dentist RT Nagar, emergency dentist near me, same-day dentist Bengaluru, dental insurance verification" },
       { property: "og:title", content: "Book a Dentist in RT Nagar, Bengaluru | Shine Ark Dental" },
       { property: "og:description", content: "Book a dentist in RT Nagar, Bengaluru for same-week appointments, family care, emergency treatment, and transparent dental pricing." },
-      { property: "og:url", content: "/contact" },
+      { property: "og:url", content: absoluteUrl("/contact") },
     ],
     links: [
-      { rel: "canonical", href: "/contact" },
+      { rel: "canonical", href: absoluteUrl("/contact") },
     ],
   }),
   component: ContactPage,

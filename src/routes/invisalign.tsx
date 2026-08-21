@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServiceDetailPage } from "@/components/ServiceDetailPage";
 import { serviceJsonLd } from "@/lib/service-jsonld";
+import { absoluteUrl } from "@/lib/site-config";
 
 const DATA = {
   eyebrow: "Clear aligners",
@@ -46,9 +47,9 @@ export const Route = createFileRoute("/invisalign")({
       { name: "keywords", content: "Invisalign RT Nagar, clear aligners Bengaluru, invisible braces Bangalore, orthodontist RT Nagar, aligner treatment Bengaluru" },
       { property: "og:title", content: "Invisalign in RT Nagar, Bengaluru | Shine Ark Dental" },
       { property: "og:description", content: "Discreet Invisalign treatment in RT Nagar, Bengaluru with 3D smile planning, clear aligners, and flexible payment options." },
-      { property: "og:url", content: "/invisalign" },
+      { property: "og:url", content: absoluteUrl("/invisalign") },
     ],
-    links: [{ rel: "canonical", href: "/invisalign" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/invisalign") }],
     scripts: serviceJsonLd({ name: "Invisalign Clear Aligners", description: DATA.intro, url: "/invisalign", faqs: DATA.faqs, priceFrom: "90000" }).map((j) => ({ type: "application/ld+json", children: JSON.stringify(j) })),
   }),
   component: () => <ServiceDetailPage data={DATA} />,

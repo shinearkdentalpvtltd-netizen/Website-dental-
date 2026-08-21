@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SectionHeader } from "@/components/SectionHeader";
 import { FAQ } from "@/components/FAQ";
-import { NAP, TEL_HREF } from "@/lib/site-config";
+import { NAP, TEL_HREF, absoluteUrl } from "@/lib/site-config";
 
 const TRIAGE_PHONE_DISPLAY = "(415) 555-0199";
 const TRIAGE_TEL_HREF = "tel:+14155550199";
@@ -86,13 +86,13 @@ export const Route = createFileRoute("/emergency-dentist")({
       { name: "keywords", content: "emergency dentist RT Nagar, emergency dentist Bengaluru, same-day dentist Bangalore, tooth pain treatment Bengaluru, broken tooth RT Nagar" },
       { property: "og:title", content: "Emergency Dentist in RT Nagar, Bengaluru | Shine Ark Dental" },
       { property: "og:description", content: "Same-day emergency dental care in RT Nagar, Bengaluru for tooth pain, broken teeth, swelling, abscesses, lost crowns, and urgent dental problems." },
-      { property: "og:url", content: "/emergency-dentist" },
+      { property: "og:url", content: absoluteUrl("/emergency-dentist") },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Emergency Dentist in RT Nagar, Bengaluru | Shine Ark Dental" },
       { name: "twitter:description", content: "Same-day emergency dental care in RT Nagar, Bengaluru for urgent dental problems." },
     ],
-    links: [{ rel: "canonical", href: "/emergency-dentist" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/emergency-dentist") }],
     scripts: [
       {
         type: "application/ld+json",

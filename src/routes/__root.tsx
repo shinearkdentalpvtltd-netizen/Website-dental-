@@ -8,7 +8,7 @@ import { MouseGlow } from "@/components/MouseGlow";
 import { FloatingBookCTA } from "@/components/FloatingBookCTA";
 import { NotFound } from "@/components/NotFound";
 import { RouteError } from "@/components/RouteError";
-import { SITE, NAP, openingHoursSpecification } from "@/lib/site-config";
+import { SITE, NAP, openingHoursSpecification, absoluteUrl } from "@/lib/site-config";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState } from "react";
 
@@ -20,19 +20,24 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { title: "Dentist in RT Nagar, Bangalore | Shine Ark Dental | Dr. Allan Jebaseeli MDS" },
-      { name: "description", content: "Shine Ark Dental, led by Dr. Allan Jebaseeli MDS, is a modern dentist in RT Nagar, Bangalore offering general, preventive and cosmetic dentistry, root canal [...]" },
+      { name: "description", content: "Modern dentist in RT Nagar, Bengaluru led by Dr. Allan Jebaseeli MDS — cleanings, root canals, implants, aligners and same-day emergency care." },
       { name: "author", content: "Shine Ark Dental" },
-      { name: "keywords", content: "dentist RT Nagar, dentist in RT Nagar Bangalore, dental clinic RT Nagar, Dr Allan Jebaseeli MDS, cosmetic dentist Bangalore, root canal treatment Bangalore, den[...]" },
+      { name: "keywords", content: "dentist RT Nagar, dental clinic RT Nagar Bengaluru, Dr Allan Jebaseeli MDS, root canal Bengaluru, dental implants RT Nagar, emergency dentist Bengaluru" },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
       { name: "theme-color", content: "#FDAA3E" },
       { name: "geo.region", content: "IN-KA" },
       { name: "geo.placename", content: "Bengaluru" },
       { property: "og:title", content: "Dentist in RT Nagar, Bangalore | Shine Ark Dental | Dr. Allan Jebaseeli MDS" },
-      { property: "og:description", content: "Shine Ark Dental, led by Dr. Allan Jebaseeli MDS, is a modern dentist in RT Nagar, Bangalore offering general, preventive and cosmetic dentistry, root[...]" },
+      { property: "og:description", content: "Modern dentist in RT Nagar, Bengaluru led by Dr. Allan Jebaseeli MDS — cleanings, root canals, implants, aligners and same-day emergency care." },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Shine Ark Dental" },
       { property: "og:locale", content: "en_IN" },
+      { property: "og:image", content: absoluteUrl(SITE.ogImage) },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: `${SITE.name} — ${SITE.tagline}` },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: absoluteUrl(SITE.ogImage) },
       { name: "twitter:title", content: "Dentist in RT Nagar, Bangalore | Shine Ark Dental | Dr. Allan Jebaseeli MDS" },
       { name: "twitter:description", content: "Modern dentistry in RT Nagar, Bangalore by Dr. Allan Jebaseeli MDS — implants, root canals, aligners, smile designing & emergency care." },
     ],

@@ -1,8 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { BLOG_POSTS } from "@/lib/blog-posts";
+import { SITE } from "@/lib/site-config";
 
-const BASE_URL = "";
+// Absolute <loc> values are required by the sitemap protocol; SITE.url
+// comes from SITE_URL / VITE_SITE_URL at build time.
+const BASE_URL = SITE.url;
 
 const PAGES = [
   { path: "/", changefreq: "weekly", priority: "1.0" },

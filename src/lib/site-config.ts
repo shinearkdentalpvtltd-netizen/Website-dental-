@@ -3,6 +3,22 @@
  * Single source of truth for NAP (Name/Address/Phone), doctors, and links.
  */
 
+/**
+ * Canonical origin, e.g. "https://shinearkdental.com".
+ *
+ * Read from the environment so the domain can be set at deploy time without a
+ * code change — VITE_SITE_URL for the browser bundle, SITE_URL during SSR.
+ * While it is empty, canonical tags, Open Graph URLs and the sitemap all emit
+ * bare paths, and the robots.txt Sitemap directive is ignored by crawlers.
+ */
+function resolveSiteUrl(): string {
+  const fromEnv =
+    (typeof import.meta !== "undefined" && import.meta.env?.["VITE_SITE_URL"]) ||
+    (typeof process !== "undefined" && process.env?.["SITE_URL"]) ||
+    "";
+  return String(fromEnv).replace(/\/$/, "");
+}
+
 export const SITE: {
   name: string;
   legalName: string;
@@ -10,15 +26,17 @@ export const SITE: {
   description: string;
   url: string;
   logoPath: string;
+  /** 1200x630 social share card, served from /public. */
+  ogImage: string;
 } = {
   name: "Shine Ark Dental",
   legalName: "Shine Ark Dental", // TODO_LEGAL_NAME — exact registered entity name
   tagline: "Gentle, modern dentistry in RT Nagar, Bengaluru",
   description:
     "Calm, modern dental care for the whole family. Cleanings, whitening, Invisalign, implants, veneers and more.",
-  // Use a relative URL until a real domain is configured.
-  url: "", // TODO_DOMAIN (e.g. "https://shinearkdental.com")
+  url: resolveSiteUrl(), // TODO_DOMAIN — set VITE_SITE_URL / SITE_URL
   logoPath: "/favicon.png",
+  ogImage: "/og-image.jpg",
 };
 
 export const NAP: {

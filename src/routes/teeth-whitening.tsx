@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServiceDetailPage } from "@/components/ServiceDetailPage";
 import { serviceJsonLd } from "@/lib/service-jsonld";
+import { absoluteUrl } from "@/lib/site-config";
 
 const DATA = {
   eyebrow: "Brighter in one visit",
@@ -46,9 +47,9 @@ export const Route = createFileRoute("/teeth-whitening")({
       { name: "keywords", content: "teeth whitening RT Nagar, in-office whitening Bengaluru, smile brightening Bangalore, dentist whitening RT Nagar" },
       { property: "og:title", content: "Teeth Whitening in RT Nagar, Bengaluru | Shine Ark Dental" },
       { property: "og:description", content: "Professional teeth whitening in RT Nagar, Bengaluru for a brighter smile in one visit with a gentle, low-sensitivity treatment." },
-      { property: "og:url", content: "/teeth-whitening" },
+      { property: "og:url", content: absoluteUrl("/teeth-whitening") },
     ],
-    links: [{ rel: "canonical", href: "/teeth-whitening" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/teeth-whitening") }],
     scripts: serviceJsonLd({ name: "Professional Teeth Whitening", description: DATA.intro, url: "/teeth-whitening", faqs: DATA.faqs, priceFrom: "12000" }).map((j) => ({ type: "application/ld+json", children: JSON.stringify(j) })),
   }),
   component: () => <ServiceDetailPage data={DATA} />,

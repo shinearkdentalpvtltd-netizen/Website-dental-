@@ -4,7 +4,7 @@ import { ShieldCheck, ArrowRight } from "lucide-react";
 import { toast } from "sonner";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { INSURANCE_CARRIERS, NAP } from "@/lib/site-config";
+import { INSURANCE_CARRIERS, NAP, absoluteUrl } from "@/lib/site-config";
 import { trackEvent } from "@/lib/analytics";
 import { submitInsuranceVerification } from "@/server/submit-insurance";
 
@@ -15,9 +15,9 @@ export const Route = createFileRoute("/insurance")({
       { name: "description", content: "Check what your health policy or corporate OPD plan covers at Shine Ark Dental, RT Nagar Bengaluru — free, within 1 working day. No-cost EMI also available." },
       { property: "og:title", content: "Free insurance verification — Shine Ark Dental" },
       { property: "og:description", content: "Submit your insurance info and we'll verify coverage before your visit — free, no commitment." },
-      { property: "og:url", content: "/insurance" },
+      { property: "og:url", content: absoluteUrl("/insurance") },
     ],
-    links: [{ rel: "canonical", href: "/insurance" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/insurance") }],
   }),
   component: InsurancePage,
 });

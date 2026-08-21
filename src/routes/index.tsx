@@ -34,7 +34,7 @@ import { CountUp } from "@/components/CountUp";
 import { RotatingTooth } from "@/components/RotatingTooth";
 import { FloatingHeroIcons } from "@/components/FloatingHeroIcons";
 import { useCmsFaqs } from "@/lib/cms";
-import { NAP, TEL_HREF, INSURANCE_CARRIERS, SOCIAL } from "@/lib/site-config";
+import { NAP, TEL_HREF, INSURANCE_CARRIERS, SOCIAL, absoluteUrl } from "@/lib/site-config";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -44,11 +44,11 @@ export const Route = createFileRoute("/")({
       { name: "keywords", content: "dentist RT Nagar, dental clinic RT Nagar, dentist in Bangalore, family dentist Bengaluru, dental implants Bengaluru, Invisalign RT Nagar, emergency dentist Bengaluru" },
       { property: "og:title", content: "Dentist in RT Nagar, Bangalore | Shine Ark Dental" },
       { property: "og:description", content: "Gentle family, cosmetic, implant, and preventive dental care in RT Nagar, Bengaluru. Book a trusted dentist near you for cleanings, Invisalign, veneers, and emergency care." },
-      { property: "og:url", content: "/" },
+      { property: "og:url", content: absoluteUrl("/") },
       { property: "og:type", content: "website" },
     ],
     links: [
-      { rel: "canonical", href: "/" },
+      { rel: "canonical", href: absoluteUrl("/") },
     ],
     scripts: [
       {
@@ -258,7 +258,7 @@ function ServicesBento() {
         <div className="grid grid-cols-12 gap-4 auto-rows-[minmax(180px,auto)]">
           {/* Featured tile */}
           <article className="col-span-12 md:col-span-7 row-span-2 group rounded-3xl overflow-hidden relative beam-card border border-border/60" style={{ boxShadow: "var(--shadow-ring)" }}>
-            <img src={smileImg} alt="A bright, healthy smile after professional whitening" loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <img src={smileImg} alt="A bright, healthy smile after professional whitening" width={1024} height={1024} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
             <div className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/20 to-transparent" />
             <div className="relative h-full p-8 lg:p-10 flex flex-col justify-end text-background min-h-[360px]">
               <span className="inline-flex w-fit items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest bg-background/15 backdrop-blur px-2.5 py-1 rounded-full text-background mb-3">
@@ -465,7 +465,11 @@ function Stats() {
             <ScrollReveal key={s.label} className="rounded-2xl bg-card border border-border/60 p-6 ring-frame relative overflow-hidden hover:-translate-y-0.5 transition-transform">
               <div className="absolute -top-8 -right-8 w-24 h-24 rounded-full opacity-30 blur-2xl" style={{ background: "var(--gradient-primary)" }} />
               <s.icon className="w-5 h-5 text-primary mb-3" />
-              <p className="font-display text-4xl lg:text-5xl font-bold text-foreground tracking-tight">
+              {/* tabular-nums keeps every digit the same width and nowrap stops
+                  the growing number wrapping to a second line: while CountUp
+                  animated 0 -> 12,000 these cards oscillated 340<->380px and
+                  shoved the entire page below them up and down. */}
+              <p className="font-display text-4xl lg:text-5xl font-bold text-foreground tracking-tight tabular-nums whitespace-nowrap">
                 <CountUp end={s.end} decimals={s.decimals} />
                 <span className="text-2xl text-primary ml-0.5">{s.suffix}</span>
               </p>
@@ -703,10 +707,10 @@ function MeetYourDentist() {
       <div className="max-w-6xl mx-auto px-5 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <div className="relative order-2 lg:order-1">
           <div className="relative rounded-3xl overflow-hidden border border-border/60" style={{ boxShadow: "var(--shadow-elegant)" }}>
-            <img src={drAllanImg} alt="Dr. Allan, Co-Founder at Shine Ark Dental" className="w-full h-[460px] object-cover" style={{ objectPosition: "center 15%" }} loading="lazy" />
+            <img src={drAllanImg} alt="Dr. Allan, Co-Founder at Shine Ark Dental" width={800} height={800} className="w-full h-[460px] object-cover" style={{ objectPosition: "center 15%" }} loading="lazy" />
           </div>
           <div className="hidden sm:block absolute -bottom-8 -right-4 w-44 h-56 rounded-2xl overflow-hidden border-4 border-background" style={{ boxShadow: "var(--shadow-elevated)" }}>
-            <img src={dentistSurgery} alt="Dentist concentrating during a precision procedure under surgical lights" className="w-full h-full object-cover" loading="lazy" />
+            <img src={dentistSurgery} alt="Dentist concentrating during a precision procedure under surgical lights" width={1200} height={900} className="w-full h-full object-cover" loading="lazy" />
           </div>
           <div className="absolute -top-4 -left-4 hidden md:flex items-center gap-2 rounded-full bg-background/95 backdrop-blur border border-border/60 px-4 py-2 text-xs font-semibold" style={{ boxShadow: "var(--shadow-soft)" }}>
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
@@ -778,7 +782,7 @@ function OurClinic() {
         </div>
         <div className="grid lg:grid-cols-12 gap-5 lg:gap-6">
           <div className="lg:col-span-7 relative rounded-3xl overflow-hidden border border-border/60 group" style={{ boxShadow: "var(--shadow-elegant)" }}>
-            <img src={clinicInterior} alt="Shine Ark Dental reception with curved walls, warm lighting and natural materials" className="w-full h-[280px] sm:h-[420px] lg:h-[520px] object-cover transition-transform duration-700 group-hover:scale-[1.02]" loading="lazy" />
+            <img src={clinicInterior} alt="Shine Ark Dental reception with curved walls, warm lighting and natural materials" width={1600} height={1000} className="w-full h-[280px] sm:h-[420px] lg:h-[520px] object-cover transition-transform duration-700 group-hover:scale-[1.02]" loading="lazy" />
             <div className="absolute inset-0 bg-gradient-to-t from-foreground/40 via-transparent to-transparent" />
             <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
               <div>
@@ -792,7 +796,7 @@ function OurClinic() {
           </div>
           <div className="lg:col-span-5 flex flex-col gap-5 lg:gap-6">
             <div className="relative rounded-3xl overflow-hidden border border-border/60 group flex-1" style={{ boxShadow: "var(--shadow-soft)" }}>
-              <img src={clinicTreatmentRoom} alt="Modern treatment suite with dental chair, large window and plants" className="w-full h-[220px] lg:h-[260px] object-cover transition-transform duration-700 group-hover:scale-[1.02]" loading="lazy" />
+              <img src={clinicTreatmentRoom} alt="Modern treatment suite with dental chair, large window and plants" width={1200} height={700} className="w-full h-[220px] lg:h-[260px] object-cover transition-transform duration-700 group-hover:scale-[1.02]" loading="lazy" />
               <span className="absolute top-4 left-4 text-[10px] font-semibold uppercase tracking-[0.2em] bg-background/90 backdrop-blur px-2.5 py-1 rounded-full text-foreground border border-border/60">Treatment suite</span>
             </div>
             <div className="rounded-3xl bg-card border border-border/60 p-6 lg:p-7" style={{ boxShadow: "var(--shadow-soft)" }}>
@@ -1097,7 +1101,10 @@ function SocialProofTicker() {
     <section className="py-16 bg-background">
       <div className="max-w-3xl mx-auto px-5">
         <div
-          className="rounded-2xl border border-border/60 bg-card p-5 flex items-center gap-4"
+          // min-height lives on this stable card, not on the inner key={idx}
+          // element: that child unmounts on every rotation, and without a floor
+          // here the card collapsed mid-swap and jolted the whole page 40px.
+          className="rounded-2xl border border-border/60 bg-card p-5 flex items-center gap-4 min-h-[6.125rem]"
           style={{ boxShadow: "var(--shadow-soft)" }}
         >
           <div className="relative flex-shrink-0">
@@ -1106,8 +1113,11 @@ function SocialProofTicker() {
             </div>
             <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-success border-2 border-card animate-pulse" />
           </div>
-          <div className="flex-1 min-w-0" key={idx}>
-            <p className="text-sm text-foreground animate-fade-up-blur">
+          {/* Fixed height: rotating events wrap to one or two lines depending on
+              their length, and without reserved space each rotation reflowed the
+              whole page below it -- the single largest source of layout shift. */}
+          <div className="flex-1 min-w-0 min-h-[3.625rem] flex flex-col justify-center" key={idx}>
+            <p className="text-sm text-foreground animate-fade-up-blur line-clamp-2">
               <span className="font-semibold">{e.name}</span> from <span className="text-muted-foreground">{e.area}</span>{" "}
               just <span className="font-semibold text-primary">{e.action}</span>.
             </p>
