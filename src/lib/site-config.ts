@@ -203,8 +203,8 @@ export const DOCTORS: Doctor[] = [
     slug: "dr-allan-jebaseeli",
     name: "Dr. Allan Jebaseeli",
     role: "Co-Founder & Chief Dentist",
-    bio: "Master of Dental Surgery. Focused on preventive, restorative, cosmetic and implant dentistry, with a preference for treatment that feels calm and uneventful.",
-    credentials: ["MDS", "Dental Council of India"],
+    bio: "Master of Dental Surgery in Periodontology & Implant Dentistry — a gum and implant specialist. Focused on implants, gum health, and restorative and cosmetic dentistry, with a preference for treatment that feels calm and uneventful.",
+    credentials: ["MDS – Periodontology & Implant Dentistry", "Dental Council of India"],
     initials: "AJ",
   },
 ];
