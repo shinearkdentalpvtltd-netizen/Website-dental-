@@ -20,6 +20,8 @@ const PAGES = [
   { path: "/dental-crowns", changefreq: "monthly", priority: "0.9" },
   { path: "/invisalign", changefreq: "monthly", priority: "0.9" },
   { path: "/dental-implants", changefreq: "monthly", priority: "0.9" },
+  { path: "/all-on-4-dental-implants", changefreq: "monthly", priority: "0.9" },
+  { path: "/clear-aligners", changefreq: "monthly", priority: "0.9" },
   { path: "/veneers", changefreq: "monthly", priority: "0.9" },
   { path: "/teeth-whitening", changefreq: "monthly", priority: "0.9" },
   { path: "/cleanings", changefreq: "monthly", priority: "0.9" },

@@ -1148,15 +1148,17 @@ function TechShowcase() {
 
 function ContentSEOHub() {
   const guides = [
-    { icon: BookOpen, tag: "Guide", title: "Clear aligners at Shine Ark — from ₹90,000, start to finish", desc: "Treatment timelines, bi-weekly check-ins, free retainers after treatment, and how 3D scanning previews your result before you commit.", read: "8 min read", to: "/invisalign" as const },
+    { icon: BookOpen, tag: "Guide", title: "Clear aligners at Shine Ark — from ₹90,000, start to finish", desc: "Treatment timelines, bi-weekly check-ins, free retainers after treatment, and how 3D scanning previews your result before you commit.", read: "8 min read", to: "/clear-aligners" as const },
     { icon: FileText, tag: "Cost guide", title: "Dental implants in Bengaluru — from ₹30,000 per tooth", desc: "Single tooth to full arch, planned with low-dose 3D imaging. Sedation available. Honest insurance breakdown, no surprise add-ons.", read: "6 min read", to: "/dental-implants" as const },
     { icon: Search, tag: "FAQ", title: "Cracked tooth, swelling, lost crown? Same-day visits.", desc: "We hold emergency slots open every day. Pain relief first, then the fix. After-hours triage by phone for current patients.", read: "3 min read", to: "/emergency-dentist" as const },
   ];
   const areas = [
     { label: "Root canal treatment", to: "/root-canal-treatment" },
     { label: "Dental implants", to: "/dental-implants" },
+    { label: "All-on-4 implants", to: "/all-on-4-dental-implants" },
     { label: "Braces", to: "/braces" },
-    { label: "Invisalign® & aligners", to: "/invisalign" },
+    { label: "Clear aligners", to: "/clear-aligners" },
+    { label: "Invisalign®", to: "/invisalign" },
     { label: "Kids dentist", to: "/kids-dentist" },
     { label: "Tooth extraction", to: "/tooth-extraction" },
     { label: "Crowns & bridges", to: "/dental-crowns" },

@@ -11,9 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AllOn4DentalImplantsRouteImport } from './routes/all-on-4-dental-implants'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as BracesRouteImport } from './routes/braces'
 import { Route as CleaningsRouteImport } from './routes/cleanings'
+import { Route as ClearAlignersRouteImport } from './routes/clear-aligners'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DataProtectionRouteImport } from './routes/data-protection'
 import { Route as DentalCrownsRouteImport } from './routes/dental-crowns'
@@ -51,6 +53,11 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AllOn4DentalImplantsRoute = AllOn4DentalImplantsRouteImport.update({
+  id: '/all-on-4-dental-implants',
+  path: '/all-on-4-dental-implants',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogRoute = BlogRouteImport.update({
   id: '/blog',
   path: '/blog',
@@ -64,6 +71,11 @@ const BracesRoute = BracesRouteImport.update({
 const CleaningsRoute = CleaningsRouteImport.update({
   id: '/cleanings',
   path: '/cleanings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClearAlignersRoute = ClearAlignersRouteImport.update({
+  id: '/clear-aligners',
+  path: '/clear-aligners',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -200,9 +212,11 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/all-on-4-dental-implants': typeof AllOn4DentalImplantsRoute
   '/blog': typeof BlogRouteWithChildren
   '/braces': typeof BracesRoute
   '/cleanings': typeof CleaningsRoute
+  '/clear-aligners': typeof ClearAlignersRoute
   '/contact': typeof ContactRoute
   '/data-protection': typeof DataProtectionRoute
   '/dental-crowns': typeof DentalCrownsRoute
@@ -233,8 +247,10 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/all-on-4-dental-implants': typeof AllOn4DentalImplantsRoute
   '/braces': typeof BracesRoute
   '/cleanings': typeof CleaningsRoute
+  '/clear-aligners': typeof ClearAlignersRoute
   '/contact': typeof ContactRoute
   '/data-protection': typeof DataProtectionRoute
   '/dental-crowns': typeof DentalCrownsRoute
@@ -266,9 +282,11 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/all-on-4-dental-implants': typeof AllOn4DentalImplantsRoute
   '/blog': typeof BlogRouteWithChildren
   '/braces': typeof BracesRoute
   '/cleanings': typeof CleaningsRoute
+  '/clear-aligners': typeof ClearAlignersRoute
   '/contact': typeof ContactRoute
   '/data-protection': typeof DataProtectionRoute
   '/dental-crowns': typeof DentalCrownsRoute
@@ -301,9 +319,11 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/all-on-4-dental-implants'
     | '/blog'
     | '/braces'
     | '/cleanings'
+    | '/clear-aligners'
     | '/contact'
     | '/data-protection'
     | '/dental-crowns'
@@ -334,8 +354,10 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/all-on-4-dental-implants'
     | '/braces'
     | '/cleanings'
+    | '/clear-aligners'
     | '/contact'
     | '/data-protection'
     | '/dental-crowns'
@@ -366,9 +388,11 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/all-on-4-dental-implants'
     | '/blog'
     | '/braces'
     | '/cleanings'
+    | '/clear-aligners'
     | '/contact'
     | '/data-protection'
     | '/dental-crowns'
@@ -400,9 +424,11 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AllOn4DentalImplantsRoute: typeof AllOn4DentalImplantsRoute
   BlogRoute: typeof BlogRouteWithChildren
   BracesRoute: typeof BracesRoute
   CleaningsRoute: typeof CleaningsRoute
+  ClearAlignersRoute: typeof ClearAlignersRoute
   ContactRoute: typeof ContactRoute
   DataProtectionRoute: typeof DataProtectionRoute
   DentalCrownsRoute: typeof DentalCrownsRoute
@@ -445,6 +471,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/all-on-4-dental-implants': {
+      id: '/all-on-4-dental-implants'
+      path: '/all-on-4-dental-implants'
+      fullPath: '/all-on-4-dental-implants'
+      preLoaderRoute: typeof AllOn4DentalImplantsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog': {
       id: '/blog'
       path: '/blog'
@@ -464,6 +497,13 @@ declare module '@tanstack/react-router' {
       path: '/cleanings'
       fullPath: '/cleanings'
       preLoaderRoute: typeof CleaningsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clear-aligners': {
+      id: '/clear-aligners'
+      path: '/clear-aligners'
+      fullPath: '/clear-aligners'
+      preLoaderRoute: typeof ClearAlignersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -666,9 +706,11 @@ const BlogRouteWithChildren = BlogRoute._addFileChildren(BlogRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AllOn4DentalImplantsRoute: AllOn4DentalImplantsRoute,
   BlogRoute: BlogRouteWithChildren,
   BracesRoute: BracesRoute,
   CleaningsRoute: CleaningsRoute,
+  ClearAlignersRoute: ClearAlignersRoute,
   ContactRoute: ContactRoute,
   DataProtectionRoute: DataProtectionRoute,
   DentalCrownsRoute: DentalCrownsRoute,
