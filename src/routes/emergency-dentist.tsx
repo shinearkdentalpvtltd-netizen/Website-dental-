@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SectionHeader } from "@/components/SectionHeader";
 import { FAQ } from "@/components/FAQ";
 import { NAP, TEL_HREF, absoluteUrl } from "@/lib/site-config";
+import { BUSINESS_ID, POSTAL_ADDRESS } from "@/lib/business-jsonld";
 
 const TRIAGE_PHONE_DISPLAY = "(415) 555-0199";
 const TRIAGE_TEL_HREF = "tel:+14155550199";
@@ -98,10 +99,12 @@ export const Route = createFileRoute("/emergency-dentist")({
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "EmergencyService",
-          name: "Shine Ark Dental — Emergency Dentist",
-          url: "/emergency-dentist",
-          areaServed: { "@type": "City", name: "RT Nagar, Bengaluru" },
+          "@type": ["EmergencyService", "Dentist"],
+          name: "Shine Ark Dental — Emergency Dentist in RT Nagar",
+          url: absoluteUrl("/emergency-dentist"),
+          parentOrganization: { "@id": BUSINESS_ID },
+          address: POSTAL_ADDRESS,
+          areaServed: { "@type": "Place", name: "RT Nagar, Bengaluru" },
           availableService: {
             "@type": "MedicalProcedure",
             name: "Emergency Dental Care",

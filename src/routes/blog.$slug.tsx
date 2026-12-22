@@ -6,6 +6,7 @@ import { FAQ } from "@/components/FAQ";
 import { NotFound } from "@/components/NotFound";
 import { getPostBySlug, getRelatedPosts, type BlogSection } from "@/lib/blog-posts";
 import { NAP, TEL_HREF, absoluteUrl } from "@/lib/site-config";
+import { BUSINESS_ID } from "@/lib/business-jsonld";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
@@ -43,7 +44,8 @@ export const Route = createFileRoute("/blog/$slug")({
               datePublished: post.publishedISO,
               dateModified: post.updatedISO ?? post.publishedISO,
               author: { "@type": "Person", name: post.author, jobTitle: post.authorCredentials },
-              publisher: { "@type": "Organization", name: "Shine Ark Dental" },
+              publisher: { "@type": "Organization", "@id": BUSINESS_ID, name: "Shine Ark Dental", logo: absoluteUrl("/favicon.png") },
+              image: absoluteUrl("/og-image.jpg"),
               mainEntityOfPage: { "@type": "WebPage", "@id": url },
               keywords: post.keywords.join(", "),
             },
@@ -69,7 +71,7 @@ export const Route = createFileRoute("/blog/$slug")({
 function BlogPostPage() {
   const { post } = Route.useLoaderData();
   const related = getRelatedPosts(post.slug);
-  const published = new Date(post.publishedISO).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  const published = new Date(post.publishedISO).toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric" });
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
@@ -109,7 +111,7 @@ function BlogPostPage() {
                 Have a question about your own teeth?
               </h3>
               <p className="mt-3 text-primary-foreground/85">
-                Book a free 20-minute consult with one of our dentists. No pressure, no upselling.
+                Book a consultation at our RT Nagar clinic. We explain every option and its cost up front — no pressure, no upselling.
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link to="/contact" className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold bg-card text-primary hover:bg-card/90 transition">

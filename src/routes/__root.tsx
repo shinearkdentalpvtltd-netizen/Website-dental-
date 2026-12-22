@@ -8,7 +8,8 @@ import { MouseGlow } from "@/components/MouseGlow";
 import { FloatingBookCTA } from "@/components/FloatingBookCTA";
 import { NotFound } from "@/components/NotFound";
 import { RouteError } from "@/components/RouteError";
-import { SITE, NAP, openingHoursSpecification, absoluteUrl } from "@/lib/site-config";
+import { SITE, absoluteUrl } from "@/lib/site-config";
+import { siteJsonLd } from "@/lib/business-jsonld";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState } from "react";
 
@@ -19,14 +20,13 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { title: "Dentist in RT Nagar, Bangalore | Shine Ark Dental | Dr. Allan Jebaseeli MDS" },
-      { name: "description", content: "Modern dentist in RT Nagar, Bengaluru led by Dr. Allan Jebaseeli MDS — cleanings, root canals, implants, aligners and same-day emergency care." },
+      { title: "Dentist in RT Nagar, Bangalore | Shine Ark Dental" },
+      { name: "description", content: "Dental clinic in RT Nagar, Bengaluru led by Dr. Allan Jebaseeli MDS — root canal, implants, braces, aligners, kids dentistry and same-day emergency care." },
       { name: "author", content: "Shine Ark Dental" },
-      { name: "keywords", content: "dentist RT Nagar, dental clinic RT Nagar Bengaluru, Dr Allan Jebaseeli MDS, root canal Bengaluru, dental implants RT Nagar, emergency dentist Bengaluru" },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
       { name: "theme-color", content: "#FDAA3E" },
       { name: "geo.region", content: "IN-KA" },
-      { name: "geo.placename", content: "Bengaluru" },
+      { name: "geo.placename", content: "RT Nagar, Bengaluru" },
       { property: "og:title", content: "Dentist in RT Nagar, Bangalore | Shine Ark Dental | Dr. Allan Jebaseeli MDS" },
       { property: "og:description", content: "Modern dentist in RT Nagar, Bengaluru led by Dr. Allan Jebaseeli MDS — cleanings, root canals, implants, aligners and same-day emergency care." },
       { property: "og:type", content: "website" },
@@ -76,90 +76,7 @@ export const Route = createRootRoute({
       },
       {
         type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": ["Dentist", "LocalBusiness"],
-              "@id": "#shine-ark-dental",
-              name: SITE.name,
-              alternateName: "Shine Ark Dental Bengaluru",
-              description: SITE.description,
-              image: SITE.logoPath,
-              logo: SITE.logoPath,
-              telephone: NAP.phone,
-              email: NAP.email,
-              url: SITE.url || "/",
-              priceRange: "₹₹",
-              currenciesAccepted: "INR",
-              paymentAccepted: "Cash, UPI, Credit Card, Debit Card, Net Banking, EMI",
-              founder: {
-                "@type": "Person",
-                "@id": "#dr-allan",
-                name: "Dr. Allan Jebaseeli MDS",
-                jobTitle: "Chief Dentist",
-              },
-              address: {
-                "@type": "PostalAddress",
-                streetAddress: NAP.street,
-                addressLocality: NAP.city,
-                addressRegion: NAP.region,
-                postalCode: NAP.postalCode,
-                addressCountry: NAP.country,
-              },
-              geo: {
-                "@type": "GeoCoordinates",
-                latitude: NAP.geo.lat,
-                longitude: NAP.geo.lng,
-              },
-              contactPoint: {
-                "@type": "ContactPoint",
-                contactType: "customer support",
-                telephone: NAP.phone,
-                email: NAP.email,
-                areaServed: "IN",
-              },
-              openingHoursSpecification: openingHoursSpecification(),
-              areaServed: [
-                { "@type": "City", name: "Bengaluru" },
-                { "@type": "AdministrativeArea", name: "Karnataka" },
-              ],
-              medicalSpecialty: ["CosmeticDentistry","Orthodontic","Pediatric","Endodontic"],
-              // aggregateRating intentionally omitted. A rating a business
-              // publishes about itself is self-serving markup: it is ineligible
-              // for Google's star snippet, and the 4.9/320 previously declared
-              // here was not backed by any collected review data. Reinstate only
-              // from genuine reviews the practice actually holds.
-              knowsAbout: [
-                "Invisalign", "Dental Implants", "Porcelain Veneers",
-                "Teeth Whitening", "Emergency Dentistry", "Root Canal Treatment",
-                "Pediatric Dentistry", "Sedation Dentistry",
-              ],
-            },
-            {
-              "@type": "Person",
-              "@id": "#dr-allan-profile",
-              name: "Dr. Allan Jebaseeli MDS",
-              jobTitle: "Dentist",
-              worksFor: { "@id": "#shine-ark-dental" },
-              description: "Senior dental clinician focused on preventive, restorative, cosmetic and implant dentistry.",
-            },
-          ],
-        }),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: SITE.name,
-          url: "/",
-          potentialAction: {
-            "@type": "SearchAction",
-            target: "/blog?q={search_term_string}",
-            "query-input": "required name=search_term_string",
-          },
-        }),
+        children: JSON.stringify(siteJsonLd()),
       },
     ],
   }),

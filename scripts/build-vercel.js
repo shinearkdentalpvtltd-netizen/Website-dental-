@@ -29,6 +29,16 @@ async function buildVercelOutput() {
   const config = {
     version: 3,
     routes: [
+      // One canonical host. Both shinearkdental.com and www.shinearkdental.com
+      // used to answer 200 with identical pages, splitting ranking signals
+      // between two duplicate sites. Canonical tags point at www, so the apex
+      // permanently redirects there.
+      {
+        src: "/(.*)",
+        has: [{ type: "host", value: "shinearkdental.com" }],
+        status: 308,
+        headers: { Location: "https://www.shinearkdental.com/$1" },
+      },
       {
         handle: "filesystem",
       },

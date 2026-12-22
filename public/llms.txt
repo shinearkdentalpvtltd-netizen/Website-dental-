@@ -2,30 +2,35 @@
 
 > Modern, gentle dental care in RT Nagar, Bengaluru — Invisalign, implants, veneers, whitening, family and emergency dentistry.
 
-Shine Ark Dental is a full-service dental practice in RT Nagar, Bengaluru, led by Dr. Allan Jebaseeli MDS, offering preventive, cosmetic, restorative, pediatric and emergency care. The site lists services, pricing, insurance details, patient reviews, and a dentist-written blog.
+Shine Ark Dental is a full-service dental clinic at 3rd Floor, 21 Dinnur Main Road, opposite Nandini Mother Dairy, RT Nagar, Bengaluru 560032 (phone +91 99433 76504), led by Dr. Allan Jebaseeli MDS, offering preventive, cosmetic, restorative, pediatric and emergency care. The site lists services, pricing, insurance details, patient reviews, and a dentist-written blog.
 
 ## Pages
 
-- [Home](/): Practice overview, services, reviews and booking.
-- [About](/about): Meet the dentists, hygienists and coordinators.
-- [Services](/services): Full list of dental services across 18 categories.
-- [Pricing](/pricing): Transparent prices for common treatments.
-- [Reviews](/reviews): Patient testimonials and ratings.
-- [Insurance](/insurance): Accepted carriers and free verification form.
-- [Contact](/contact): Hours, address, phone and online booking.
-- [Blog](/blog): Dentist-written guides on treatments, costs and prevention.
+- [Home](https://www.shinearkdental.com/): Practice overview, services, reviews and booking.
+- [About](https://www.shinearkdental.com/about): Meet Dr. Allan Jebaseeli MDS and the team.
+- [Services](https://www.shinearkdental.com/services): Full list of dental services.
+- [Pricing](https://www.shinearkdental.com/pricing): Transparent prices for common treatments.
+- [Reviews](https://www.shinearkdental.com/reviews): Patient testimonials and ratings.
+- [Insurance](https://www.shinearkdental.com/insurance): Accepted carriers and free verification form.
+- [Contact](https://www.shinearkdental.com/contact): Hours, address, phone and online booking.
+- [Blog](https://www.shinearkdental.com/blog): Dentist-written guides on treatments, costs and prevention.
 
 ## Services
 
-- [Invisalign](/invisalign): Clear aligners and teeth alignment.
-- [Dental Implants](/dental-implants): Single tooth to full-arch implants.
-- [Porcelain Veneers](/veneers): Cosmetic veneers and smile design.
-- [Teeth Whitening](/teeth-whitening): In-office and take-home whitening.
-- [Cleanings & Checkups](/cleanings): Preventive hygiene visits.
-- [Emergency Dentist](/emergency-dentist): Same-day emergency care.
+- [Root Canal Treatment](https://www.shinearkdental.com/root-canal-treatment): Painless, often single-visit RCT in RT Nagar.
+- [Braces](https://www.shinearkdental.com/braces): Metal, ceramic braces and clear aligners.
+- [Kids Dentist](https://www.shinearkdental.com/kids-dentist): Pediatric check-ups, sealants and fillings.
+- [Tooth Extraction](https://www.shinearkdental.com/tooth-extraction): Simple and wisdom tooth extractions.
+- [Dental Crowns & Bridges](https://www.shinearkdental.com/dental-crowns): Metal-ceramic and zirconia crowns.
+- [Invisalign](https://www.shinearkdental.com/invisalign): Clear aligners and teeth alignment.
+- [Dental Implants](https://www.shinearkdental.com/dental-implants): Single tooth to full-arch implants.
+- [Porcelain Veneers](https://www.shinearkdental.com/veneers): Cosmetic veneers and smile design.
+- [Teeth Whitening](https://www.shinearkdental.com/teeth-whitening): In-office and take-home whitening.
+- [Cleanings & Checkups](https://www.shinearkdental.com/cleanings): Preventive hygiene visits.
+- [Emergency Dentist](https://www.shinearkdental.com/emergency-dentist): Same-day emergency care.
 
 ## Optional
 
-- [Privacy Policy](/privacy)
-- [Terms](/terms)
-- [Data Protection Notice](/data-protection)
+- [Privacy Policy](https://www.shinearkdental.com/privacy)
+- [Terms](https://www.shinearkdental.com/terms)
+- [Data Protection Notice](https://www.shinearkdental.com/data-protection)

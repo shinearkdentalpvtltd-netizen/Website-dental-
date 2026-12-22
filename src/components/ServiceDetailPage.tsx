@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SectionHeader } from "@/components/SectionHeader";
 import { FAQ, type FAQItem } from "@/components/FAQ";
 import { TrustBar } from "@/components/TrustBar";
+import { LocalClinicSection } from "@/components/LocalClinicSection";
 import { NAP, TEL_HREF } from "@/lib/site-config";
 
 export type ServiceDetail = {
@@ -19,6 +20,8 @@ export type ServiceDetail = {
   process: { step: string; title: string; description: string }[];
   includes: string[];
   faqs: FAQItem[];
+  /** Lower-case service name for local copy, e.g. "root canal treatment". */
+  localName?: string;
 };
 
 export function ServiceDetailPage({ data }: { data: ServiceDetail }) {
@@ -130,14 +133,16 @@ export function ServiceDetailPage({ data }: { data: ServiceDetail }) {
               Not sure if {data.title.toLowerCase()} is right for you?
             </h3>
             <p className="mt-4 text-primary-foreground/85">
-              Book a free 20-minute consultation. We'll examine, take photos, and explain your options — no pressure to book treatment.
+              Book a consultation at our RT Nagar clinic. We'll examine, take X-rays if needed, and explain your options and costs — no pressure to book treatment.
             </p>
             <Link to="/contact" className="mt-6 inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold bg-card text-primary hover:bg-card/90 transition">
-              Book free consult <ArrowRight className="w-4 h-4" />
+              Book a consultation <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
       </section>
+
+      <LocalClinicSection service={data.localName ?? data.title.toLowerCase()} />
 
       <section className="py-20 lg:py-24 bg-background">
         <div className="max-w-3xl mx-auto px-5">

@@ -13,7 +13,7 @@ const DATA = {
   visits: "2-4 over 3-6 mo",
   benefits: [
     { title: "Guided digital surgery", description: "CBCT-planned placement with a 3D-printed guide — accurate to a fraction of a millimeter." },
-    { title: "Premium implant systems", description: "We use Straumann and Nobel Biocare implants, backed by 30+ years of clinical research." },
+    { title: "Premium implant systems", description: "We use internationally certified implant systems with long-term clinical research behind them, and tell you the brand before treatment." },
     { title: "Same-day temporaries", description: "In most single-tooth cases you walk out with a natural-looking temporary the same day." },
     { title: "All-on-4 full-arch option", description: "Replace an entire arch with just four implants and a fixed bridge — usually in one day." },
   ],
@@ -26,13 +26,13 @@ const DATA = {
   includes: [
     "Free implant consult + 3D CBCT scan",
     "Digital surgical guide",
-    "Premium implant (Straumann / Nobel)",
+    "Certified premium implant",
     "Custom abutment + porcelain crown",
     "All follow-up visits and bite adjustments",
     "5-year warranty on the restoration",
   ],
   faqs: [
-    { q: "Does it hurt?", a: "Most patients report less discomfort than a tooth extraction. Local anesthesia, IV sedation, and a careful surgical protocol keep it manageable. Tylenol or ibuprofen usually covers post-op." },
+    { q: "Does it hurt?", a: "Most patients report less discomfort than a tooth extraction. Local anesthesia, IV sedation, and a careful surgical protocol keep it manageable. Paracetamol or the medicine we prescribe usually covers the post-operative soreness." },
     { q: "How long do implants last?", a: "With good hygiene, the implant itself often lasts a lifetime. The crown on top is typically replaced every 15-20 years." },
     { q: "Am I a candidate?", a: "Most healthy adults are. We screen for bone density and gum health at your consult. When bone is insufficient we can graft or use zygomatic implants." },
     { q: "Are implants covered by insurance?", a: "Implants are usually paid out of pocket in India, though some corporate OPD plans and cashless approvals contribute towards the surgical component. We check your policy free, and offer no-cost EMI on the balance." },
@@ -42,7 +42,7 @@ const DATA = {
 export const Route = createFileRoute("/dental-implants")({
   head: () => ({
     meta: [
-      { title: "Dental Implants in RT Nagar, Bengaluru | Shine Ark Dental" },
+      { title: "Dental Implants in RT Nagar, Bangalore | Tooth Implant Cost – Shine Ark Dental" },
       { name: "description", content: "Dental implants in RT Nagar, Bengaluru for single teeth and full-arch restoration with digital planning, premium implant systems, and expert care." },
       { name: "keywords", content: "dental implants RT Nagar, implant dentist Bengaluru, All-on-4 Bangalore, tooth implant RT Nagar, implant treatment Bengaluru" },
       { property: "og:title", content: "Dental Implants in RT Nagar, Bengaluru | Shine Ark Dental" },
