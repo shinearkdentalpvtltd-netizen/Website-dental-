@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SectionHeader } from "@/components/SectionHeader";
 import { SOCIAL, absoluteUrl } from "@/lib/site-config";
+import { GoogleReviewsSection } from "@/components/GoogleReviews";
 
 /**
  * Patient reviews.
@@ -14,8 +15,8 @@ import { SOCIAL, absoluteUrl } from "@/lib/site-config";
  * testimonials as genuine is a consumer-protection problem, so they were removed
  * rather than rewritten with Indian names.
  *
- * To populate this page, paste in reviews the practice has actually received
- * (Google Business Profile is the usual source) and set SOCIAL.googleReviews.
+ * Live Google reviews come from <GoogleReviewsSection> (needs GOOGLE_PLACES_API_KEY).
+ * REVIEWS below is only for genuine reviews from other sites (JustDial, Practo).
  * Keep `source` accurate to where each review was really posted.
  */
 type Review = {
@@ -75,30 +76,7 @@ function ReviewsPage() {
 
       <section className="py-20">
         <div className="max-w-6xl mx-auto px-5">
-          {REVIEWS.length === 0 && (
-            <div className="rounded-3xl border border-border/60 bg-card p-10 text-center max-w-2xl mx-auto">
-              <Quote className="w-7 h-7 text-primary mx-auto mb-4" />
-              <p className="font-display text-xl font-semibold">Our reviews live on Google.</p>
-              <p className="mt-3 text-sm text-muted-foreground leading-relaxed max-w-md mx-auto">
-                We would rather send you to the unedited source than hand-pick quotes for our own website.
-                Read what patients in RT Nagar have written, then judge for yourself.
-              </p>
-              <div className="mt-7 flex flex-wrap justify-center gap-3">
-                <a
-                  href={SOCIAL.googleReviews || "https://www.google.com/search?q=Shine+Ark+Dental+RT+Nagar+Bengaluru+reviews"}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-primary-foreground"
-                  style={{ background: "var(--gradient-primary)" }}
-                >
-                  Read our Google reviews <ArrowRight className="w-4 h-4" />
-                </a>
-                <Link to="/contact" className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold border border-border bg-background hover:bg-secondary/50">
-                  Book a visit
-                </Link>
-              </div>
-            </div>
-          )}
+          <GoogleReviewsSection limit={5} className={REVIEWS.length ? "mb-12" : ""} />
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             {REVIEWS.map((r) => (

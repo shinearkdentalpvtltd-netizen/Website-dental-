@@ -40,6 +40,7 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ThankYouRouteImport } from './routes/thank-you'
 import { Route as ToothExtractionRouteImport } from './routes/tooth-extraction'
 import { Route as VeneersRouteImport } from './routes/veneers'
+import { Route as ApiGoogleReviewsRouteImport } from './routes/api.google-reviews'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 
@@ -198,6 +199,11 @@ const VeneersRoute = VeneersRouteImport.update({
   path: '/veneers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiGoogleReviewsRoute = ApiGoogleReviewsRouteImport.update({
+  id: '/api/google-reviews',
+  path: '/api/google-reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -241,6 +247,7 @@ export interface FileRoutesByFullPath {
   '/thank-you': typeof ThankYouRoute
   '/tooth-extraction': typeof ToothExtractionRoute
   '/veneers': typeof VeneersRoute
+  '/api/google-reviews': typeof ApiGoogleReviewsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
 }
@@ -275,6 +282,7 @@ export interface FileRoutesByTo {
   '/thank-you': typeof ThankYouRoute
   '/tooth-extraction': typeof ToothExtractionRoute
   '/veneers': typeof VeneersRoute
+  '/api/google-reviews': typeof ApiGoogleReviewsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog': typeof BlogIndexRoute
 }
@@ -311,6 +319,7 @@ export interface FileRoutesById {
   '/thank-you': typeof ThankYouRoute
   '/tooth-extraction': typeof ToothExtractionRoute
   '/veneers': typeof VeneersRoute
+  '/api/google-reviews': typeof ApiGoogleReviewsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
 }
@@ -348,6 +357,7 @@ export interface FileRouteTypes {
     | '/thank-you'
     | '/tooth-extraction'
     | '/veneers'
+    | '/api/google-reviews'
     | '/blog/$slug'
     | '/blog/'
   fileRoutesByTo: FileRoutesByTo
@@ -382,6 +392,7 @@ export interface FileRouteTypes {
     | '/thank-you'
     | '/tooth-extraction'
     | '/veneers'
+    | '/api/google-reviews'
     | '/blog/$slug'
     | '/blog'
   id:
@@ -417,6 +428,7 @@ export interface FileRouteTypes {
     | '/thank-you'
     | '/tooth-extraction'
     | '/veneers'
+    | '/api/google-reviews'
     | '/blog/$slug'
     | '/blog/'
   fileRoutesById: FileRoutesById
@@ -453,6 +465,7 @@ export interface RootRouteChildren {
   ThankYouRoute: typeof ThankYouRoute
   ToothExtractionRoute: typeof ToothExtractionRoute
   VeneersRoute: typeof VeneersRoute
+  ApiGoogleReviewsRoute: typeof ApiGoogleReviewsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -674,6 +687,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VeneersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/google-reviews': {
+      id: '/api/google-reviews'
+      path: '/api/google-reviews'
+      fullPath: '/api/google-reviews'
+      preLoaderRoute: typeof ApiGoogleReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/': {
       id: '/blog/'
       path: '/'
@@ -735,6 +755,7 @@ const rootRouteChildren: RootRouteChildren = {
   ThankYouRoute: ThankYouRoute,
   ToothExtractionRoute: ToothExtractionRoute,
   VeneersRoute: VeneersRoute,
+  ApiGoogleReviewsRoute: ApiGoogleReviewsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

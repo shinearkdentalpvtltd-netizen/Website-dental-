@@ -6,6 +6,7 @@ import { SectionHeader } from "@/components/SectionHeader";
 import { FAQ, type FAQItem } from "@/components/FAQ";
 import { TrustBar } from "@/components/TrustBar";
 import { LocalClinicSection } from "@/components/LocalClinicSection";
+import { GoogleReviewsSection } from "@/components/GoogleReviews";
 import { NAP, TEL_HREF } from "@/lib/site-config";
 import clinicTreatmentImg from "@/assets/clinic-treatment.webp";
 
@@ -271,6 +272,13 @@ export function ServiceDetailPage({ data }: { data: ServiceDetail }) {
               Book a consultation <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
+        </div>
+      </section>
+
+      <section className="py-20 lg:py-24 bg-secondary/30 border-y border-border/60">
+        <div className="max-w-5xl mx-auto px-5">
+          <SectionHeader eyebrow="Patient reviews" title="What patients" accent="say on Google." />
+          <GoogleReviewsSection limit={3} className="mt-10" />
         </div>
       </section>
 
