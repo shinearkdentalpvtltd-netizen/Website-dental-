@@ -9,141 +9,36 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as VeneersRouteImport } from './routes/veneers'
-import { Route as ToothExtractionRouteImport } from './routes/tooth-extraction'
-import { Route as ThankYouRouteImport } from './routes/thank-you'
-import { Route as TermsRouteImport } from './routes/terms'
-import { Route as TeethWhiteningRouteImport } from './routes/teeth-whitening'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as ServicesRouteImport } from './routes/services'
-import { Route as RootCanalTreatmentRouteImport } from './routes/root-canal-treatment'
-import { Route as ReviewsRouteImport } from './routes/reviews'
-import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as PricingRouteImport } from './routes/pricing'
-import { Route as KidsDentistRouteImport } from './routes/kids-dentist'
-import { Route as InvisalignRouteImport } from './routes/invisalign'
-import { Route as InsuranceRouteImport } from './routes/insurance'
-import { Route as EmergencyDentistRouteImport } from './routes/emergency-dentist'
-import { Route as DentalImplantsRouteImport } from './routes/dental-implants'
-import { Route as DentalCrownsRouteImport } from './routes/dental-crowns'
-import { Route as DataProtectionRouteImport } from './routes/data-protection'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as CleaningsRouteImport } from './routes/cleanings'
-import { Route as BracesRouteImport } from './routes/braces'
-import { Route as BlogRouteImport } from './routes/blog'
-import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as BlogRouteImport } from './routes/blog'
+import { Route as BracesRouteImport } from './routes/braces'
+import { Route as CleaningsRouteImport } from './routes/cleanings'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DataProtectionRouteImport } from './routes/data-protection'
+import { Route as DentalCrownsRouteImport } from './routes/dental-crowns'
+import { Route as DentalImplantsRouteImport } from './routes/dental-implants'
+import { Route as EmergencyDentistRouteImport } from './routes/emergency-dentist'
+import { Route as InsuranceRouteImport } from './routes/insurance'
+import { Route as InvisalignRouteImport } from './routes/invisalign'
+import { Route as KidsDentistRouteImport } from './routes/kids-dentist'
+import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ReviewsRouteImport } from './routes/reviews'
+import { Route as RootCanalTreatmentRouteImport } from './routes/root-canal-treatment'
+import { Route as ServicesRouteImport } from './routes/services'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TeethWhiteningRouteImport } from './routes/teeth-whitening'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as ThankYouRouteImport } from './routes/thank-you'
+import { Route as ToothExtractionRouteImport } from './routes/tooth-extraction'
+import { Route as VeneersRouteImport } from './routes/veneers'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 
-const VeneersRoute = VeneersRouteImport.update({
-  id: '/veneers',
-  path: '/veneers',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ToothExtractionRoute = ToothExtractionRouteImport.update({
-  id: '/tooth-extraction',
-  path: '/tooth-extraction',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ThankYouRoute = ThankYouRouteImport.update({
-  id: '/thank-you',
-  path: '/thank-you',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TermsRoute = TermsRouteImport.update({
-  id: '/terms',
-  path: '/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TeethWhiteningRoute = TeethWhiteningRouteImport.update({
-  id: '/teeth-whitening',
-  path: '/teeth-whitening',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ServicesRoute = ServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RootCanalTreatmentRoute = RootCanalTreatmentRouteImport.update({
-  id: '/root-canal-treatment',
-  path: '/root-canal-treatment',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ReviewsRoute = ReviewsRouteImport.update({
-  id: '/reviews',
-  path: '/reviews',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrivacyRoute = PrivacyRouteImport.update({
-  id: '/privacy',
-  path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PricingRoute = PricingRouteImport.update({
-  id: '/pricing',
-  path: '/pricing',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const KidsDentistRoute = KidsDentistRouteImport.update({
-  id: '/kids-dentist',
-  path: '/kids-dentist',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InvisalignRoute = InvisalignRouteImport.update({
-  id: '/invisalign',
-  path: '/invisalign',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InsuranceRoute = InsuranceRouteImport.update({
-  id: '/insurance',
-  path: '/insurance',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EmergencyDentistRoute = EmergencyDentistRouteImport.update({
-  id: '/emergency-dentist',
-  path: '/emergency-dentist',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DentalImplantsRoute = DentalImplantsRouteImport.update({
-  id: '/dental-implants',
-  path: '/dental-implants',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DentalCrownsRoute = DentalCrownsRouteImport.update({
-  id: '/dental-crowns',
-  path: '/dental-crowns',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DataProtectionRoute = DataProtectionRouteImport.update({
-  id: '/data-protection',
-  path: '/data-protection',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CleaningsRoute = CleaningsRouteImport.update({
-  id: '/cleanings',
-  path: '/cleanings',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BracesRoute = BracesRouteImport.update({
-  id: '/braces',
-  path: '/braces',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogRoute = BlogRouteImport.update({
-  id: '/blog',
-  path: '/blog',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -151,9 +46,114 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BracesRoute = BracesRouteImport.update({
+  id: '/braces',
+  path: '/braces',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CleaningsRoute = CleaningsRouteImport.update({
+  id: '/cleanings',
+  path: '/cleanings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DataProtectionRoute = DataProtectionRouteImport.update({
+  id: '/data-protection',
+  path: '/data-protection',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DentalCrownsRoute = DentalCrownsRouteImport.update({
+  id: '/dental-crowns',
+  path: '/dental-crowns',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DentalImplantsRoute = DentalImplantsRouteImport.update({
+  id: '/dental-implants',
+  path: '/dental-implants',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmergencyDentistRoute = EmergencyDentistRouteImport.update({
+  id: '/emergency-dentist',
+  path: '/emergency-dentist',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsuranceRoute = InsuranceRouteImport.update({
+  id: '/insurance',
+  path: '/insurance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InvisalignRoute = InvisalignRouteImport.update({
+  id: '/invisalign',
+  path: '/invisalign',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KidsDentistRoute = KidsDentistRouteImport.update({
+  id: '/kids-dentist',
+  path: '/kids-dentist',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewsRoute = ReviewsRouteImport.update({
+  id: '/reviews',
+  path: '/reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RootCanalTreatmentRoute = RootCanalTreatmentRouteImport.update({
+  id: '/root-canal-treatment',
+  path: '/root-canal-treatment',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeethWhiteningRoute = TeethWhiteningRouteImport.update({
+  id: '/teeth-whitening',
+  path: '/teeth-whitening',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ThankYouRoute = ThankYouRouteImport.update({
+  id: '/thank-you',
+  path: '/thank-you',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToothExtractionRoute = ToothExtractionRouteImport.update({
+  id: '/tooth-extraction',
+  path: '/tooth-extraction',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VeneersRoute = VeneersRouteImport.update({
+  id: '/veneers',
+  path: '/veneers',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
@@ -366,158 +366,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/veneers': {
-      id: '/veneers'
-      path: '/veneers'
-      fullPath: '/veneers'
-      preLoaderRoute: typeof VeneersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tooth-extraction': {
-      id: '/tooth-extraction'
-      path: '/tooth-extraction'
-      fullPath: '/tooth-extraction'
-      preLoaderRoute: typeof ToothExtractionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/thank-you': {
-      id: '/thank-you'
-      path: '/thank-you'
-      fullPath: '/thank-you'
-      preLoaderRoute: typeof ThankYouRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/terms': {
-      id: '/terms'
-      path: '/terms'
-      fullPath: '/terms'
-      preLoaderRoute: typeof TermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/teeth-whitening': {
-      id: '/teeth-whitening'
-      path: '/teeth-whitening'
-      fullPath: '/teeth-whitening'
-      preLoaderRoute: typeof TeethWhiteningRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/services': {
-      id: '/services'
-      path: '/services'
-      fullPath: '/services'
-      preLoaderRoute: typeof ServicesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/root-canal-treatment': {
-      id: '/root-canal-treatment'
-      path: '/root-canal-treatment'
-      fullPath: '/root-canal-treatment'
-      preLoaderRoute: typeof RootCanalTreatmentRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reviews': {
-      id: '/reviews'
-      path: '/reviews'
-      fullPath: '/reviews'
-      preLoaderRoute: typeof ReviewsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/privacy': {
-      id: '/privacy'
-      path: '/privacy'
-      fullPath: '/privacy'
-      preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pricing': {
-      id: '/pricing'
-      path: '/pricing'
-      fullPath: '/pricing'
-      preLoaderRoute: typeof PricingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/kids-dentist': {
-      id: '/kids-dentist'
-      path: '/kids-dentist'
-      fullPath: '/kids-dentist'
-      preLoaderRoute: typeof KidsDentistRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/invisalign': {
-      id: '/invisalign'
-      path: '/invisalign'
-      fullPath: '/invisalign'
-      preLoaderRoute: typeof InvisalignRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/insurance': {
-      id: '/insurance'
-      path: '/insurance'
-      fullPath: '/insurance'
-      preLoaderRoute: typeof InsuranceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/emergency-dentist': {
-      id: '/emergency-dentist'
-      path: '/emergency-dentist'
-      fullPath: '/emergency-dentist'
-      preLoaderRoute: typeof EmergencyDentistRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dental-implants': {
-      id: '/dental-implants'
-      path: '/dental-implants'
-      fullPath: '/dental-implants'
-      preLoaderRoute: typeof DentalImplantsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dental-crowns': {
-      id: '/dental-crowns'
-      path: '/dental-crowns'
-      fullPath: '/dental-crowns'
-      preLoaderRoute: typeof DentalCrownsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/data-protection': {
-      id: '/data-protection'
-      path: '/data-protection'
-      fullPath: '/data-protection'
-      preLoaderRoute: typeof DataProtectionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cleanings': {
-      id: '/cleanings'
-      path: '/cleanings'
-      fullPath: '/cleanings'
-      preLoaderRoute: typeof CleaningsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/braces': {
-      id: '/braces'
-      path: '/braces'
-      fullPath: '/braces'
-      preLoaderRoute: typeof BracesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog': {
-      id: '/blog'
-      path: '/blog'
-      fullPath: '/blog'
-      preLoaderRoute: typeof BlogRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -527,11 +380,158 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/braces': {
+      id: '/braces'
+      path: '/braces'
+      fullPath: '/braces'
+      preLoaderRoute: typeof BracesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cleanings': {
+      id: '/cleanings'
+      path: '/cleanings'
+      fullPath: '/cleanings'
+      preLoaderRoute: typeof CleaningsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/data-protection': {
+      id: '/data-protection'
+      path: '/data-protection'
+      fullPath: '/data-protection'
+      preLoaderRoute: typeof DataProtectionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dental-crowns': {
+      id: '/dental-crowns'
+      path: '/dental-crowns'
+      fullPath: '/dental-crowns'
+      preLoaderRoute: typeof DentalCrownsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dental-implants': {
+      id: '/dental-implants'
+      path: '/dental-implants'
+      fullPath: '/dental-implants'
+      preLoaderRoute: typeof DentalImplantsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/emergency-dentist': {
+      id: '/emergency-dentist'
+      path: '/emergency-dentist'
+      fullPath: '/emergency-dentist'
+      preLoaderRoute: typeof EmergencyDentistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insurance': {
+      id: '/insurance'
+      path: '/insurance'
+      fullPath: '/insurance'
+      preLoaderRoute: typeof InsuranceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/invisalign': {
+      id: '/invisalign'
+      path: '/invisalign'
+      fullPath: '/invisalign'
+      preLoaderRoute: typeof InvisalignRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kids-dentist': {
+      id: '/kids-dentist'
+      path: '/kids-dentist'
+      fullPath: '/kids-dentist'
+      preLoaderRoute: typeof KidsDentistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reviews': {
+      id: '/reviews'
+      path: '/reviews'
+      fullPath: '/reviews'
+      preLoaderRoute: typeof ReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/root-canal-treatment': {
+      id: '/root-canal-treatment'
+      path: '/root-canal-treatment'
+      fullPath: '/root-canal-treatment'
+      preLoaderRoute: typeof RootCanalTreatmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/teeth-whitening': {
+      id: '/teeth-whitening'
+      path: '/teeth-whitening'
+      fullPath: '/teeth-whitening'
+      preLoaderRoute: typeof TeethWhiteningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/thank-you': {
+      id: '/thank-you'
+      path: '/thank-you'
+      fullPath: '/thank-you'
+      preLoaderRoute: typeof ThankYouRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tooth-extraction': {
+      id: '/tooth-extraction'
+      path: '/tooth-extraction'
+      fullPath: '/tooth-extraction'
+      preLoaderRoute: typeof ToothExtractionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/veneers': {
+      id: '/veneers'
+      path: '/veneers'
+      fullPath: '/veneers'
+      preLoaderRoute: typeof VeneersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/': {

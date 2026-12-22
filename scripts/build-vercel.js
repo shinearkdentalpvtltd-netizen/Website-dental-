@@ -55,7 +55,7 @@ async function buildVercelOutput() {
 
   // 3. Write function config
   const vcConfig = {
-    runtime: "nodejs20.x",
+    runtime: "nodejs24.x",
     handler: "index.mjs",
     launcherType: "Nodejs",
     shouldAddHelpers: false,
