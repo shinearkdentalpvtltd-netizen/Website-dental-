@@ -3,7 +3,7 @@ import { useState } from "react";
 import { MapPin, Phone, Mail, Instagram, ArrowUpRight, ShieldCheck, Award, BadgeCheck } from "lucide-react";
 import { toast } from "sonner";
 import logo from "@/assets/logo.svg";
-import { NAP, TEL_HREF, MAILTO_HREF, HOURS, SOCIAL, formatHours } from "@/lib/site-config";
+import { NAP, TEL_HREF, MAILTO_HREF, HOURS, HOURS_NOTE, SOCIAL, formatSessions } from "@/lib/site-config";
 import { trackEvent } from "@/lib/analytics";
 import { subscribeToNewsletter } from "@/server/subscribe-newsletter";
 
@@ -121,10 +121,13 @@ export function SiteFooter() {
               {HOURS.map((h) => (
                 <span key={h.day} className="contents">
                   <span>{h.day}</span>
-                  <span className="text-foreground text-right">{formatHours(h)}</span>
+                  <span className="text-foreground text-right">
+                    {formatSessions(h).map((t) => <span key={t} className="block">{t}</span>)}
+                  </span>
                 </span>
               ))}
             </div>
+            <p className="mt-2 text-xs text-muted-foreground max-w-xs">{HOURS_NOTE}</p>
           </div>
         </div>
 

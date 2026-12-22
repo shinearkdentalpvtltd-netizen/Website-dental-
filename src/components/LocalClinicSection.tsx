@@ -1,14 +1,16 @@
-import { MapPin, Phone, Clock, Navigation, MessageCircle } from "lucide-react";
+import { MapPin, Phone, Clock, Navigation, MessageCircle, Star, Instagram } from "lucide-react";
 import { SectionHeader } from "@/components/SectionHeader";
 import {
   NAP,
   HOURS,
-  formatHours,
+  formatSessions,
+  HOURS_NOTE,
   SERVICE_AREAS,
   LANDMARKS,
   DIRECTIONS_HREF,
   TEL_HREF,
   WHATSAPP_HREF,
+  SOCIAL,
 } from "@/lib/site-config";
 
 /**
@@ -60,10 +62,13 @@ export function LocalClinicSection({ service }: { service?: string }) {
                   {HOURS.map((h) => (
                     <div key={h.day} className="contents">
                       <dt className="text-muted-foreground">{h.day}</dt>
-                      <dd className="text-foreground">{formatHours(h)}</dd>
+                      <dd className="text-foreground">
+                        {formatSessions(h).map((t) => <span key={t} className="block">{t}</span>)}
+                      </dd>
                     </div>
                   ))}
                 </dl>
+                <p className="mt-2 text-xs text-muted-foreground">{HOURS_NOTE}</p>
               </div>
             </div>
 
@@ -91,6 +96,26 @@ export function LocalClinicSection({ service }: { service?: string }) {
               >
                 <Navigation className="w-4 h-4" /> Get directions
               </a>
+              {SOCIAL.googleReviews && (
+                <a
+                  href={SOCIAL.googleReviews}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold border border-border bg-background hover:bg-secondary/40"
+                >
+                  <Star className="w-4 h-4" /> Google reviews
+                </a>
+              )}
+              {SOCIAL.instagram && (
+                <a
+                  href={SOCIAL.instagram}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold border border-border bg-background hover:bg-secondary/40"
+                >
+                  <Instagram className="w-4 h-4" /> Instagram
+                </a>
+              )}
             </div>
 
             <div>

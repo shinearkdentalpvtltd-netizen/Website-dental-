@@ -34,7 +34,7 @@ export function providerRef() {
   };
 }
 
-const sameAs = Object.values(SOCIAL).filter(Boolean);
+const sameAs = [...new Set(Object.values(SOCIAL).filter(Boolean))];
 
 /** Sitewide Dentist + Person + WebSite graph, rendered once in the root layout. */
 export function siteJsonLd() {

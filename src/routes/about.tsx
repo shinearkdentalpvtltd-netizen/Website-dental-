@@ -99,7 +99,7 @@ function AboutPage() {
               {/* TODO_STATS: replace with verified patient count, years open and Google rating. */}
               <Stat num="MDS" label="Qualified chief dentist" />
               <Stat num="6" label="Days a week" />
-              <Stat num="9 PM" label="Open until" />
+              <Stat num="9:30 PM" label="Open until" />
               <Stat num="12+" label="Treatments offered" />
             </div>
           </div>
