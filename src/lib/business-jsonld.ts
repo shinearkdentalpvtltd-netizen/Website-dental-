@@ -2,6 +2,7 @@ import {
   SITE,
   NAP,
   DOCTORS,
+  LEADERSHIP,
   SOCIAL,
   SERVICE_AREAS,
   openingHoursSpecification,
@@ -81,6 +82,7 @@ export function siteJsonLd() {
           "Emergency Dental Care",
         ].map((name) => ({ "@type": "MedicalProcedure", name })),
         employee: DOCTORS.map((d) => ({ "@id": doctorId(d.slug) })),
+        founder: [...DOCTORS, ...LEADERSHIP].map((p) => ({ "@id": doctorId(p.slug) })),
         ...(sameAs.length ? { sameAs } : {}),
         // aggregateRating intentionally omitted: self-published ratings are
         // ineligible for star snippets. Add only from real review data.
@@ -95,6 +97,15 @@ export function siteJsonLd() {
           "@type": "EducationalOccupationalCredential",
           name: c,
         })),
+        worksFor: { "@id": BUSINESS_ID },
+        url: absoluteUrl("/about"),
+      })),
+      ...LEADERSHIP.map((p) => ({
+        "@type": "Person",
+        "@id": doctorId(p.slug),
+        name: p.name,
+        jobTitle: p.role,
+        description: p.bio,
         worksFor: { "@id": BUSINESS_ID },
         url: absoluteUrl("/about"),
       })),

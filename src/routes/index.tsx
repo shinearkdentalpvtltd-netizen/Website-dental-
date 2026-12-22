@@ -15,7 +15,7 @@ import smileImg from "@/assets/dental-smile.jpg";
 import smileBefore from "@/assets/smile-before.jpg";
 import smileAfter from "@/assets/smile-after.jpg";
 import techScannerImg from "@/assets/tech-scanner.jpg";
-import clinicReception from "@/assets/clinic-reception.webp";
+import clinicEntrance from "@/assets/clinic-entrance.webp";
 import clinicInterior from "@/assets/clinic-lounge.webp";
 import digitalScanImg from "@/assets/digital-scan.webp";
 import avatarPatient1 from "@/assets/avatar-patient-1.jpg";
@@ -705,7 +705,7 @@ function MeetYourDentist() {
             <img src={drAllanImg} alt="Dr. Allan Jebaseeli MDS, chief dentist at Shine Ark Dental" width={900} height={1234} className="w-full h-[460px] object-cover" style={{ objectPosition: "center 15%" }} loading="lazy" />
           </div>
           <div className="hidden sm:block absolute -bottom-8 -right-4 w-44 h-56 rounded-2xl overflow-hidden border-4 border-background" style={{ boxShadow: "var(--shadow-elevated)" }}>
-            <img src={clinicReception} alt="Reception desk at Shine Ark Dental" width={600} height={760} className="w-full h-full object-cover" loading="lazy" />
+            <img src={clinicEntrance} alt="Shine Ark Dental entrance and reception, with Dr. Allan Jebaseeli's introduction on the wall" width={800} height={1209} className="w-full h-full object-cover" loading="lazy" />
           </div>
           <div className="absolute -top-4 -left-4 hidden md:flex items-center gap-2 rounded-full bg-background/95 backdrop-blur border border-border/60 px-4 py-2 text-xs font-semibold" style={{ boxShadow: "var(--shadow-soft)" }}>
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />

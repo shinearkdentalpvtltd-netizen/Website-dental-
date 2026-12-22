@@ -202,10 +202,31 @@ export const DOCTORS: Doctor[] = [
   {
     slug: "dr-allan-jebaseeli",
     name: "Dr. Allan Jebaseeli",
-    role: "Chief Dentist & Founder",
+    role: "Co-Founder & Chief Dentist",
     bio: "Master of Dental Surgery. Focused on preventive, restorative, cosmetic and implant dentistry, with a preference for treatment that feels calm and uneventful.",
     credentials: ["MDS", "Dental Council of India"],
     initials: "AJ",
+  },
+];
+
+/** Non-clinical co-founders and leadership, shown on /about and in JSON-LD. */
+export type TeamMember = {
+  slug: string;
+  name: string;
+  role: string;
+  bio: string;
+  credentials: string[];
+  initials: string;
+};
+
+export const LEADERSHIP: TeamMember[] = [
+  {
+    slug: "samuel",
+    name: "Samuel",
+    role: "Co-Founder & CEO",
+    bio: "Leads business and technology at Shine Ark Dental, so the clinical team can focus on patient care.",
+    credentials: ["ME (Ph.D)", "Business & Technology"],
+    initials: "S",
   },
 ];
 
