@@ -44,7 +44,7 @@ export const Route = createFileRoute("/blog/$slug")({
               datePublished: post.publishedISO,
               dateModified: post.updatedISO ?? post.publishedISO,
               author: { "@type": "Person", name: post.author, jobTitle: post.authorCredentials },
-              publisher: { "@type": "Organization", "@id": BUSINESS_ID, name: "Shine Ark Dental", logo: absoluteUrl("/favicon.png") },
+              publisher: { "@type": "Organization", "@id": BUSINESS_ID, name: "Shine Ark Dental", logo: absoluteUrl("/logo.png") },
               image: absoluteUrl("/og-image.jpg"),
               mainEntityOfPage: { "@type": "WebPage", "@id": url },
               keywords: post.keywords.join(", "),

@@ -40,7 +40,7 @@ export const SITE: {
   description:
     "Shine Ark Dental is a dental clinic in RT Nagar, Bengaluru led by Dr. Allan Jebaseeli MDS — root canal treatment, dental implants, braces and aligners, kids dentistry, cleanings, whitening and same-day emergency care on Dinnur Main Road.",
   url: resolveSiteUrl(),
-  logoPath: "/favicon.png",
+  logoPath: "/logo.png",
   ogImage: "/og-image.jpg",
 };
 
@@ -101,7 +101,7 @@ export const HOURS: OpeningHours[] = [
     day: "Mon – Sat",
     dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
     sessions: [
-      { opens: "09:30", closes: "14:30" },
+      { opens: "09:30", closes: "14:00" },
       { opens: "17:00", closes: "21:30" },
     ],
   },
@@ -110,7 +110,7 @@ export const HOURS: OpeningHours[] = [
 
 /** Shown under every hours table. */
 export const HOURS_NOTE =
-  "Special appointments available during the 2:30–5:00 PM break and on Sunday — call or WhatsApp to arrange.";
+  "Special appointments available during the 2:00–5:00 PM break and on Sunday — call or WhatsApp to arrange.";
 
 /** "09:30" -> "9:30 AM". */
 function formatTime(value: string): string {
@@ -120,12 +120,12 @@ function formatTime(value: string): string {
   return `${hour}:${String(m).padStart(2, "0")} ${suffix}`;
 }
 
-/** Each session of a row as text, e.g. ["9:30 AM – 2:30 PM", "5:00 PM – 9:30 PM"]. */
+/** Each session of a row as text, e.g. ["9:30 AM – 2:00 PM", "5:00 PM – 9:30 PM"]. */
 export function formatSessions(entry: OpeningHours): string[] {
   return entry.sessions.map((s) => `${formatTime(s.opens)} – ${formatTime(s.closes)}`);
 }
 
-/** One-line window for a row, e.g. "9:30 AM – 2:30 PM, 5:00 PM – 9:30 PM" or "Closed". */
+/** One-line window for a row, e.g. "9:30 AM – 2:00 PM, 5:00 PM – 9:30 PM" or "Closed". */
 export function formatHours(entry: OpeningHours): string {
   const parts = formatSessions(entry);
   return parts.length ? parts.join(", ") : "Closed";

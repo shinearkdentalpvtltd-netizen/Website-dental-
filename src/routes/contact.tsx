@@ -43,10 +43,10 @@ const SERVICES = [
   "Other",
 ];
 
-// Mirrors HOURS: two sessions with a 2:30–5:00 PM break (Sunday evenings only).
+// Mirrors HOURS: two sessions with a 2:00–5:00 PM break (Sunday evenings only).
 const TIME_SLOTS = [
-  "9:30 AM", "10:30 AM", "11:30 AM", "12:30 PM", "1:30 PM",
-  "Break time, 2:30–5:00 PM (special appointment)",
+  "9:30 AM", "10:30 AM", "11:30 AM", "12:30 PM", "1:15 PM",
+  "Break time, 2:00–5:00 PM (special appointment)",
   "5:00 PM", "6:00 PM", "7:00 PM", "8:00 PM", "8:45 PM",
 ];
 

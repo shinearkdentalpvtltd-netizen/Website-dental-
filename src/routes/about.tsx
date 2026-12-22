@@ -4,10 +4,10 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SectionHeader } from "@/components/SectionHeader";
 import { TrustBar } from "@/components/TrustBar";
-import teamImg from "@/assets/dental-team.jpg";
-import studioImg from "@/assets/dental-studio.jpg";
-import smileImg from "@/assets/dental-smile.jpg";
-import heroImg from "@/assets/hero-bg.jpg";
+import teamImg from "@/assets/dr-allan-jebaseeli.webp";
+import studioImg from "@/assets/clinic-lounge.webp";
+import smileImg from "@/assets/clinic-reception.webp";
+import heroImg from "@/assets/clinic-treatment.webp";
 import { DOCTORS, absoluteUrl } from "@/lib/site-config";
 
 export const Route = createFileRoute("/about")({
@@ -27,9 +27,21 @@ export const Route = createFileRoute("/about")({
   component: AboutPage,
 });
 
+/** Real photos keyed by doctor slug; a doctor without one falls back to initials. */
+const DOCTOR_PHOTOS: Record<string, string | undefined> = {
+  "dr-allan-jebaseeli": teamImg,
+};
+
 const TEAM = [
   // Sourced from DOCTORS in site-config so the team is defined in exactly one place.
-  ...DOCTORS.map((d) => ({ name: d.name, role: d.role, bio: d.bio, initials: d.initials, credentials: d.credentials })),
+  ...DOCTORS.map((d) => ({
+    name: d.name,
+    role: d.role,
+    bio: d.bio,
+    initials: d.initials,
+    credentials: d.credentials,
+    photo: DOCTOR_PHOTOS[d.slug],
+  })),
   // TODO_TEAM: replace with the practice's actual hygienist and coordinator.
 ];
 
@@ -64,10 +76,10 @@ function AboutPage() {
             </p>
           </div>
           <div className="lg:col-span-5 grid grid-cols-3 gap-3">
-            <img src={teamImg} alt="The Shine Ark dental team" loading="lazy" className="col-span-2 row-span-2 rounded-3xl object-cover w-full h-full ring-frame border border-border/60" />
-            <img src={studioImg} alt="Studio interior" loading="lazy" className="rounded-2xl object-cover aspect-square ring-frame border border-border/60" />
-            <img src={smileImg} alt="Patient smile" loading="lazy" className="rounded-2xl object-cover aspect-square ring-frame border border-border/60" />
-            <img src={heroImg} alt="Treatment room" loading="lazy" className="col-span-3 rounded-2xl object-cover h-32 ring-frame border border-border/60" />
+            <img src={teamImg} alt="Dr. Allan Jebaseeli MDS, chief dentist and founder of Shine Ark Dental" loading="lazy" className="col-span-2 row-span-2 rounded-3xl object-cover object-top w-full h-full ring-frame border border-border/60" />
+            <img src={studioImg} alt="Patient lounge at Shine Ark Dental" loading="lazy" className="rounded-2xl object-cover aspect-square ring-frame border border-border/60" />
+            <img src={smileImg} alt="Reception at Shine Ark Dental" loading="lazy" className="rounded-2xl object-cover aspect-square ring-frame border border-border/60" />
+            <img src={heroImg} alt="Dr. Allan Jebaseeli treating a patient" loading="lazy" className="col-span-3 rounded-2xl object-cover object-[center_30%] h-32 ring-frame border border-border/60" />
           </div>
         </div>
       </section>
@@ -149,8 +161,12 @@ function AboutPage() {
               <div key={t.name} className="rounded-3xl bg-card border border-border/60 p-5 ring-frame group">
                 <div className="aspect-[4/5] w-full rounded-2xl flex items-end p-5 mb-5 relative overflow-hidden" style={{ background: "var(--gradient-primary)" }}>
                   <div className="absolute inset-0 dot-grid-bg opacity-30" />
-                  <span className="absolute top-4 right-4 text-[10px] uppercase tracking-widest text-primary-foreground/80 inline-flex items-center gap-1"><BadgeCheck className="w-3 h-3" /> Verified</span>
-                  <span className="font-display text-6xl font-bold text-primary-foreground tracking-tight relative">{t.initials}</span>
+                  <span className="absolute top-4 right-4 z-10 rounded-full bg-black/30 px-2 py-0.5 text-[10px] uppercase tracking-widest text-primary-foreground inline-flex items-center gap-1"><BadgeCheck className="w-3 h-3" /> Verified</span>
+                  {t.photo ? (
+                    <img src={t.photo} alt={`${t.name}, ${t.role}`} width={900} height={1234} loading="lazy" className="absolute inset-0 w-full h-full object-cover object-top" />
+                  ) : (
+                    <span className="font-display text-6xl font-bold text-primary-foreground tracking-tight relative">{t.initials}</span>
+                  )}
                 </div>
                 <h3 className="font-display font-semibold text-foreground">{t.name}</h3>
                 <p className="text-xs uppercase tracking-widest text-primary mt-1">{t.role}</p>

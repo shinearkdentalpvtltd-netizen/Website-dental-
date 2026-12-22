@@ -8,16 +8,16 @@ import {
   Cpu, Scan, Radio, Wand2, Camera, Activity, BookOpen, Search, FileText, MapPin,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import heroImg from "@/assets/hero-clinic.svg";
-import drAllanImg from "@/assets/dr-allan.svg";
-import studioImg from "@/assets/dental-studio.jpg";
+import heroImg from "@/assets/clinic-treatment.webp";
+import drAllanImg from "@/assets/dr-allan-jebaseeli.webp";
+import studioImg from "@/assets/clinic-waiting-area.webp";
 import smileImg from "@/assets/dental-smile.jpg";
 import smileBefore from "@/assets/smile-before.jpg";
 import smileAfter from "@/assets/smile-after.jpg";
 import techScannerImg from "@/assets/tech-scanner.jpg";
-import dentistSurgery from "@/assets/dentist-surgery.svg";
-import clinicInterior from "@/assets/clinic-interior.svg";
-import clinicTreatmentRoom from "@/assets/clinic-treatment-room.svg";
+import clinicReception from "@/assets/clinic-reception.webp";
+import clinicInterior from "@/assets/clinic-lounge.webp";
+import digitalScanImg from "@/assets/digital-scan.webp";
 import avatarPatient1 from "@/assets/avatar-patient-1.jpg";
 import avatarPatient2 from "@/assets/avatar-patient-2.jpg";
 import avatarPatient3 from "@/assets/avatar-patient-3.jpg";
@@ -163,9 +163,9 @@ function Hero() {
           <div className="relative rounded-3xl overflow-hidden border border-border/60 ring-frame" style={{ boxShadow: "var(--shadow-elevated)" }}>
             <img
               src={heroImg}
-              alt="The interior of Shine Ark Dental with natural light and soft blue accents"
-              width={1920}
-              height={1080}
+              alt="Dr. Allan Jebaseeli MDS treating a patient at Shine Ark Dental, RT Nagar"
+              width={1200}
+              height={960}
               className="w-full h-[480px] lg:h-[560px] object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-foreground/30 via-transparent to-transparent" />
@@ -185,7 +185,7 @@ function Hero() {
               </div>
               <div>
                 <p className="text-xs text-muted-foreground">Modern Care</p>
-                <p className="text-sm font-semibold text-foreground">Open Mon – Sat</p>
+                <p className="text-sm font-semibold text-foreground">Open 7 days</p>
               </div>
             </div>
           </div>
@@ -202,7 +202,7 @@ function Hero() {
                 alt="Dr. Allan Jebaseeli MDS, chief dentist at Shine Ark Dental, RT Nagar"
                 width={128}
                 height={128}
-                className="w-16 h-16 rounded-xl object-cover flex-shrink-0 ring-1 ring-border/60"
+                className="w-16 h-16 rounded-xl object-cover object-top flex-shrink-0 ring-1 ring-border/60"
               />
               <div className="min-w-0">
                 <p className="text-[10px] uppercase tracking-widest text-primary font-semibold">CHIEF DENTIST</p>
@@ -420,7 +420,7 @@ function WhyUs() {
             description="Most of our new patients tell us the same thing: they came in nervous and left smiling. That isn't an accident — it's how we work."
           />
           <div className="rounded-3xl overflow-hidden border border-border/60 ring-frame">
-            <img src={studioImg} alt="Inside the Shine Ark Dental studio with floor-to-ceiling windows" width={1280} height={960} loading="lazy" className="w-full h-72 object-cover" />
+            <img src={studioImg} alt="Patient waiting lounge at Shine Ark Dental, RT Nagar" width={900} height={640} loading="lazy" className="w-full h-72 object-cover" />
           </div>
           <Link to="/about" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:gap-3 transition-all">
             Meet the team <ArrowRight className="w-4 h-4" />
@@ -702,10 +702,10 @@ function MeetYourDentist() {
       <div className="max-w-6xl mx-auto px-5 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <div className="relative order-2 lg:order-1">
           <div className="relative rounded-3xl overflow-hidden border border-border/60" style={{ boxShadow: "var(--shadow-elegant)" }}>
-            <img src={drAllanImg} alt="Dr. Allan, Co-Founder at Shine Ark Dental" width={800} height={800} className="w-full h-[460px] object-cover" style={{ objectPosition: "center 15%" }} loading="lazy" />
+            <img src={drAllanImg} alt="Dr. Allan Jebaseeli MDS, chief dentist at Shine Ark Dental" width={900} height={1234} className="w-full h-[460px] object-cover" style={{ objectPosition: "center 15%" }} loading="lazy" />
           </div>
           <div className="hidden sm:block absolute -bottom-8 -right-4 w-44 h-56 rounded-2xl overflow-hidden border-4 border-background" style={{ boxShadow: "var(--shadow-elevated)" }}>
-            <img src={dentistSurgery} alt="Dentist concentrating during a precision procedure under surgical lights" width={1200} height={900} className="w-full h-full object-cover" loading="lazy" />
+            <img src={clinicReception} alt="Reception desk at Shine Ark Dental" width={600} height={760} className="w-full h-full object-cover" loading="lazy" />
           </div>
           <div className="absolute -top-4 -left-4 hidden md:flex items-center gap-2 rounded-full bg-background/95 backdrop-blur border border-border/60 px-4 py-2 text-xs font-semibold" style={{ boxShadow: "var(--shadow-soft)" }}>
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
@@ -777,11 +777,11 @@ function OurClinic() {
         </div>
         <div className="grid lg:grid-cols-12 gap-5 lg:gap-6">
           <div className="lg:col-span-7 relative rounded-3xl overflow-hidden border border-border/60 group" style={{ boxShadow: "var(--shadow-elegant)" }}>
-            <img src={clinicInterior} alt="Shine Ark Dental reception with curved walls, warm lighting and natural materials" width={1600} height={1000} className="w-full h-[280px] sm:h-[420px] lg:h-[520px] object-cover transition-transform duration-700 group-hover:scale-[1.02]" loading="lazy" />
+            <img src={clinicInterior} alt="Spacious, air-conditioned patient lounge at Shine Ark Dental, RT Nagar" width={900} height={640} className="w-full h-[280px] sm:h-[420px] lg:h-[520px] object-cover transition-transform duration-700 group-hover:scale-[1.02]" loading="lazy" />
             <div className="absolute inset-0 bg-gradient-to-t from-foreground/40 via-transparent to-transparent" />
             <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-background/80">Reception</p>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-background/80">Patient lounge</p>
                 <p className="font-display text-xl text-background font-semibold mt-1">Where the visit begins.</p>
               </div>
               <span className="hidden sm:inline-flex items-center gap-2 rounded-full bg-background/90 backdrop-blur px-3 py-1.5 text-[11px] font-semibold text-foreground border border-border/60">
@@ -791,8 +791,8 @@ function OurClinic() {
           </div>
           <div className="lg:col-span-5 flex flex-col gap-5 lg:gap-6">
             <div className="relative rounded-3xl overflow-hidden border border-border/60 group flex-1" style={{ boxShadow: "var(--shadow-soft)" }}>
-              <img src={clinicTreatmentRoom} alt="Modern treatment suite with dental chair, large window and plants" width={1200} height={700} className="w-full h-[220px] lg:h-[260px] object-cover transition-transform duration-700 group-hover:scale-[1.02]" loading="lazy" />
-              <span className="absolute top-4 left-4 text-[10px] font-semibold uppercase tracking-[0.2em] bg-background/90 backdrop-blur px-2.5 py-1 rounded-full text-foreground border border-border/60">Treatment suite</span>
+              <img src={digitalScanImg} alt="3D digital intraoral scan of a patient's teeth — no messy moulds" width={1200} height={800} className="w-full h-[220px] lg:h-[260px] object-cover object-left transition-transform duration-700 group-hover:scale-[1.02]" loading="lazy" />
+              <span className="absolute top-4 left-4 text-[10px] font-semibold uppercase tracking-[0.2em] bg-background/90 backdrop-blur px-2.5 py-1 rounded-full text-foreground border border-border/60">3D digital scanning</span>
             </div>
             <div className="rounded-3xl bg-card border border-border/60 p-6 lg:p-7" style={{ boxShadow: "var(--shadow-soft)" }}>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Inside every room</p>
