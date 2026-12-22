@@ -28,6 +28,11 @@ const LINKS_TREATMENTS = [
   { label: "Dental implants", to: "/dental-implants" as const },
   { label: "Porcelain veneers", to: "/veneers" as const },
   { label: "Teeth whitening", to: "/teeth-whitening" as const },
+  { label: "Tooth-coloured fillings", to: "/dental-fillings" as const },
+  { label: "Gum treatment", to: "/gum-treatment" as const },
+  { label: "Dentures", to: "/dentures" as const },
+  { label: "Full mouth rehabilitation", to: "/full-mouth-rehabilitation" as const },
+  { label: "Smile makeover", to: "/smile-makeover" as const },
   { label: "Emergency dentist", to: "/emergency-dentist" as const },
 ];
 
