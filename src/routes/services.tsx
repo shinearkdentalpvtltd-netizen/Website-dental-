@@ -3,6 +3,7 @@ import { ArrowRight, Sparkles, Smile, ShieldCheck, HeartPulse, Stethoscope, Chec
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { INSURANCE_CARRIERS, absoluteUrl } from "@/lib/site-config";
+import { BUSINESS_ID } from "@/lib/business-jsonld";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Marquee } from "@/components/Marquee";
 import { FAQ } from "@/components/FAQ";
@@ -30,14 +31,14 @@ export const Route = createFileRoute("/services")({
             {
               "@type": "BreadcrumbList",
               itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: "/" },
-                { "@type": "ListItem", position: 2, name: "Services", item: "/services" },
+                { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+                { "@type": "ListItem", position: 2, name: "Services", item: absoluteUrl("/services") },
               ],
             },
             {
               "@type": "WebPage",
               name: "Dental Services in RT Nagar, Bangalore | Shine Ark Dental",
-              url: "/services",
+              url: absoluteUrl("/services"),
               inLanguage: "en-IN",
             },
             {
@@ -52,10 +53,7 @@ export const Route = createFileRoute("/services")({
               "@type": "Service",
               name: tier.title,
               serviceType: tier.title,
-              provider: {
-                "@type": "Dentist",
-                name: "Shine Ark Dental",
-              },
+              provider: { "@id": BUSINESS_ID },
               areaServed: "RT Nagar, Bengaluru",
               description: tier.tagline,
             })),
@@ -66,6 +64,20 @@ export const Route = createFileRoute("/services")({
   }),
   component: ServicesPage,
 });
+
+/** Dedicated treatment pages for a tier, so the hub links into them. */
+const TIER_PAGES: Record<string, { to: string; label: string } | undefined> = {
+  preventive: { to: "/cleanings", label: "Cleanings & check-ups" },
+  restorative: { to: "/dental-crowns", label: "Crowns & bridges in RT Nagar" },
+  endodontics: { to: "/root-canal-treatment", label: "Root canal treatment in RT Nagar" },
+  surgery: { to: "/tooth-extraction", label: "Tooth & wisdom tooth extraction" },
+  prosthodontics: { to: "/dental-crowns", label: "Crowns & bridges" },
+  implants: { to: "/dental-implants", label: "Dental implants in RT Nagar" },
+  ortho: { to: "/braces", label: "Braces & aligners in RT Nagar" },
+  cosmetic: { to: "/veneers", label: "Veneers & smile design" },
+  pediatric: { to: "/kids-dentist", label: "Kids dentist in RT Nagar" },
+  emergency: { to: "/emergency-dentist", label: "Emergency dentist in RT Nagar" },
+};
 
 type Tier = {
   id: string;
@@ -184,9 +196,15 @@ function ServicesPage() {
                     </li>
                   ))}
                 </ul>
-                <Link to="/contact" className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:gap-2.5 transition-all self-start">
-                  Ask about {t.title.toLowerCase()} <ArrowRight className="w-4 h-4" />
-                </Link>
+                {TIER_PAGES[t.id] ? (
+                  <Link to={TIER_PAGES[t.id]!.to} className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:gap-2.5 transition-all self-start">
+                    {TIER_PAGES[t.id]!.label} <ArrowRight className="w-4 h-4" />
+                  </Link>
+                ) : (
+                  <Link to="/contact" className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:gap-2.5 transition-all self-start">
+                    Ask about {t.title.toLowerCase()} <ArrowRight className="w-4 h-4" />
+                  </Link>
+                )}
               </article>
             ))}
           </div>

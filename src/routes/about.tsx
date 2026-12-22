@@ -96,10 +96,11 @@ function AboutPage() {
               A quieter approach to a noisy field.
             </h2>
             <div className="mt-8 grid grid-cols-2 gap-4">
-              <Stat num="12K+" label="Patients" />
-              <Stat num="20" label="Years open" />
-              <Stat num="4.9★" label="Google rating" />
-              <Stat num="9" label="Specialty services" />
+              {/* TODO_STATS: replace with verified patient count, years open and Google rating. */}
+              <Stat num="MDS" label="Qualified chief dentist" />
+              <Stat num="6" label="Days a week" />
+              <Stat num="9 PM" label="Open until" />
+              <Stat num="12+" label="Treatments offered" />
             </div>
           </div>
           <div className="space-y-5 text-muted-foreground leading-relaxed">

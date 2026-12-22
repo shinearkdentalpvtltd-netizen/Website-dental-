@@ -16,8 +16,13 @@ function resolveSiteUrl(): string {
     (typeof import.meta !== "undefined" && import.meta.env?.["VITE_SITE_URL"]) ||
     (typeof process !== "undefined" && process.env?.["SITE_URL"]) ||
     "";
-  return String(fromEnv).replace(/\/$/, "");
+  // Fallback to the live canonical host so canonical tags, og:url, JSON-LD and
+  // the sitemap are always absolute. The site is served at
+  // https://www.shinearkdental.com (the apex domain 308-redirects there).
+  return String(fromEnv || DEFAULT_SITE_URL).replace(/\/$/, "");
 }
+
+const DEFAULT_SITE_URL = "https://www.shinearkdental.com";
 
 export const SITE: {
   name: string;
@@ -33,8 +38,8 @@ export const SITE: {
   legalName: "Shine Ark Dental", // TODO_LEGAL_NAME — exact registered entity name
   tagline: "Gentle, modern dentistry in RT Nagar, Bengaluru",
   description:
-    "Calm, modern dental care for the whole family. Cleanings, whitening, Invisalign, implants, veneers and more.",
-  url: resolveSiteUrl(), // TODO_DOMAIN — set VITE_SITE_URL / SITE_URL
+    "Shine Ark Dental is a dental clinic in RT Nagar, Bengaluru led by Dr. Allan Jebaseeli MDS — root canal treatment, dental implants, braces and aligners, kids dentistry, cleanings, whitening and same-day emergency care on Dinnur Main Road.",
+  url: resolveSiteUrl(),
   logoPath: "/favicon.png",
   ogImage: "/og-image.jpg",
 };
@@ -120,6 +125,42 @@ export function openingHoursSpecification() {
     closes: h.closes,
   }));
 }
+
+/**
+ * Neighbourhoods within a short drive of the clinic on Dinnur Main Road.
+ * Used for on-page "areas we serve" copy and LocalBusiness areaServed, so
+ * searches like "dentist near Hebbal" or "dental clinic Sanjaynagar" have a
+ * relevant page to match.
+ */
+export const SERVICE_AREAS = [
+  "RT Nagar",
+  "Dinnur",
+  "Kaval Byrasandra",
+  "Ganganagar",
+  "Sanjaynagar",
+  "Hebbal",
+  "Sultanpalya",
+  "HMT Layout",
+  "Matadahalli",
+  "Cholanayakanahalli",
+  "Jayamahal",
+  "Dollars Colony",
+  "Mekhri Circle",
+  "Sahakara Nagar",
+  "Nagavara",
+  "Kempapura",
+] as const;
+
+/** Landmarks patients use to find the clinic. */
+export const LANDMARKS = [
+  "Opposite Nandini Mother Dairy, Dinnur Main Road",
+  "Ex-Servicemen Colony, Dinnur, RT Nagar",
+] as const;
+
+/** Google Maps directions link for the clinic. */
+export const DIRECTIONS_HREF =
+  "https://www.google.com/maps/dir/?api=1&destination=" +
+  encodeURIComponent("Shine Ark Dental, Dinnur Main Rd, RT Nagar, Bengaluru 560032");
 
 export const SOCIAL = {
   instagram: "", // TODO_INSTAGRAM_URL

@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SectionHeader } from "@/components/SectionHeader";
 import { BLOG_POSTS } from "@/lib/blog-posts";
 import { absoluteUrl } from "@/lib/site-config";
+import { BUSINESS_ID } from "@/lib/business-jsonld";
 
 /**
  * `category` travels as a slug ("cost-insurance"), never the display label.
@@ -49,7 +50,8 @@ export const Route = createFileRoute("/blog/")({
           "@context": "https://schema.org",
           "@type": "Blog",
           name: "Shine Ark Dental Blog",
-          url: "/blog",
+          url: absoluteUrl("/blog"),
+          publisher: { "@id": BUSINESS_ID },
           blogPost: BLOG_POSTS.map((p) => ({
             "@type": "BlogPosting",
             headline: p.title,
@@ -57,7 +59,7 @@ export const Route = createFileRoute("/blog/")({
             datePublished: p.publishedISO,
             dateModified: p.updatedISO ?? p.publishedISO,
             author: { "@type": "Person", name: p.author },
-            url: `/blog/${p.slug}`,
+            url: absoluteUrl(`/blog/${p.slug}`),
           })),
         }),
       },

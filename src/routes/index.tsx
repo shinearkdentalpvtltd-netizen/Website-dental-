@@ -30,20 +30,19 @@ import { FAQ } from "@/components/FAQ";
 import { TrustBar } from "@/components/TrustBar";
 import { BeforeAfterSlider } from "@/components/BeforeAfterSlider";
 import { ScrollReveal } from "@/components/ScrollReveal";
-import { CountUp } from "@/components/CountUp";
 import { RotatingTooth } from "@/components/RotatingTooth";
 import { FloatingHeroIcons } from "@/components/FloatingHeroIcons";
 import { useCmsFaqs } from "@/lib/cms";
-import { NAP, TEL_HREF, INSURANCE_CARRIERS, SOCIAL, absoluteUrl } from "@/lib/site-config";
+import { NAP, TEL_HREF, INSURANCE_CARRIERS, SOCIAL, SERVICE_AREAS, absoluteUrl } from "@/lib/site-config";
+import { LocalClinicSection } from "@/components/LocalClinicSection";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Dentist in RT Nagar, Bangalore | Shine Ark Dental" },
-      { name: "description", content: "Gentle family, cosmetic, implant, and preventive dental care in RT Nagar, Bengaluru. Book a trusted dentist near you for cleanings, Invisalign, veneers, and emergency care." },
-      { name: "keywords", content: "dentist RT Nagar, dental clinic RT Nagar, dentist in Bangalore, family dentist Bengaluru, dental implants Bengaluru, Invisalign RT Nagar, emergency dentist Bengaluru" },
+      { title: "Dentist in RT Nagar, Bangalore | Dental Clinic – Shine Ark Dental" },
+      { name: "description", content: "Shine Ark Dental is a dental clinic in RT Nagar, Bengaluru on Dinnur Main Road. Root canal, implants, braces, aligners, kids dentistry and same-day emergency care by Dr. Allan Jebaseeli MDS. Call +91 99433 76504." },
       { property: "og:title", content: "Dentist in RT Nagar, Bangalore | Shine Ark Dental" },
-      { property: "og:description", content: "Gentle family, cosmetic, implant, and preventive dental care in RT Nagar, Bengaluru. Book a trusted dentist near you for cleanings, Invisalign, veneers, and emergency care." },
+      { property: "og:description", content: "Dental clinic in RT Nagar, Bengaluru — root canal, implants, braces, aligners, kids dentistry and same-day emergency care by Dr. Allan Jebaseeli MDS." },
       { property: "og:url", content: absoluteUrl("/") },
       { property: "og:type", content: "website" },
     ],
@@ -74,10 +73,8 @@ function HomePage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
-      <ScarcityBar />
       <Hero />
       <TrustStrip />
-      <PressAuthority />
       <InsuranceMarquee />
       <ServicesBento />
       <NewPatientOffer />
@@ -89,10 +86,10 @@ function HomePage() {
       <WhyAvoidDentists />
       <TechShowcase />
       <ContentSEOHub />
+      <LocalClinicSection />
       <WhyUs />
       <SafetyAndCredentials />
       <Stats />
-      <SocialProofTicker />
       <GoogleReviews />
       <FAQSection />
       <RiskReversal />
@@ -113,13 +110,13 @@ function Hero() {
         <div className="animate-fade-up-blur">
           <span className="badge-pill">
             <span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" />
-            Shine Ark Dental · Modern dentistry, thoughtfully delivered
+            Dental clinic on Dinnur Main Road, RT Nagar
           </span>
           <h1 className="font-display mt-5 text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight text-foreground" style={{ lineHeight: "1.02" }}>
-            Beautiful smiles <span className="italic font-normal text-gradient">dentistry.</span>
+            Dentist in RT Nagar, <span className="italic font-normal text-gradient">Bengaluru.</span>
           </h1>
           <p className="mt-6 text-lg text-muted-foreground max-w-md leading-relaxed" style={{ textWrap: "pretty" }}>
-            Your dental care should feel different. At Shine Ark Dental, we combine advanced dental technology, experienced care, and a calm environment to make every visit more comfortable.
+            Shine Ark Dental is a modern dental clinic in RT Nagar led by Dr. Allan Jebaseeli MDS. Painless root canals, dental implants, braces and clear aligners, kids dentistry and same-day emergency care — explained clearly and priced up front.
           </p>
           <div className="mt-9 flex flex-col sm:flex-row gap-3">
             <Link
@@ -156,8 +153,8 @@ function Hero() {
               {Array.from({ length: 5 }).map((_, i) => (
                 <Star key={i} className="w-4 h-4 fill-primary text-primary" />
               ))}
-              <span className="ml-2 font-medium text-foreground">4.9</span>
-              <span>· 320+ Google reviews</span>
+              <span className="ml-2 font-medium text-foreground">MDS-led care</span>
+              <span>· Open evenings till 9 PM</span>
             </div>
           </div>
         </div>
@@ -188,7 +185,7 @@ function Hero() {
               </div>
               <div>
                 <p className="text-xs text-muted-foreground">Modern Care</p>
-                <p className="text-sm font-semibold text-foreground">Open Monday - Sunday</p>
+                <p className="text-sm font-semibold text-foreground">Open Mon – Sat</p>
               </div>
             </div>
           </div>
@@ -202,7 +199,7 @@ function Hero() {
             <div className="flex items-center gap-3">
               <img
                 src={drAllanImg}
-                alt="Dr. Allan, Co-Founder of Shine Ark Dental"
+                alt="Dr. Allan Jebaseeli MDS, chief dentist at Shine Ark Dental, RT Nagar"
                 width={128}
                 height={128}
                 className="w-16 h-16 rounded-xl object-cover flex-shrink-0 ring-1 ring-border/60"
@@ -210,7 +207,7 @@ function Hero() {
               <div className="min-w-0">
                 <p className="text-[10px] uppercase tracking-widest text-primary font-semibold">CHIEF DENTIST</p>
                 <p className="text-base font-semibold text-foreground truncate font-display">Dr. Allan</p>
-                <p className="text-xs text-muted-foreground truncate">COO</p>
+                <p className="text-xs text-muted-foreground truncate">MDS · Chief Dentist</p>
               </div>
             </div>
           </div>
@@ -227,7 +224,7 @@ function InsuranceMarquee() {
     <section className="border-y border-border/60 bg-background py-10">
       <div className="max-w-6xl mx-auto px-5">
         <p className="text-center text-xs uppercase tracking-[0.22em] text-muted-foreground mb-6">
-          In-network with most major insurance carriers
+          We help you claim from these insurers and corporate OPD plans
         </p>
         <Marquee
           items={carriers.map((c) => (
@@ -452,10 +449,12 @@ function WhyUs() {
 
 function Stats() {
   const items = [
-    { end: 12000, label: "Patients cared for", icon: Smile, suffix: "+", decimals: 0 },
-    { end: 4.9, label: "Google rating", icon: Star, suffix: "★", decimals: 1 },
-    { end: 20, label: "Years of practice", icon: Award, suffix: "yrs", decimals: 0 },
-    { end: 30, label: "Min new-patient visit", icon: Clock, suffix: "min", decimals: 0 },
+    // Only facts the practice can stand behind. Add patient counts, years in
+    // practice or a Google rating here once they are verified (TODO_STATS).
+    { end: 6, label: "Days a week", icon: Calendar, suffix: "days", decimals: 0 },
+    { end: 9, label: "Open until (PM)", icon: Clock, suffix: "PM", decimals: 0 },
+    { end: 3, label: "Treatment chairs", icon: Award, suffix: "", decimals: 0 },
+    { end: 30, label: "Min new-patient visit", icon: Smile, suffix: "min", decimals: 0 },
   ];
   return (
     <section className="py-20 lg:py-24 bg-background">
@@ -465,12 +464,8 @@ function Stats() {
             <ScrollReveal key={s.label} className="rounded-2xl bg-card border border-border/60 p-6 ring-frame relative overflow-hidden hover:-translate-y-0.5 transition-transform">
               <div className="absolute -top-8 -right-8 w-24 h-24 rounded-full opacity-30 blur-2xl" style={{ background: "var(--gradient-primary)" }} />
               <s.icon className="w-5 h-5 text-primary mb-3" />
-              {/* tabular-nums keeps every digit the same width and nowrap stops
-                  the growing number wrapping to a second line: while CountUp
-                  animated 0 -> 12,000 these cards oscillated 340<->380px and
-                  shoved the entire page below them up and down. */}
               <p className="font-display text-4xl lg:text-5xl font-bold text-foreground tracking-tight tabular-nums whitespace-nowrap">
-                <CountUp end={s.end} decimals={s.decimals} />
+                {s.end.toFixed(s.decimals)}
                 <span className="text-2xl text-primary ml-0.5">{s.suffix}</span>
               </p>
               <p className="text-xs uppercase tracking-widest text-muted-foreground mt-2">{s.label}</p>
@@ -566,7 +561,7 @@ function TrustStrip() {
     // TODO_CLAIMS: DCI ethics prohibit unverifiable superlatives. Removed
     // "Top Dentist SF" and "BBB A+ Rated" (a US business bureau). Only list
     // credentials the practice can evidence.
-    { icon: Sparkle, label: "Invisalign® Provider", sub: "Diamond tier" },
+    { icon: Sparkle, label: "Clear aligners", sub: "Invisalign® & other systems" },
   ];
   return (
     <section className="bg-background border-y border-border/60">
@@ -668,7 +663,7 @@ function BeforeAfter() {
           />
           <ul className="mt-8 space-y-3">
             {[
-              { k: "320+", v: "Smile transformations completed" },
+              { k: "3D", v: "Digital smile previews before treatment" },
               { k: "98%", v: "Patient satisfaction with cosmetic outcome" },
               { k: "5-yr", v: "Craftsmanship warranty on porcelain" },
             ].map((s) => (
@@ -728,9 +723,9 @@ function MeetYourDentist() {
           <ul className="mt-8 space-y-3">
             {[
               { k: "MDS", v: "Master of Dental Surgery · DCI registered" },
-              { k: "14 yrs", v: "Clinical practice across cosmetic & restorative" },
-              { k: "12,000+", v: "Patients treated across Bengaluru" },
-              { k: "RT Nagar", v: "Serving Dinnur, Sanjaynagar & Hebbal" },
+              // TODO_STATS: add verified years in practice / patients treated.
+              { k: "Implants", v: "Root canals, implants, crowns & smile design" },
+              { k: "RT Nagar", v: "Serving Dinnur, Ganganagar, Sanjaynagar & Hebbal" },
             ].map((s) => (
               <li key={s.k} className="flex items-center gap-4 rounded-xl bg-card border border-border/60 px-5 py-4">
                 <span className="font-display text-xl font-bold text-gradient w-20">{s.k}</span>
@@ -894,72 +889,7 @@ function _GoogleReviewsImpl() {
 
 /* ---------------- Persuasion / sales psychology ---------------- */
 
-function ScarcityBar() {
-  const [slots, setSlots] = useState(7);
-  useEffect(() => {
-    const t = setInterval(() => {
-      setSlots((s) => (s > 3 ? s - 1 : 7));
-    }, 18000);
-    return () => clearInterval(t);
-  }, []);
-  return (
-    <div className="relative overflow-hidden text-primary-foreground" style={{ background: "var(--gradient-primary)" }}>
-      <div className="max-w-6xl mx-auto px-5 py-2.5 flex items-center justify-center gap-3 text-xs sm:text-sm">
-        <span className="inline-flex items-center gap-1.5 font-semibold">
-          <Zap className="w-3.5 h-3.5" />
-          Limited
-        </span>
-        <span className="opacity-90">
-          Only <span className="font-bold tabular-nums">{slots}</span> new-patient slots left this week
-        </span>
-        <Link
-          to="/contact"
-          className="hidden sm:inline-flex items-center gap-1 ml-2 rounded-full bg-background/15 hover:bg-background/25 backdrop-blur px-3 py-1 font-semibold transition"
-        >
-          Claim yours <ArrowRight className="w-3 h-3" />
-        </Link>
-      </div>
-    </div>
-  );
-}
-
-function PressAuthority() {
-  const press = ["SF Chronicle", "The Bold Italic", "7×7 Magazine", "KQED", "Hoodline", "Refinery29"];
-  return (
-    <section className="bg-background py-10 border-b border-border/60">
-      <div className="max-w-6xl mx-auto px-5">
-        <p className="text-center text-[11px] uppercase tracking-[0.28em] text-muted-foreground mb-5">
-          As featured in
-        </p>
-        <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-3 opacity-70">
-          {press.map((p) => (
-            <span key={p} className="font-display text-lg sm:text-xl font-semibold text-foreground/70 tracking-tight whitespace-nowrap">
-              {p}
-            </span>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function useCountdown(targetHours = 47) {
-  const [end] = useState(() => Date.now() + targetHours * 3600 * 1000);
-  const [now, setNow] = useState(Date.now());
-  useEffect(() => {
-    const t = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(t);
-  }, []);
-  const ms = Math.max(0, end - now);
-  const h = Math.floor(ms / 3600000);
-  const m = Math.floor((ms % 3600000) / 60000);
-  const s = Math.floor((ms % 60000) / 1000);
-  return { h, m, s };
-}
-
 function NewPatientOffer() {
-  const { h, m, s } = useCountdown(47);
-  const pad = (n: number) => n.toString().padStart(2, "0");
   return (
     <section className="py-24 lg:py-28 bg-background">
       <div className="max-w-6xl mx-auto px-5">
@@ -976,7 +906,7 @@ function NewPatientOffer() {
             </h2>
             <p className="mt-4 text-muted-foreground leading-relaxed max-w-lg">
               Comprehensive exam, digital X-rays, professional cleaning, and a personalized treatment plan —
-              with one of our top-rated dentists. Normally Rs 999.
+              with Dr. Allan Jebaseeli MDS at our RT Nagar clinic. Normally Rs 999.
             </p>
 
             <div className="mt-7 flex items-end gap-4">
@@ -1037,28 +967,16 @@ function NewPatientOffer() {
             <div className="relative">
               <div className="flex items-center gap-2 mb-3">
                 <Timer className="w-4 h-4" />
-                <p className="text-[11px] uppercase tracking-[0.22em] font-semibold">Offer ends in</p>
+                <p className="text-[11px] uppercase tracking-[0.22em] font-semibold">Your first visit</p>
               </div>
-              <div className="flex items-end gap-2">
-                {[
-                  { v: pad(h), l: "Hours" },
-                  { v: pad(m), l: "Min" },
-                  { v: pad(s), l: "Sec" },
-                ].map((u, i) => (
-                  <div key={u.l} className="flex items-end gap-2">
-                    <div className="rounded-xl bg-background/15 backdrop-blur px-3 py-3 min-w-[64px] text-center">
-                      <p className="font-display text-3xl lg:text-4xl font-bold tabular-nums leading-none">{u.v}</p>
-                      <p className="text-[10px] uppercase tracking-widest mt-1 opacity-80">{u.l}</p>
-                    </div>
-                    {i < 2 && <span className="font-display text-3xl pb-3 opacity-60">:</span>}
-                  </div>
-                ))}
-              </div>
+              <p className="font-display text-2xl lg:text-3xl font-bold leading-tight">
+                About 30 minutes, with a written plan and costs before any treatment.
+              </p>
 
               <div className="mt-8 space-y-3">
                 {[
-                  { icon: Users, k: "12,000+ patients", v: "trust our care" },
-                  { icon: Star, k: "4.9 / 5 rating", v: "across 320+ reviews" },
+                  { icon: Users, k: "MDS-qualified dentist", v: "Dr. Allan Jebaseeli" },
+                  { icon: MapPin, k: "Dinnur Main Road", v: "RT Nagar, Bengaluru 560032" },
                   { icon: ShieldCheck, k: "30-day re-treat", v: "comfort guarantee" },
                 ].map((b) => (
                   <div key={b.k} className="flex items-center gap-3 rounded-xl bg-background/10 backdrop-blur px-4 py-3 border border-background/15">
@@ -1072,62 +990,6 @@ function NewPatientOffer() {
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function SocialProofTicker() {
-  // ⚠️ FABRICATED SOCIAL PROOF. These "recent activity" events are invented and
-  // presented to visitors as live bookings. Localised here for consistency, but
-  // it is the same class of problem as the invented reviews that were removed:
-  // either wire it to real booking_requests rows or delete the section.
-  const events = [
-    { name: "Sneha R.", action: "booked a cleaning", when: "2 min ago", area: "RT Nagar" },
-    { name: "Karthik B.", action: "claimed the ₹500 new patient visit", when: "6 min ago", area: "Sanjaynagar" },
-    { name: "Aisha K.", action: "started clear aligners", when: "14 min ago", area: "Hebbal" },
-    { name: "Rohan M.", action: "left a 5-star review", when: "22 min ago", area: "Jayamahal" },
-    { name: "Divya P.", action: "booked a whitening session", when: "31 min ago", area: "Dollars Colony" },
-    { name: "Imran S.", action: "scheduled an emergency visit", when: "44 min ago", area: "Ganganagar" },
-  ];
-  const [idx, setIdx] = useState(0);
-  useEffect(() => {
-    const t = setInterval(() => setIdx((i) => (i + 1) % events.length), 4500);
-    return () => clearInterval(t);
-  }, [events.length]);
-  const e = events[idx];
-  return (
-    <section className="py-16 bg-background">
-      <div className="max-w-3xl mx-auto px-5">
-        <div
-          // min-height lives on this stable card, not on the inner key={idx}
-          // element: that child unmounts on every rotation, and without a floor
-          // here the card collapsed mid-swap and jolted the whole page 40px.
-          className="rounded-2xl border border-border/60 bg-card p-5 flex items-center gap-4 min-h-[6.125rem]"
-          style={{ boxShadow: "var(--shadow-soft)" }}
-        >
-          <div className="relative flex-shrink-0">
-            <div className="w-11 h-11 rounded-full flex items-center justify-center font-display font-bold text-primary-foreground" style={{ background: "var(--gradient-primary)" }}>
-              {e.name.charAt(0)}
-            </div>
-            <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-success border-2 border-card animate-pulse" />
-          </div>
-          {/* Fixed height: rotating events wrap to one or two lines depending on
-              their length, and without reserved space each rotation reflowed the
-              whole page below it -- the single largest source of layout shift. */}
-          <div className="flex-1 min-w-0 min-h-[3.625rem] flex flex-col justify-center" key={idx}>
-            <p className="text-sm text-foreground animate-fade-up-blur line-clamp-2">
-              <span className="font-semibold">{e.name}</span> from <span className="text-muted-foreground">{e.area}</span>{" "}
-              just <span className="font-semibold text-primary">{e.action}</span>.
-            </p>
-            <p className="text-[11px] text-muted-foreground mt-0.5 flex items-center gap-1.5">
-              <CalendarCheck className="w-3 h-3" /> {e.when} · verified booking
-            </p>
-          </div>
-          <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-success">
-            <span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" /> Live
-          </span>
         </div>
       </div>
     </section>
@@ -1176,7 +1038,7 @@ function WhyAvoidDentists() {
     { icon: MessageCircle, fear: "Judgment", cause: "Embarrassed about neglected teeth", fix: "Zero scolding, ever. We meet you where you are and build a plan you actually want to follow." },
     { icon: Clock, fear: "Time", cause: "Long waits, multiple visits", fix: "Same-day crowns, single-visit treatment where possible, and we run on time — guaranteed." },
     { icon: Sparkle, fear: "Environment", cause: "Cold, sterile, scary clinics", fix: "Warm wood tones, ambient light, noise-cancelling headphones — designed like a calm studio, not an OR." },
-    { icon: BadgeCheck, fear: "Trust", cause: "You don't know the dentist", fix: "Full bios, credentials, case photos, and 600+ verified Google reviews — visible before you book." },
+    { icon: BadgeCheck, fear: "Trust", cause: "You don't know the dentist", fix: "Full bios, credentials and case photos — and honest Google reviews from RT Nagar families, visible before you book." },
     { icon: MapPin, fear: "Distance", cause: "Inconvenient location & hours", fix: "On Dinnur Main Road in RT Nagar, 3 chairs to keep wait times short, open every evening until 9 PM and on Saturdays." },
   ];
   return (
@@ -1286,12 +1148,23 @@ function TechShowcase() {
 
 function ContentSEOHub() {
   const guides = [
-    { icon: BookOpen, tag: "Guide", title: "Clear aligners at Shine Ark — from ₹90,000, start to finish", desc: "Treatment timelines, bi-weekly check-ins, free retainers after treatment, and how 3D scanning previews your result before you commit.", read: "8 min read", to: "/services" as const },
-    { icon: FileText, tag: "Cost guide", title: "Dental implants in Bengaluru — from ₹30,000 per tooth", desc: "Single tooth to full arch, planned with low-dose 3D imaging. Sedation available. Honest insurance breakdown, no surprise add-ons.", read: "6 min read", to: "/services" as const },
-    { icon: Search, tag: "FAQ", title: "Cracked tooth, swelling, lost crown? Same-day visits.", desc: "We hold emergency slots open every day. Pain relief first, then the fix. After-hours triage by phone for current patients.", read: "3 min read", to: "/contact" as const },
+    { icon: BookOpen, tag: "Guide", title: "Clear aligners at Shine Ark — from ₹90,000, start to finish", desc: "Treatment timelines, bi-weekly check-ins, free retainers after treatment, and how 3D scanning previews your result before you commit.", read: "8 min read", to: "/invisalign" as const },
+    { icon: FileText, tag: "Cost guide", title: "Dental implants in Bengaluru — from ₹30,000 per tooth", desc: "Single tooth to full arch, planned with low-dose 3D imaging. Sedation available. Honest insurance breakdown, no surprise add-ons.", read: "6 min read", to: "/dental-implants" as const },
+    { icon: Search, tag: "FAQ", title: "Cracked tooth, swelling, lost crown? Same-day visits.", desc: "We hold emergency slots open every day. Pain relief first, then the fix. After-hours triage by phone for current patients.", read: "3 min read", to: "/emergency-dentist" as const },
   ];
-  const areas = ["Cleanings & checkups", "Family & pediatric", "Cosmetic whitening", "Invisalign®", "Crowns & veneers", "Dental implants", "Root canals & fillings", "Sleep & TMJ"];
-  const neighborhoods = ["RT Nagar", "Sanjaynagar", "Hebbal", "Jayamahal", "Ganganagar", "Dollars Colony", "Mekhri Circle", "Sultanpalya"];
+  const areas = [
+    { label: "Root canal treatment", to: "/root-canal-treatment" },
+    { label: "Dental implants", to: "/dental-implants" },
+    { label: "Braces", to: "/braces" },
+    { label: "Invisalign® & aligners", to: "/invisalign" },
+    { label: "Kids dentist", to: "/kids-dentist" },
+    { label: "Tooth extraction", to: "/tooth-extraction" },
+    { label: "Crowns & bridges", to: "/dental-crowns" },
+    { label: "Cleanings & checkups", to: "/cleanings" },
+    { label: "Teeth whitening", to: "/teeth-whitening" },
+    { label: "Veneers", to: "/veneers" },
+  ] as const;
+  const neighborhoods = SERVICE_AREAS;
 
   return (
     <section className="relative py-24 lg:py-32">
@@ -1336,8 +1209,8 @@ function ContentSEOHub() {
             </div>
             <div className="flex flex-wrap gap-2">
               {areas.map((a) => (
-                <Link key={a} to="/services" className="text-xs font-medium text-muted-foreground bg-secondary hover:bg-primary hover:text-primary-foreground px-3 py-2 rounded-full transition-colors">
-                  {a}
+                <Link key={a.to} to={a.to} className="text-xs font-medium text-muted-foreground bg-secondary hover:bg-primary hover:text-primary-foreground px-3 py-2 rounded-full transition-colors">
+                  {a.label}
                 </Link>
               ))}
             </div>

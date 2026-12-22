@@ -13,11 +13,16 @@ const LINKS_PRACTICE = [
   { label: "Insurance", to: "/insurance" as const },
   { label: "Reviews", to: "/reviews" as const },
   { label: "Blog", to: "/blog" as const },
-  { label: "About the studio", to: "/about" as const },
+  { label: "About the clinic", to: "/about" as const },
   { label: "Book a visit", to: "/contact" as const },
 ];
 
 const LINKS_TREATMENTS = [
+  { label: "Root canal treatment", to: "/root-canal-treatment" as const },
+  { label: "Braces", to: "/braces" as const },
+  { label: "Kids dentist", to: "/kids-dentist" as const },
+  { label: "Tooth extraction", to: "/tooth-extraction" as const },
+  { label: "Crowns & bridges", to: "/dental-crowns" as const },
   { label: "Cleanings & exams", to: "/cleanings" as const },
   { label: "Invisalign", to: "/invisalign" as const },
   { label: "Dental implants", to: "/dental-implants" as const },
@@ -58,7 +63,7 @@ export function SiteFooter() {
             <div className="mt-6 flex flex-wrap gap-3">
               <Badge icon={ShieldCheck} label="DPDP compliant" />
               <Badge icon={Award} label="DCI registered" />
-              <Badge icon={BadgeCheck} label="Invisalign Diamond+" />
+              <Badge icon={BadgeCheck} label="Clear aligners" />
             </div>
           </div>
 

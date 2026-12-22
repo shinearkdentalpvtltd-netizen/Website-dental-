@@ -1,41 +1,34 @@
 import type { FAQItem } from "@/components/FAQ";
+import { absoluteUrl, SERVICE_AREAS } from "@/lib/site-config";
+import { providerRef, breadcrumbJsonLd } from "@/lib/business-jsonld";
 
-/** JSON-LD MedicalProcedure + FAQPage schema for a service page. */
+/** JSON-LD MedicalProcedure + FAQPage + BreadcrumbList for a service page. */
 export function serviceJsonLd(opts: {
   name: string;
   description: string;
+  /** Path, e.g. "/dental-implants". Made absolute here. */
   url: string;
   faqs: FAQItem[];
   priceFrom?: string;
 }) {
+  const url = absoluteUrl(opts.url);
   return [
     {
       "@context": "https://schema.org",
       "@type": "MedicalProcedure",
+      "@id": `${url}#procedure`,
       name: opts.name,
       description: opts.description,
-      url: opts.url,
-      provider: {
-        "@type": "Dentist",
-        "@id": "#shine-ark-dental",
-        name: "Shine Ark Dental",
-        url: "/",
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "RT Nagar, Bengaluru",
-          addressLocality: "Bengaluru",
-          addressRegion: "Karnataka",
-          addressCountry: "IN",
-        },
-      },
-      areaServed: { "@type": "City", name: "RT Nagar, Bengaluru" },
+      url,
+      provider: providerRef(),
+      areaServed: SERVICE_AREAS.slice(0, 8).map((n) => ({ "@type": "Place", name: `${n}, Bengaluru` })),
       ...(opts.priceFrom
         ? {
             offers: {
               "@type": "Offer",
               price: opts.priceFrom,
               priceCurrency: "INR",
-              availability: "https://schema.org/InStock",
+              url,
             },
           }
         : {}),
@@ -49,14 +42,45 @@ export function serviceJsonLd(opts: {
         acceptedAnswer: { "@type": "Answer", text: f.a },
       })),
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "/" },
-        { "@type": "ListItem", position: 2, name: "Services", item: "/services" },
-        { "@type": "ListItem", position: 3, name: opts.name, item: opts.url },
-      ],
-    },
+    breadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Services", path: "/services" },
+      { name: opts.name, path: opts.url },
+    ]),
   ];
+}
+
+/** Convenience: serviceJsonLd() mapped into TanStack head() script entries. */
+export function serviceJsonLdScripts(opts: Parameters<typeof serviceJsonLd>[0]) {
+  return serviceJsonLd(opts).map((j) => ({ type: "application/ld+json", children: JSON.stringify(j) }));
+}
+
+/** Full TanStack head() for a service page: title, description, OG, canonical, JSON-LD. */
+export function serviceHead(opts: {
+  path: string;
+  title: string;
+  description: string;
+  schemaName: string;
+  faqs: FAQItem[];
+  priceFrom?: string;
+}) {
+  const url = absoluteUrl(opts.path);
+  return {
+    meta: [
+      { title: opts.title },
+      { name: "description", content: opts.description },
+      { property: "og:title", content: opts.title },
+      { property: "og:description", content: opts.description },
+      { property: "og:url", content: url },
+      { property: "og:type", content: "website" },
+    ],
+    links: [{ rel: "canonical", href: url }],
+    scripts: serviceJsonLdScripts({
+      name: opts.schemaName,
+      description: opts.description,
+      url: opts.path,
+      faqs: opts.faqs,
+      priceFrom: opts.priceFrom,
+    }),
+  };
 }
