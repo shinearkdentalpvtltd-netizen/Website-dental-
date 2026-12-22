@@ -6,7 +6,7 @@ export function RouteError({
   error,
   reset,
 }: {
-  error: Error;
+  error: unknown;
   reset: () => void;
 }) {
   const router = useRouter();
@@ -24,7 +24,7 @@ export function RouteError({
           Try again in a moment. If the problem keeps happening, please call us
           and we'll help directly.
         </p>
-        {error?.message && (
+        {error instanceof Error && error.message && (
           <p className="mt-3 text-xs text-muted-foreground/70 font-mono">
             {error.message}
           </p>

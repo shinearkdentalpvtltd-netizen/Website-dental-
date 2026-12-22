@@ -68,13 +68,14 @@ export const Route = createFileRoute("/services")({
 /** Dedicated treatment pages for a tier, so the hub links into them. */
 const TIER_PAGES: Record<string, { to: string; label: string } | undefined> = {
   preventive: { to: "/cleanings", label: "Cleanings & check-ups" },
-  restorative: { to: "/dental-crowns", label: "Crowns & bridges in RT Nagar" },
+  restorative: { to: "/dental-fillings", label: "Tooth-coloured fillings in RT Nagar" },
   endodontics: { to: "/root-canal-treatment", label: "Root canal treatment in RT Nagar" },
   surgery: { to: "/tooth-extraction", label: "Tooth & wisdom tooth extraction" },
-  prosthodontics: { to: "/dental-crowns", label: "Crowns & bridges" },
+  prosthodontics: { to: "/full-mouth-rehabilitation", label: "Dentures & full mouth rehabilitation" },
   implants: { to: "/dental-implants", label: "Dental implants in RT Nagar" },
   ortho: { to: "/braces", label: "Braces & aligners in RT Nagar" },
-  cosmetic: { to: "/veneers", label: "Veneers & smile design" },
+  cosmetic: { to: "/smile-makeover", label: "Smile makeover & smile design" },
+  periodontics: { to: "/gum-treatment", label: "Gum treatment in RT Nagar" },
   pediatric: { to: "/kids-dentist", label: "Kids dentist in RT Nagar" },
   emergency: { to: "/emergency-dentist", label: "Emergency dentist in RT Nagar" },
 };

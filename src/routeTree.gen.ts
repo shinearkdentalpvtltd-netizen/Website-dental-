@@ -17,8 +17,12 @@ import { Route as CleaningsRouteImport } from './routes/cleanings'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DataProtectionRouteImport } from './routes/data-protection'
 import { Route as DentalCrownsRouteImport } from './routes/dental-crowns'
+import { Route as DentalFillingsRouteImport } from './routes/dental-fillings'
 import { Route as DentalImplantsRouteImport } from './routes/dental-implants'
+import { Route as DenturesRouteImport } from './routes/dentures'
 import { Route as EmergencyDentistRouteImport } from './routes/emergency-dentist'
+import { Route as FullMouthRehabilitationRouteImport } from './routes/full-mouth-rehabilitation'
+import { Route as GumTreatmentRouteImport } from './routes/gum-treatment'
 import { Route as InsuranceRouteImport } from './routes/insurance'
 import { Route as InvisalignRouteImport } from './routes/invisalign'
 import { Route as KidsDentistRouteImport } from './routes/kids-dentist'
@@ -28,6 +32,7 @@ import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as RootCanalTreatmentRouteImport } from './routes/root-canal-treatment'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SmileMakeoverRouteImport } from './routes/smile-makeover'
 import { Route as TeethWhiteningRouteImport } from './routes/teeth-whitening'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ThankYouRouteImport } from './routes/thank-you'
@@ -76,14 +81,34 @@ const DentalCrownsRoute = DentalCrownsRouteImport.update({
   path: '/dental-crowns',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DentalFillingsRoute = DentalFillingsRouteImport.update({
+  id: '/dental-fillings',
+  path: '/dental-fillings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DentalImplantsRoute = DentalImplantsRouteImport.update({
   id: '/dental-implants',
   path: '/dental-implants',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DenturesRoute = DenturesRouteImport.update({
+  id: '/dentures',
+  path: '/dentures',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EmergencyDentistRoute = EmergencyDentistRouteImport.update({
   id: '/emergency-dentist',
   path: '/emergency-dentist',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FullMouthRehabilitationRoute = FullMouthRehabilitationRouteImport.update({
+  id: '/full-mouth-rehabilitation',
+  path: '/full-mouth-rehabilitation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GumTreatmentRoute = GumTreatmentRouteImport.update({
+  id: '/gum-treatment',
+  path: '/gum-treatment',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InsuranceRoute = InsuranceRouteImport.update({
@@ -131,6 +156,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SmileMakeoverRoute = SmileMakeoverRouteImport.update({
+  id: '/smile-makeover',
+  path: '/smile-makeover',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TeethWhiteningRoute = TeethWhiteningRouteImport.update({
   id: '/teeth-whitening',
   path: '/teeth-whitening',
@@ -176,8 +206,12 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/data-protection': typeof DataProtectionRoute
   '/dental-crowns': typeof DentalCrownsRoute
+  '/dental-fillings': typeof DentalFillingsRoute
   '/dental-implants': typeof DentalImplantsRoute
+  '/dentures': typeof DenturesRoute
   '/emergency-dentist': typeof EmergencyDentistRoute
+  '/full-mouth-rehabilitation': typeof FullMouthRehabilitationRoute
+  '/gum-treatment': typeof GumTreatmentRoute
   '/insurance': typeof InsuranceRoute
   '/invisalign': typeof InvisalignRoute
   '/kids-dentist': typeof KidsDentistRoute
@@ -187,6 +221,7 @@ export interface FileRoutesByFullPath {
   '/root-canal-treatment': typeof RootCanalTreatmentRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/smile-makeover': typeof SmileMakeoverRoute
   '/teeth-whitening': typeof TeethWhiteningRoute
   '/terms': typeof TermsRoute
   '/thank-you': typeof ThankYouRoute
@@ -203,8 +238,12 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/data-protection': typeof DataProtectionRoute
   '/dental-crowns': typeof DentalCrownsRoute
+  '/dental-fillings': typeof DentalFillingsRoute
   '/dental-implants': typeof DentalImplantsRoute
+  '/dentures': typeof DenturesRoute
   '/emergency-dentist': typeof EmergencyDentistRoute
+  '/full-mouth-rehabilitation': typeof FullMouthRehabilitationRoute
+  '/gum-treatment': typeof GumTreatmentRoute
   '/insurance': typeof InsuranceRoute
   '/invisalign': typeof InvisalignRoute
   '/kids-dentist': typeof KidsDentistRoute
@@ -214,6 +253,7 @@ export interface FileRoutesByTo {
   '/root-canal-treatment': typeof RootCanalTreatmentRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/smile-makeover': typeof SmileMakeoverRoute
   '/teeth-whitening': typeof TeethWhiteningRoute
   '/terms': typeof TermsRoute
   '/thank-you': typeof ThankYouRoute
@@ -232,8 +272,12 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/data-protection': typeof DataProtectionRoute
   '/dental-crowns': typeof DentalCrownsRoute
+  '/dental-fillings': typeof DentalFillingsRoute
   '/dental-implants': typeof DentalImplantsRoute
+  '/dentures': typeof DenturesRoute
   '/emergency-dentist': typeof EmergencyDentistRoute
+  '/full-mouth-rehabilitation': typeof FullMouthRehabilitationRoute
+  '/gum-treatment': typeof GumTreatmentRoute
   '/insurance': typeof InsuranceRoute
   '/invisalign': typeof InvisalignRoute
   '/kids-dentist': typeof KidsDentistRoute
@@ -243,6 +287,7 @@ export interface FileRoutesById {
   '/root-canal-treatment': typeof RootCanalTreatmentRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/smile-makeover': typeof SmileMakeoverRoute
   '/teeth-whitening': typeof TeethWhiteningRoute
   '/terms': typeof TermsRoute
   '/thank-you': typeof ThankYouRoute
@@ -262,8 +307,12 @@ export interface FileRouteTypes {
     | '/contact'
     | '/data-protection'
     | '/dental-crowns'
+    | '/dental-fillings'
     | '/dental-implants'
+    | '/dentures'
     | '/emergency-dentist'
+    | '/full-mouth-rehabilitation'
+    | '/gum-treatment'
     | '/insurance'
     | '/invisalign'
     | '/kids-dentist'
@@ -273,6 +322,7 @@ export interface FileRouteTypes {
     | '/root-canal-treatment'
     | '/services'
     | '/sitemap.xml'
+    | '/smile-makeover'
     | '/teeth-whitening'
     | '/terms'
     | '/thank-you'
@@ -289,8 +339,12 @@ export interface FileRouteTypes {
     | '/contact'
     | '/data-protection'
     | '/dental-crowns'
+    | '/dental-fillings'
     | '/dental-implants'
+    | '/dentures'
     | '/emergency-dentist'
+    | '/full-mouth-rehabilitation'
+    | '/gum-treatment'
     | '/insurance'
     | '/invisalign'
     | '/kids-dentist'
@@ -300,6 +354,7 @@ export interface FileRouteTypes {
     | '/root-canal-treatment'
     | '/services'
     | '/sitemap.xml'
+    | '/smile-makeover'
     | '/teeth-whitening'
     | '/terms'
     | '/thank-you'
@@ -317,8 +372,12 @@ export interface FileRouteTypes {
     | '/contact'
     | '/data-protection'
     | '/dental-crowns'
+    | '/dental-fillings'
     | '/dental-implants'
+    | '/dentures'
     | '/emergency-dentist'
+    | '/full-mouth-rehabilitation'
+    | '/gum-treatment'
     | '/insurance'
     | '/invisalign'
     | '/kids-dentist'
@@ -328,6 +387,7 @@ export interface FileRouteTypes {
     | '/root-canal-treatment'
     | '/services'
     | '/sitemap.xml'
+    | '/smile-makeover'
     | '/teeth-whitening'
     | '/terms'
     | '/thank-you'
@@ -346,8 +406,12 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   DataProtectionRoute: typeof DataProtectionRoute
   DentalCrownsRoute: typeof DentalCrownsRoute
+  DentalFillingsRoute: typeof DentalFillingsRoute
   DentalImplantsRoute: typeof DentalImplantsRoute
+  DenturesRoute: typeof DenturesRoute
   EmergencyDentistRoute: typeof EmergencyDentistRoute
+  FullMouthRehabilitationRoute: typeof FullMouthRehabilitationRoute
+  GumTreatmentRoute: typeof GumTreatmentRoute
   InsuranceRoute: typeof InsuranceRoute
   InvisalignRoute: typeof InvisalignRoute
   KidsDentistRoute: typeof KidsDentistRoute
@@ -357,6 +421,7 @@ export interface RootRouteChildren {
   RootCanalTreatmentRoute: typeof RootCanalTreatmentRoute
   ServicesRoute: typeof ServicesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SmileMakeoverRoute: typeof SmileMakeoverRoute
   TeethWhiteningRoute: typeof TeethWhiteningRoute
   TermsRoute: typeof TermsRoute
   ThankYouRoute: typeof ThankYouRoute
@@ -422,6 +487,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DentalCrownsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dental-fillings': {
+      id: '/dental-fillings'
+      path: '/dental-fillings'
+      fullPath: '/dental-fillings'
+      preLoaderRoute: typeof DentalFillingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dental-implants': {
       id: '/dental-implants'
       path: '/dental-implants'
@@ -429,11 +501,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DentalImplantsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dentures': {
+      id: '/dentures'
+      path: '/dentures'
+      fullPath: '/dentures'
+      preLoaderRoute: typeof DenturesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/emergency-dentist': {
       id: '/emergency-dentist'
       path: '/emergency-dentist'
       fullPath: '/emergency-dentist'
       preLoaderRoute: typeof EmergencyDentistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/full-mouth-rehabilitation': {
+      id: '/full-mouth-rehabilitation'
+      path: '/full-mouth-rehabilitation'
+      fullPath: '/full-mouth-rehabilitation'
+      preLoaderRoute: typeof FullMouthRehabilitationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gum-treatment': {
+      id: '/gum-treatment'
+      path: '/gum-treatment'
+      fullPath: '/gum-treatment'
+      preLoaderRoute: typeof GumTreatmentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/insurance': {
@@ -497,6 +590,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/smile-makeover': {
+      id: '/smile-makeover'
+      path: '/smile-makeover'
+      fullPath: '/smile-makeover'
+      preLoaderRoute: typeof SmileMakeoverRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/teeth-whitening': {
@@ -572,8 +672,12 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DataProtectionRoute: DataProtectionRoute,
   DentalCrownsRoute: DentalCrownsRoute,
+  DentalFillingsRoute: DentalFillingsRoute,
   DentalImplantsRoute: DentalImplantsRoute,
+  DenturesRoute: DenturesRoute,
   EmergencyDentistRoute: EmergencyDentistRoute,
+  FullMouthRehabilitationRoute: FullMouthRehabilitationRoute,
+  GumTreatmentRoute: GumTreatmentRoute,
   InsuranceRoute: InsuranceRoute,
   InvisalignRoute: InvisalignRoute,
   KidsDentistRoute: KidsDentistRoute,
@@ -583,6 +687,7 @@ const rootRouteChildren: RootRouteChildren = {
   RootCanalTreatmentRoute: RootCanalTreatmentRoute,
   ServicesRoute: ServicesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SmileMakeoverRoute: SmileMakeoverRoute,
   TeethWhiteningRoute: TeethWhiteningRoute,
   TermsRoute: TermsRoute,
   ThankYouRoute: ThankYouRoute,

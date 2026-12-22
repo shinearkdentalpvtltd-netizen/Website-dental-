@@ -1163,6 +1163,11 @@ function ContentSEOHub() {
     { label: "Cleanings & checkups", to: "/cleanings" },
     { label: "Teeth whitening", to: "/teeth-whitening" },
     { label: "Veneers", to: "/veneers" },
+    { label: "Gum treatment", to: "/gum-treatment" },
+    { label: "Fillings", to: "/dental-fillings" },
+    { label: "Dentures", to: "/dentures" },
+    { label: "Full mouth rehabilitation", to: "/full-mouth-rehabilitation" },
+    { label: "Smile makeover", to: "/smile-makeover" },
   ] as const;
   const neighborhoods = SERVICE_AREAS;
 
