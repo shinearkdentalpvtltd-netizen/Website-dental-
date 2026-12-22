@@ -8,7 +8,8 @@ import teamImg from "@/assets/dr-allan-jebaseeli.webp";
 import studioImg from "@/assets/clinic-lounge.webp";
 import smileImg from "@/assets/clinic-reception.webp";
 import heroImg from "@/assets/clinic-treatment.webp";
-import { DOCTORS, absoluteUrl } from "@/lib/site-config";
+import { DOCTORS, LEADERSHIP, absoluteUrl } from "@/lib/site-config";
+import samuelImg from "@/assets/samuel-cofounder.webp";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -30,17 +31,30 @@ export const Route = createFileRoute("/about")({
 /** Real photos keyed by doctor slug; a doctor without one falls back to initials. */
 const DOCTOR_PHOTOS: Record<string, string | undefined> = {
   "dr-allan-jebaseeli": teamImg,
+  samuel: samuelImg,
 };
 
 const TEAM = [
   // Sourced from DOCTORS in site-config so the team is defined in exactly one place.
   ...DOCTORS.map((d) => ({
+    slug: d.slug,
+    verified: true,
     name: d.name,
     role: d.role,
     bio: d.bio,
     initials: d.initials,
     credentials: d.credentials,
     photo: DOCTOR_PHOTOS[d.slug],
+  })),
+  ...LEADERSHIP.map((m) => ({
+    slug: m.slug,
+    verified: false,
+    name: m.name,
+    role: m.role,
+    bio: m.bio,
+    initials: m.initials,
+    credentials: m.credentials,
+    photo: DOCTOR_PHOTOS[m.slug],
   })),
   // TODO_TEAM: replace with the practice's actual hygienist and coordinator.
 ];
@@ -154,14 +168,14 @@ function AboutPage() {
       <section className="py-24 lg:py-28">
         <div className="max-w-6xl mx-auto px-5">
           <div className="mb-14">
-            <SectionHeader eyebrow="Meet the team" title="The people" accent="you'll see." align="center" description="Specialists who genuinely like what they do — and it shows." />
+            <SectionHeader eyebrow="Meet the team" title="The people" accent="you'll see." align="center" description="The co-founders behind Shine Ark Dental — one runs the chair, the other runs everything around it." />
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
             {TEAM.map((t) => (
-              <div key={t.name} className="rounded-3xl bg-card border border-border/60 p-5 ring-frame group">
+              <div key={t.name} id={t.slug} className="rounded-3xl bg-card border border-border/60 p-5 ring-frame group scroll-mt-28">
                 <div className="aspect-[4/5] w-full rounded-2xl flex items-end p-5 mb-5 relative overflow-hidden" style={{ background: "var(--gradient-primary)" }}>
                   <div className="absolute inset-0 dot-grid-bg opacity-30" />
-                  <span className="absolute top-4 right-4 z-10 rounded-full bg-black/30 px-2 py-0.5 text-[10px] uppercase tracking-widest text-primary-foreground inline-flex items-center gap-1"><BadgeCheck className="w-3 h-3" /> Verified</span>
+                  {t.verified && (<span className="absolute top-4 right-4 z-10 rounded-full bg-black/30 px-2 py-0.5 text-[10px] uppercase tracking-widest text-primary-foreground inline-flex items-center gap-1"><BadgeCheck className="w-3 h-3" /> Verified</span>)}
                   {t.photo ? (
                     <img src={t.photo} alt={`${t.name}, ${t.role}`} width={900} height={1234} loading="lazy" className="absolute inset-0 w-full h-full object-cover object-top" />
                   ) : (

@@ -4,7 +4,7 @@ import { ArrowRight, MapPin, Phone, Mail, Clock, CalendarDays, ShieldCheck } fro
 import { toast } from "sonner";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { NAP, TEL_HREF, MAILTO_HREF, HOURS, HOURS_NOTE, formatSessions, absoluteUrl } from "@/lib/site-config";
+import { NAP, TEL_HREF, MAILTO_HREF, HOURS, HOURS_NOTE, formatSessions, absoluteUrl, DIRECTIONS_HREF } from "@/lib/site-config";
 import { trackEvent } from "@/lib/analytics";
 import { submitBookingRequest } from "@/server/submit-booking";
 
@@ -308,6 +308,44 @@ function ContactPage() {
               />
             </div>
           </aside>
+        </div>
+      </section>
+
+      <section className="pb-20 lg:pb-24" aria-labelledby="find-us-heading">
+        <div className="max-w-6xl mx-auto px-5 grid lg:grid-cols-5 gap-8 items-center">
+          <div className="lg:col-span-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">How to find us</p>
+            <h2 id="find-us-heading" className="font-display mt-3 text-3xl lg:text-4xl font-bold tracking-tight text-foreground">
+              Look up — we're on the 3rd floor.
+            </h2>
+            <p className="mt-4 text-muted-foreground leading-relaxed">
+              On Dinnur Main Road in RT Nagar, opposite Nandini Mother Dairy. Muthoot Finance and Galaxy Bicycles are at
+              street level; look for the Shine Ark Dental signboards on the 3rd floor.
+            </p>
+            <a
+              href={DIRECTIONS_HREF}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-6 inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-primary-foreground"
+              style={{ background: "var(--gradient-primary)" }}
+            >
+              Get directions
+            </a>
+          </div>
+          <div className="lg:col-span-3 rounded-3xl overflow-hidden border border-border/60" style={{ boxShadow: "var(--shadow-elevated)" }}>
+            <video
+              src="/videos/how-to-find-us.mp4"
+              poster="/videos/how-to-find-us-poster.webp"
+              controls
+              muted
+              playsInline
+              preload="none"
+              width={854}
+              height={480}
+              className="w-full h-auto block bg-black"
+              aria-label="Video walking from Dinnur Main Road to the Shine Ark Dental building"
+            />
+          </div>
         </div>
       </section>
 
