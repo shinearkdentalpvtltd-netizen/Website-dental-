@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServiceDetailPage, type ServiceDetail } from "@/components/ServiceDetailPage";
+import digitalScanImg from "@/assets/digital-scan.webp";
 import { serviceHead } from "@/lib/service-jsonld";
 
 const DATA: ServiceDetail = {
+  image: { src: digitalScanImg, alt: "3D digital intraoral scan at Shine Ark Dental — a comfortable scan without messy moulds, used to plan orthodontic treatment", width: 1200, height: 800 },
   eyebrow: "Orthodontics for teens & adults",
   title: "Braces",
   accent: "for straighter teeth in RT Nagar.",

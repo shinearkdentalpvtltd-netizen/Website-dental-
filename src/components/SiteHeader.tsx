@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X, ArrowRight, Phone } from "lucide-react";
-import logo from "@/assets/logo.svg";
+import logoMark from "@/assets/logo-mark.png";
 import { NAP, TEL_HREF } from "@/lib/site-config";
 
 const NAV = [
@@ -33,10 +33,16 @@ export function SiteHeader() {
         <div className="px-2.5 sm:px-4 h-14 flex items-center justify-between gap-2 sm:gap-3">
           <Link to="/" className="flex items-center group pl-2" aria-label="Shine Ark Dental — home">
             <img
-              src={logo}
-              alt="Shine Ark Dental"
-              className="h-9 w-auto transition-transform group-hover:scale-[1.03]"
+              src={logoMark}
+              alt=""
+              width={30}
+              height={40}
+              className="h-9 w-auto transition-transform group-hover:scale-[1.05]"
             />
+            <span className="ml-2 leading-none">
+              <span className="block font-display text-[17px] font-bold tracking-tight text-[#1560a8]">Shine Ark</span>
+              <span className="block text-[9px] font-semibold uppercase tracking-[0.32em] text-[#0b2457] mt-0.5">Dental</span>
+            </span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-0.5 p-1 rounded-full bg-secondary/50 border border-border/50">

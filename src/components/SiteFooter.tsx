@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { MapPin, Phone, Mail, Instagram, ArrowUpRight, ShieldCheck, Award, BadgeCheck } from "lucide-react";
 import { toast } from "sonner";
-import logo from "@/assets/logo.svg";
+import logo from "@/assets/logo-kannada.png";
 import { NAP, TEL_HREF, MAILTO_HREF, HOURS, HOURS_NOTE, SOCIAL, formatSessions } from "@/lib/site-config";
 import { trackEvent } from "@/lib/analytics";
 import { subscribeToNewsletter } from "@/server/subscribe-newsletter";
@@ -60,7 +60,7 @@ export function SiteFooter() {
         <div className="grid md:grid-cols-12 gap-10">
           <div className="md:col-span-4">
             <Link to="/" className="inline-flex items-center" aria-label="Shine Ark Dental — home">
-              <img src={logo} alt="Shine Ark Dental" className="h-11 w-auto" />
+              <img src={logo} alt="Shine Ark Dental — ಶೈನ್ ಆರ್ಕ್ ಡೆಂಟಲ್" width={400} height={190} loading="lazy" className="h-20 w-auto" />
             </Link>
             <p className="mt-5 text-sm text-muted-foreground max-w-sm leading-relaxed">
               Calm, modern dentistry in RT Nagar, Bengaluru. We treat patients of every age with care, precision, and a gentle touch.

@@ -1,9 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServiceDetailPage } from "@/components/ServiceDetailPage";
+import digitalScanImg from "@/assets/digital-scan.webp";
 import { serviceJsonLd } from "@/lib/service-jsonld";
 import { absoluteUrl } from "@/lib/site-config";
 
 const DATA = {
+  image: { src: digitalScanImg, alt: "3D digital intraoral scan at Shine Ark Dental — a comfortable scan without messy moulds, used to plan aligner treatment", width: 1200, height: 800 },
   eyebrow: "Clear aligners",
   title: "Invisalign",
   accent: "in RT Nagar, Bengaluru.",

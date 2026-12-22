@@ -7,6 +7,14 @@ import { FAQ, type FAQItem } from "@/components/FAQ";
 import { TrustBar } from "@/components/TrustBar";
 import { LocalClinicSection } from "@/components/LocalClinicSection";
 import { NAP, TEL_HREF } from "@/lib/site-config";
+import clinicTreatmentImg from "@/assets/clinic-treatment.webp";
+
+const DEFAULT_IMAGE = {
+  src: clinicTreatmentImg,
+  alt: "Dr. Allan Jebaseeli MDS treating a patient at Shine Ark Dental, RT Nagar",
+  width: 1200,
+  height: 960,
+};
 
 export type ServiceDetail = {
   eyebrow: string;
@@ -22,6 +30,8 @@ export type ServiceDetail = {
   faqs: FAQItem[];
   /** Lower-case service name for local copy, e.g. "root canal treatment". */
   localName?: string;
+  /** Photo shown under the intro; defaults to the clinic treatment photo. */
+  image?: { src: string; alt: string; width: number; height: number };
 };
 
 export function ServiceDetailPage({ data }: { data: ServiceDetail }) {
@@ -79,6 +89,25 @@ export function ServiceDetailPage({ data }: { data: ServiceDetail }) {
               )}
             </dl>
           )}
+        </div>
+      </section>
+
+      <section className="pt-4">
+        <div className="max-w-5xl mx-auto px-5">
+          {(() => {
+            const img = data.image ?? DEFAULT_IMAGE;
+            return (
+              <img
+                src={img.src}
+                alt={img.alt}
+                width={img.width}
+                height={img.height}
+                loading="lazy"
+                className="w-full h-64 sm:h-80 lg:h-[420px] object-cover rounded-3xl border border-border/60"
+                style={{ boxShadow: "var(--shadow-elevated)" }}
+              />
+            );
+          })()}
         </div>
       </section>
 
