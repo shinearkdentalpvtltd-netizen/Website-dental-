@@ -4,7 +4,7 @@ import { ArrowRight, MapPin, Phone, Mail, Clock, CalendarDays, ShieldCheck } fro
 import { toast } from "sonner";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { NAP, TEL_HREF, MAILTO_HREF, HOURS, formatHours, absoluteUrl } from "@/lib/site-config";
+import { NAP, TEL_HREF, MAILTO_HREF, HOURS, HOURS_NOTE, formatSessions, absoluteUrl } from "@/lib/site-config";
 import { trackEvent } from "@/lib/analytics";
 import { submitBookingRequest } from "@/server/submit-booking";
 
@@ -43,9 +43,11 @@ const SERVICES = [
   "Other",
 ];
 
+// Mirrors HOURS: two sessions with a 2:30–5:00 PM break (Sunday evenings only).
 const TIME_SLOTS = [
-  "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM",
-  "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM", "6:00 PM",
+  "9:30 AM", "10:30 AM", "11:30 AM", "12:30 PM", "1:30 PM",
+  "Break time, 2:30–5:00 PM (special appointment)",
+  "5:00 PM", "6:00 PM", "7:00 PM", "8:00 PM", "8:45 PM",
 ];
 
 function todayISO() {
@@ -286,10 +288,13 @@ function ContactPage() {
                 {HOURS.map((h) => (
                   <li key={h.day} className="flex justify-between gap-4">
                     <span>{h.day}</span>
-                    <span className="text-foreground">{formatHours(h)}</span>
+                    <span className="text-foreground text-right">
+                      {formatSessions(h).map((t) => <span key={t} className="block">{t}</span>)}
+                    </span>
                   </li>
                 ))}
               </ul>
+              <p className="mt-3 text-xs text-muted-foreground">{HOURS_NOTE}</p>
             </InfoCard>
             <div className="rounded-2xl overflow-hidden border border-border/60" style={{ boxShadow: "var(--shadow-soft)" }}>
               <iframe

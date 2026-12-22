@@ -154,7 +154,7 @@ function Hero() {
                 <Star key={i} className="w-4 h-4 fill-primary text-primary" />
               ))}
               <span className="ml-2 font-medium text-foreground">MDS-led care</span>
-              <span>· Open evenings till 9 PM</span>
+              <span>· Open 7 days, evenings till 9:30 PM</span>
             </div>
           </div>
         </div>
@@ -451,8 +451,8 @@ function Stats() {
   const items = [
     // Only facts the practice can stand behind. Add patient counts, years in
     // practice or a Google rating here once they are verified (TODO_STATS).
-    { end: 6, label: "Days a week", icon: Calendar, suffix: "days", decimals: 0 },
-    { end: 9, label: "Open until (PM)", icon: Clock, suffix: "PM", decimals: 0 },
+    { end: 7, label: "Days a week", icon: Calendar, suffix: "days", decimals: 0 },
+    { end: 9, label: "Open until", icon: Clock, suffix: ":30 PM", decimals: 0 },
     { end: 3, label: "Treatment chairs", icon: Award, suffix: "", decimals: 0 },
     { end: 30, label: "Min new-patient visit", icon: Smile, suffix: "min", decimals: 0 },
   ];
@@ -1039,7 +1039,7 @@ function WhyAvoidDentists() {
     { icon: Clock, fear: "Time", cause: "Long waits, multiple visits", fix: "Same-day crowns, single-visit treatment where possible, and we run on time — guaranteed." },
     { icon: Sparkle, fear: "Environment", cause: "Cold, sterile, scary clinics", fix: "Warm wood tones, ambient light, noise-cancelling headphones — designed like a calm studio, not an OR." },
     { icon: BadgeCheck, fear: "Trust", cause: "You don't know the dentist", fix: "Full bios, credentials and case photos — and honest Google reviews from RT Nagar families, visible before you book." },
-    { icon: MapPin, fear: "Distance", cause: "Inconvenient location & hours", fix: "On Dinnur Main Road in RT Nagar, 3 chairs to keep wait times short, open every evening until 9 PM and on Saturdays." },
+    { icon: MapPin, fear: "Distance", cause: "Inconvenient location & hours", fix: "On Dinnur Main Road in RT Nagar, 3 chairs to keep wait times short, open every evening until 9:30 PM, including Sundays." },
   ];
   return (
     <section className="relative py-24 lg:py-32 bg-secondary/40">

@@ -68,7 +68,7 @@ export const NAP: {
   postalCode: "560032",
   country: "IN",
   geo: { lat: 13.0185, lng: 77.5950 }, // TODO_GEO
-  googleBusinessUrl: "", // TODO_GBP
+  googleBusinessUrl: "https://share.google/KRmyEeAKqRxzETj5C",
   googleMapsEmbed:
     "https://www.google.com/maps?q=Shine+Ark+Dental+RT+Nagar+Bengaluru&output=embed", // TODO_MAP_EMBED
   // Public Google Calendar Appointment Schedule URL (Workspace) — embed src/href.
@@ -76,33 +76,43 @@ export const NAP: {
   googleCalendarBookingUrl: "", // TODO_GCAL_BOOKING_URL
 };
 
+export type OpeningSession = {
+  /** 24h "HH:MM". */
+  opens: string;
+  closes: string;
+};
+
 export type OpeningHours = {
   /** Label shown in the footer and on /contact. */
   day: string;
   /** schema.org day names this row covers. */
   dayOfWeek: string[];
-  /** 24h "HH:MM", or null when closed. */
-  opens: string | null;
-  closes: string | null;
+  /** Open sessions for these days, in order. Empty when closed. */
+  sessions: OpeningSession[];
 };
 
 /**
- * Single source of truth for opening hours — the footer, /contact and the
- * LocalBusiness JSON-LD all render from this array.
- *
- * TODO_HOURS: confirm these against the real schedule. The previous display
- * strings read "10PM – 9PM" (an impossible window, read as 10:00) and the
- * JSON-LD independently claimed 09:00–18:00, so the two never agreed.
+ * Single source of truth for opening hours — the footer, /contact, the local
+ * clinic section and the LocalBusiness JSON-LD all render from this array.
+ * Weekdays run two sessions with an afternoon break.
  */
 export const HOURS: OpeningHours[] = [
-  { day: "Mon – Wed", dayOfWeek: ["Monday", "Tuesday", "Wednesday"], opens: "10:00", closes: "21:00" },
-  { day: "Thursday", dayOfWeek: ["Thursday"], opens: "10:00", closes: "21:00" },
-  { day: "Friday", dayOfWeek: ["Friday"], opens: "10:00", closes: "21:00" },
-  { day: "Saturday", dayOfWeek: ["Saturday"], opens: "18:00", closes: "21:00" },
-  { day: "Sunday", dayOfWeek: ["Sunday"], opens: null, closes: null },
+  {
+    day: "Mon – Sat",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    sessions: [
+      { opens: "09:30", closes: "14:30" },
+      { opens: "17:00", closes: "21:30" },
+    ],
+  },
+  { day: "Sunday", dayOfWeek: ["Sunday"], sessions: [{ opens: "18:00", closes: "21:30" }] },
 ];
 
-/** "10:00" -> "10:00 AM". */
+/** Shown under every hours table. */
+export const HOURS_NOTE =
+  "Special appointments available during the 2:30–5:00 PM break and on Sunday — call or WhatsApp to arrange.";
+
+/** "09:30" -> "9:30 AM". */
 function formatTime(value: string): string {
   const [h, m] = value.split(":").map(Number);
   const suffix = h < 12 ? "AM" : "PM";
@@ -110,20 +120,27 @@ function formatTime(value: string): string {
   return `${hour}:${String(m).padStart(2, "0")} ${suffix}`;
 }
 
-/** Human-readable window for one row, e.g. "10:00 AM – 9:00 PM" or "Closed". */
+/** Each session of a row as text, e.g. ["9:30 AM – 2:30 PM", "5:00 PM – 9:30 PM"]. */
+export function formatSessions(entry: OpeningHours): string[] {
+  return entry.sessions.map((s) => `${formatTime(s.opens)} – ${formatTime(s.closes)}`);
+}
+
+/** One-line window for a row, e.g. "9:30 AM – 2:30 PM, 5:00 PM – 9:30 PM" or "Closed". */
 export function formatHours(entry: OpeningHours): string {
-  if (!entry.opens || !entry.closes) return "Closed";
-  return `${formatTime(entry.opens)} – ${formatTime(entry.closes)}`;
+  const parts = formatSessions(entry);
+  return parts.length ? parts.join(", ") : "Closed";
 }
 
 /** schema.org openingHoursSpecification, derived so it cannot drift from HOURS. */
 export function openingHoursSpecification() {
-  return HOURS.filter((h) => h.opens && h.closes).map((h) => ({
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: h.dayOfWeek.length === 1 ? h.dayOfWeek[0] : h.dayOfWeek,
-    opens: h.opens,
-    closes: h.closes,
-  }));
+  return HOURS.flatMap((h) =>
+    h.sessions.map((s) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: h.dayOfWeek.length === 1 ? h.dayOfWeek[0] : h.dayOfWeek,
+      opens: s.opens,
+      closes: s.closes,
+    })),
+  );
 }
 
 /**
@@ -163,10 +180,10 @@ export const DIRECTIONS_HREF =
   encodeURIComponent("Shine Ark Dental, Dinnur Main Rd, RT Nagar, Bengaluru 560032");
 
 export const SOCIAL = {
-  instagram: "", // TODO_INSTAGRAM_URL
+  instagram: "https://www.instagram.com/shinearkdental/",
   facebook: "", // TODO_FACEBOOK_URL
   justdial: "", // TODO_JUSTDIAL_URL
-  googleReviews: "", // TODO_GOOGLE_REVIEWS_URL
+  googleReviews: "https://share.google/KRmyEeAKqRxzETj5C",
 } as const;
 
 export type Doctor = {

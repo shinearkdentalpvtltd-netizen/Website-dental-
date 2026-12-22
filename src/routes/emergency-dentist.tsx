@@ -170,7 +170,7 @@ function EmergencyPage() {
             </Link>
           </div>
           <p className="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-            <Clock className="w-3.5 h-3.5" /> Triage open from 8:00 AM daily
+            <Clock className="w-3.5 h-3.5" /> Triage from 9:30 AM Mon–Sat, 6 PM Sunday
           </p>
         </div>
       </section>
