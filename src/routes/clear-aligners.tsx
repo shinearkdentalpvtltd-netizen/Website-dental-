@@ -7,7 +7,7 @@ const DATA: ServiceDetail = {
   image: { src: digitalScanImg, alt: "3D digital intraoral scan at Shine Ark Dental, used to plan clear aligner treatment without messy moulds", width: 1200, height: 800 },
   eyebrow: "Invisible teeth straightening",
   title: "Clear Aligners",
-  accent: "in RT Nagar, Bengaluru.",
+  accent: "in RT Nagar, Bangalore",
   localName: "clear aligners",
   intro:
     "Straighten crooked, gapped or crowded teeth with near-invisible, removable aligners. We scan your teeth in 3D (no messy moulds), show you a preview of the planned result, and supervise every stage in the clinic, not over an app.",
@@ -28,7 +28,7 @@ const DATA: ServiceDetail = {
     items: [
       { name: "Lite: mild cases", price: "From ₹90,000", description: "Small gaps, mild crowding or relapse after old braces. Typically 6-9 months." },
       { name: "Comprehensive: moderate to complex", price: "From ₹1,80,000", description: "Crowding, deep bite, crossbite or open bite that needs more tooth movement. Typically 12-18 months, with refinements included." },
-      { name: "Invisalign®", description: "The original clear aligner system, with SmartTrack material and ClinCheck 3D planning. See our Invisalign page for details.", to: "/invisalign" },
+      { name: "Invisalign®", description: "The original clear aligner system, with SmartTrack material and ClinCheck 3D planning. See our Invisalign page for details.", to: "/invisalign-bangalore" },
     ],
   },
   comparison: {
@@ -95,7 +95,9 @@ const DATA: ServiceDetail = {
     { q: "Are aligners better than braces?", a: "Not always. Aligners are more discreet and easier to clean around. Braces handle some complex movements more predictably and don't depend on you wearing them. We'll show you both options for your case." },
   ],
   related: [
-    { label: "Invisalign", to: "/invisalign" },
+    { label: "Invisalign", to: "/invisalign-bangalore" },
+    { label: "Invisalign cost in Bangalore", to: "/blog/invisalign-cost-bangalore" },
+    { label: "Can aligners fix gaps?", to: "/blog/can-invisalign-fix-gaps" },
     { label: "Braces", to: "/braces" },
     { label: "Teeth whitening", to: "/teeth-whitening" },
     { label: "Smile makeover", to: "/smile-makeover" },
@@ -107,9 +109,9 @@ export const Route = createFileRoute("/clear-aligners")({
   head: () =>
     serviceHead({
       path: "/clear-aligners",
-      title: "Clear Aligners in RT Nagar, Bangalore | Invisible Braces Cost from ₹90,000 – Shine Ark Dental",
+      title: "Clear Aligners in Bangalore | Invisible Braces Cost from ₹90,000 – Shine Ark Dental",
       description:
-        "Clear aligners (invisible braces) in RT Nagar, Bengaluru from ₹90,000. 3D scan and result preview, in-clinic check-ups, Invisalign and other systems, retainers included, no-cost EMI.",
+        "Clear aligners and invisible braces in Bangalore from ₹90,000, at our RT Nagar clinic. 3D scan and result preview, in-clinic check-ups, Invisalign and other systems, retainers included, no-cost EMI.",
       schemaName: "Clear Aligner Treatment",
       faqs: DATA.faqs,
       priceFrom: "90000",

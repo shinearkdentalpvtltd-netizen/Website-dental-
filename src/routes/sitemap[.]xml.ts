@@ -8,19 +8,19 @@ import { SITE } from "@/lib/site-config";
 const BASE_URL = SITE.url;
 
 /** Bump when page content changes materially; crawlers use it to schedule recrawls. */
-const SITE_LASTMOD = "2026-12-22";
+const SITE_LASTMOD = "2026-12-23";
 
 const PAGES = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
   { path: "/services", changefreq: "monthly", priority: "0.9" },
-  { path: "/root-canal-treatment", changefreq: "monthly", priority: "0.9" },
+  { path: "/root-canal", changefreq: "monthly", priority: "0.9" },
   { path: "/braces", changefreq: "monthly", priority: "0.9" },
   { path: "/kids-dentist", changefreq: "monthly", priority: "0.9" },
   { path: "/tooth-extraction", changefreq: "monthly", priority: "0.9" },
   { path: "/dental-crowns", changefreq: "monthly", priority: "0.9" },
-  { path: "/invisalign", changefreq: "monthly", priority: "0.9" },
-  { path: "/dental-implants", changefreq: "monthly", priority: "0.9" },
-  { path: "/all-on-4-dental-implants", changefreq: "monthly", priority: "0.9" },
+  { path: "/invisalign-bangalore", changefreq: "monthly", priority: "0.9" },
+  { path: "/dental-implants-bangalore", changefreq: "monthly", priority: "0.9" },
+  { path: "/all-on-4-implants", changefreq: "monthly", priority: "0.9" },
   { path: "/clear-aligners", changefreq: "monthly", priority: "0.9" },
   { path: "/veneers", changefreq: "monthly", priority: "0.9" },
   { path: "/teeth-whitening", changefreq: "monthly", priority: "0.9" },

@@ -69,10 +69,10 @@ export const Route = createFileRoute("/services")({
 const TIER_PAGES: Record<string, { to: string; label: string } | undefined> = {
   preventive: { to: "/cleanings", label: "Cleanings & check-ups" },
   restorative: { to: "/dental-fillings", label: "Tooth-coloured fillings in RT Nagar" },
-  endodontics: { to: "/root-canal-treatment", label: "Root canal treatment in RT Nagar" },
+  endodontics: { to: "/root-canal", label: "Root canal treatment in RT Nagar" },
   surgery: { to: "/tooth-extraction", label: "Tooth & wisdom tooth extraction" },
   prosthodontics: { to: "/full-mouth-rehabilitation", label: "Dentures & full mouth rehabilitation" },
-  implants: { to: "/dental-implants", label: "Dental implants in RT Nagar" },
+  implants: { to: "/dental-implants-bangalore", label: "Dental implants in RT Nagar" },
   ortho: { to: "/clear-aligners", label: "Clear aligners & braces in RT Nagar" },
   cosmetic: { to: "/smile-makeover", label: "Smile makeover & smile design" },
   periodontics: { to: "/gum-treatment", label: "Gum treatment in RT Nagar" },

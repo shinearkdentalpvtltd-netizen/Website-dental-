@@ -5,8 +5,8 @@ import { absoluteUrl } from "@/lib/site-config";
 
 const DATA = {
   eyebrow: "Smile transformation",
-  title: "Porcelain Veneers",
-  accent: "designed in 3D.",
+  title: "Dental Veneers",
+  accent: "in RT Nagar, Bangalore",
   intro: "Hand-crafted porcelain veneers that look like nature, not a Hollywood prop. We design your smile in 3D, mock it up on your teeth, and only place when you say yes.",
   priceFrom: "₹14,000/tooth",
   duration: "2 hr",
@@ -42,11 +42,11 @@ const DATA = {
 export const Route = createFileRoute("/veneers")({
   head: () => ({
     meta: [
-      { title: "Porcelain Veneers in RT Nagar from ₹14,000 | Shine Ark Dental" },
-      { name: "description", content: "Hand-crafted porcelain veneers in RT Nagar, Bengaluru. Digital smile design, try-before-you-buy mock-up, minimal prep, from ₹14,000 per tooth. 5-year warranty." },
+      { title: "Dental Veneers in Bangalore | Veneers Cost from ₹14,000 – Shine Ark Dental" },
+      { name: "description", content: "Porcelain dental veneers in Bangalore at our RT Nagar clinic. Smile design, try-before-you-commit mock-up and minimal preparation. Veneers cost from ₹14,000 per tooth." },
       { name: "keywords", content: "porcelain veneers Bengaluru, veneers cost Bangalore, cosmetic dentist RT Nagar, smile makeover Bangalore, dental veneers Bengaluru, Lumineers Bangalore, hollywood smile" },
-      { property: "og:title", content: "Porcelain Veneers in RT Nagar from ₹14,000 | Shine Ark Dental" },
-      { property: "og:description", content: "Smile design that looks like nature, not a Hollywood prop." },
+      { property: "og:title", content: "Dental Veneers in Bangalore | Veneers Cost from ₹14,000 – Shine Ark Dental" },
+      { property: "og:description", content: "Porcelain dental veneers in Bangalore at our RT Nagar clinic. Smile design, try-before-you-commit mock-up and minimal preparation. Veneers cost from ₹14,000 per tooth." },
       { property: "og:url", content: absoluteUrl("/veneers") },
     ],
     links: [{ rel: "canonical", href: absoluteUrl("/veneers") }],

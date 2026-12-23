@@ -43,7 +43,7 @@ export const Route = createFileRoute("/kids-dentist")({
   head: () =>
     serviceHead({
       path: "/kids-dentist",
-      title: "Kids Dentist in RT Nagar, Bangalore | Child Dental Care – Shine Ark Dental",
+      title: "Kids Dentist & Pediatric Dentist in RT Nagar, Bangalore | Shine Ark Dental",
       description: "Gentle pediatric dentist in RT Nagar, Bengaluru. Check-ups, cleanings, fluoride, sealants and fillings for children, with parents in the room. Book your child's visit.",
       schemaName: "Pediatric Dentistry",
       faqs: DATA.faqs,

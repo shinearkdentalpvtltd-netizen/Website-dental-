@@ -6,7 +6,7 @@ import { absoluteUrl } from "@/lib/site-config";
 const DATA = {
   eyebrow: "Brighter in one visit",
   title: "Teeth Whitening",
-  accent: "without the sensitivity.",
+  accent: "in RT Nagar, Bangalore",
   intro: "Professional in-office whitening that lifts your teeth 4-8 shades in under an hour — using a desensitizing protocol so you barely feel a thing.",
   priceFrom: "₹12,000",
   duration: "60 min",
@@ -42,11 +42,11 @@ const DATA = {
 export const Route = createFileRoute("/teeth-whitening")({
   head: () => ({
     meta: [
-      { title: "Teeth Whitening in RT Nagar, Bengaluru | Shine Ark Dental" },
-      { name: "description", content: "Professional teeth whitening in RT Nagar, Bengaluru for a brighter smile in one visit with a gentle, low-sensitivity treatment." },
+      { title: "Teeth Whitening in Bangalore | Whitening Cost from ₹12,000 – Shine Ark Dental" },
+      { name: "description", content: "Professional teeth whitening in Bangalore at our RT Nagar clinic. In-clinic whitening from ₹12,000 and take-home kits from ₹7,000, with a gentle, low-sensitivity protocol." },
       { name: "keywords", content: "teeth whitening RT Nagar, in-office whitening Bengaluru, smile brightening Bangalore, dentist whitening RT Nagar" },
-      { property: "og:title", content: "Teeth Whitening in RT Nagar, Bengaluru | Shine Ark Dental" },
-      { property: "og:description", content: "Professional teeth whitening in RT Nagar, Bengaluru for a brighter smile in one visit with a gentle, low-sensitivity treatment." },
+      { property: "og:title", content: "Teeth Whitening in Bangalore | Whitening Cost from ₹12,000 – Shine Ark Dental" },
+      { property: "og:description", content: "Professional teeth whitening in Bangalore at our RT Nagar clinic. In-clinic whitening from ₹12,000 and take-home kits from ₹7,000, with a gentle, low-sensitivity protocol." },
       { property: "og:url", content: absoluteUrl("/teeth-whitening") },
     ],
     links: [{ rel: "canonical", href: absoluteUrl("/teeth-whitening") }],

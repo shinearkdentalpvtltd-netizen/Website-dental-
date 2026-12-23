@@ -19,7 +19,10 @@ const DEFAULT_IMAGE = {
 
 export type ServiceDetail = {
   eyebrow: string;
+  /** First part of the H1. */
   title: string;
+  /** Short name for the breadcrumb and CTA when `title` is long; defaults to `title`. */
+  shortName?: string;
   accent: string;
   intro: string;
   priceFrom?: string;
@@ -67,7 +70,7 @@ export function ServiceDetailPage({ data }: { data: ServiceDetail }) {
           <nav className="text-xs text-muted-foreground mb-4" aria-label="Breadcrumb">
             <Link to="/" className="hover:text-foreground">Home</Link> <span className="px-1">/</span>
             <Link to="/services" className="hover:text-foreground">Services</Link> <span className="px-1">/</span>
-            <span className="text-foreground">{data.title}</span>
+            <span className="text-foreground">{data.shortName ?? data.title}</span>
           </nav>
           <span className="badge-pill"><Star className="w-3 h-3" /> {data.eyebrow}</span>
           <h1 className="font-display mt-5 text-5xl lg:text-6xl font-bold tracking-tight text-foreground" style={{ lineHeight: "1.05" }}>
@@ -263,7 +266,7 @@ export function ServiceDetailPage({ data }: { data: ServiceDetail }) {
           </div>
           <div className="rounded-3xl p-8 lg:p-10" style={{ background: "var(--gradient-primary)", boxShadow: "var(--shadow-elevated)" }}>
             <h3 className="font-display text-2xl lg:text-3xl font-bold text-primary-foreground" style={{ lineHeight: "1.15" }}>
-              Not sure if {data.title.toLowerCase()} is right for you?
+              Not sure if {(data.shortName ?? data.title).toLowerCase()} is right for you?
             </h3>
             <p className="mt-4 text-primary-foreground/85">
               Book a consultation at our RT Nagar clinic. We'll examine, take X-rays if needed, and explain your options and costs — no pressure to book treatment.
@@ -282,7 +285,7 @@ export function ServiceDetailPage({ data }: { data: ServiceDetail }) {
         </div>
       </section>
 
-      <LocalClinicSection service={data.localName ?? data.title.toLowerCase()} />
+      <LocalClinicSection service={data.localName ?? (data.shortName ?? data.title).toLowerCase()} />
 
       <section className="py-20 lg:py-24 bg-background">
         <div className="max-w-3xl mx-auto px-5">

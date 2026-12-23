@@ -106,6 +106,19 @@ function BlogPostPage() {
               ))}
             </div>
 
+            {post.treatment && (
+              <Link
+                to={post.treatment.to}
+                className="mt-12 flex items-center justify-between gap-4 rounded-2xl border border-primary/30 bg-card p-6 hover:border-primary/60 transition"
+              >
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-widest text-primary">Related treatment</p>
+                  <p className="mt-1 font-display text-lg font-semibold text-foreground">{post.treatment.label}</p>
+                </div>
+                <ArrowRight className="w-5 h-5 text-primary flex-shrink-0" />
+              </Link>
+            )}
+
             <div className="mt-14 rounded-3xl p-8 lg:p-10" style={{ background: "var(--gradient-primary)", boxShadow: "var(--shadow-elevated)" }}>
               <h3 className="font-display text-2xl font-bold text-primary-foreground" style={{ lineHeight: "1.15" }}>
                 Have a question about your own teeth?

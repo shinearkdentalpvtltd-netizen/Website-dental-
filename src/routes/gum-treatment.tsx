@@ -45,7 +45,7 @@ export const Route = createFileRoute("/gum-treatment")({
   head: () =>
     serviceHead({
       path: "/gum-treatment",
-      title: "Gum Treatment in RT Nagar, Bangalore | Bleeding Gums & Deep Cleaning – Shine Ark Dental",
+      title: "Gum Treatment in Bangalore | Gum Specialist in RT Nagar – Shine Ark Dental",
       description: "Treatment for bleeding gums, gum disease and loose teeth in RT Nagar, Bengaluru. Gum charting, deep cleaning (scaling & root planing) from ₹2,500 per quadrant.",
       schemaName: "Periodontal (Gum) Treatment",
       faqs: DATA.faqs,

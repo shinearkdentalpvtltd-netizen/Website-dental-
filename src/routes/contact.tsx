@@ -11,10 +11,10 @@ import { submitBookingRequest } from "@/server/submit-booking";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Book a Dentist in RT Nagar, Bengaluru | Shine Ark Dental" },
+      { title: "Dentist in RT Nagar, Bangalore | Book an Appointment – Shine Ark Dental" },
       { name: "description", content: "Book a dentist in RT Nagar, Bengaluru for same-week appointments, family care, emergency treatment, and transparent dental pricing." },
       { name: "keywords", content: "dentist in RT Nagar, dental Appointment Bengaluru, family dentist RT Nagar, emergency dentist near me, same-day dentist Bengaluru, dental insurance verification" },
-      { property: "og:title", content: "Book a Dentist in RT Nagar, Bengaluru | Shine Ark Dental" },
+      { property: "og:title", content: "Dentist in RT Nagar, Bangalore | Book an Appointment – Shine Ark Dental" },
       { property: "og:description", content: "Book a dentist in RT Nagar, Bengaluru for same-week appointments, family care, emergency treatment, and transparent dental pricing." },
       { property: "og:url", content: absoluteUrl("/contact") },
     ],
@@ -122,7 +122,7 @@ function ContactPage() {
         <div className="max-w-6xl mx-auto px-5 py-20 lg:py-28 text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-4">Book a visit</p>
           <h1 className="font-display text-5xl lg:text-6xl font-bold tracking-tight text-foreground" style={{ lineHeight: "1.05" }}>
-            Let's get you <span className="italic font-normal text-primary">scheduled.</span>
+            Book a dentist in <span className="italic font-normal text-primary">RT Nagar.</span>
           </h1>
           <p className="mt-5 text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed">
             Tell us a bit about what you need and we'll confirm a time within the day.

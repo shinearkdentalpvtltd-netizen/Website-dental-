@@ -42,7 +42,7 @@ export const Route = createFileRoute("/full-mouth-rehabilitation")({
   head: () =>
     serviceHead({
       path: "/full-mouth-rehabilitation",
-      title: "Full Mouth Rehabilitation in RT Nagar, Bangalore | Shine Ark Dental",
+      title: "Full Mouth Rehabilitation in Bangalore | Full Mouth Restoration – Shine Ark Dental",
       description: "Full mouth rehabilitation in RT Nagar, Bengaluru for multiple missing, broken or worn teeth. Staged plans with crowns, bridges, implants or dentures by Dr. Allan Jebaseeli MDS.",
       schemaName: "Full Mouth Rehabilitation",
       faqs: DATA.faqs,

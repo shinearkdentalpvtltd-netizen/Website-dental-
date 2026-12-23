@@ -43,7 +43,7 @@ export const Route = createFileRoute("/dental-fillings")({
   head: () =>
     serviceHead({
       path: "/dental-fillings",
-      title: "Tooth-Coloured Fillings in RT Nagar, Bangalore | Cavity Filling – Shine Ark Dental",
+      title: "Dental Fillings in Bangalore | Tooth-Coloured Filling Cost from ₹1,200 – Shine Ark Dental",
       description: "Tooth-coloured composite fillings for cavities, chipped and worn teeth in RT Nagar, Bengaluru. Single-visit fillings from ₹1,200. Same-week appointments.",
       schemaName: "Tooth-Coloured Composite Filling",
       faqs: DATA.faqs,

@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AllOn4DentalImplantsRouteImport } from './routes/all-on-4-dental-implants'
+import { Route as AllOn4ImplantsRouteImport } from './routes/all-on-4-implants'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as BracesRouteImport } from './routes/braces'
 import { Route as CleaningsRouteImport } from './routes/cleanings'
@@ -21,16 +22,19 @@ import { Route as DataProtectionRouteImport } from './routes/data-protection'
 import { Route as DentalCrownsRouteImport } from './routes/dental-crowns'
 import { Route as DentalFillingsRouteImport } from './routes/dental-fillings'
 import { Route as DentalImplantsRouteImport } from './routes/dental-implants'
+import { Route as DentalImplantsBangaloreRouteImport } from './routes/dental-implants-bangalore'
 import { Route as DenturesRouteImport } from './routes/dentures'
 import { Route as EmergencyDentistRouteImport } from './routes/emergency-dentist'
 import { Route as FullMouthRehabilitationRouteImport } from './routes/full-mouth-rehabilitation'
 import { Route as GumTreatmentRouteImport } from './routes/gum-treatment'
 import { Route as InsuranceRouteImport } from './routes/insurance'
 import { Route as InvisalignRouteImport } from './routes/invisalign'
+import { Route as InvisalignBangaloreRouteImport } from './routes/invisalign-bangalore'
 import { Route as KidsDentistRouteImport } from './routes/kids-dentist'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReviewsRouteImport } from './routes/reviews'
+import { Route as RootCanalRouteImport } from './routes/root-canal'
 import { Route as RootCanalTreatmentRouteImport } from './routes/root-canal-treatment'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -57,6 +61,11 @@ const AboutRoute = AboutRouteImport.update({
 const AllOn4DentalImplantsRoute = AllOn4DentalImplantsRouteImport.update({
   id: '/all-on-4-dental-implants',
   path: '/all-on-4-dental-implants',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AllOn4ImplantsRoute = AllOn4ImplantsRouteImport.update({
+  id: '/all-on-4-implants',
+  path: '/all-on-4-implants',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogRoute = BlogRouteImport.update({
@@ -104,6 +113,11 @@ const DentalImplantsRoute = DentalImplantsRouteImport.update({
   path: '/dental-implants',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DentalImplantsBangaloreRoute = DentalImplantsBangaloreRouteImport.update({
+  id: '/dental-implants-bangalore',
+  path: '/dental-implants-bangalore',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DenturesRoute = DenturesRouteImport.update({
   id: '/dentures',
   path: '/dentures',
@@ -134,6 +148,11 @@ const InvisalignRoute = InvisalignRouteImport.update({
   path: '/invisalign',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InvisalignBangaloreRoute = InvisalignBangaloreRouteImport.update({
+  id: '/invisalign-bangalore',
+  path: '/invisalign-bangalore',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const KidsDentistRoute = KidsDentistRouteImport.update({
   id: '/kids-dentist',
   path: '/kids-dentist',
@@ -152,6 +171,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
 const ReviewsRoute = ReviewsRouteImport.update({
   id: '/reviews',
   path: '/reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RootCanalRoute = RootCanalRouteImport.update({
+  id: '/root-canal',
+  path: '/root-canal',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RootCanalTreatmentRoute = RootCanalTreatmentRouteImport.update({
@@ -219,6 +243,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/all-on-4-dental-implants': typeof AllOn4DentalImplantsRoute
+  '/all-on-4-implants': typeof AllOn4ImplantsRoute
   '/blog': typeof BlogRouteWithChildren
   '/braces': typeof BracesRoute
   '/cleanings': typeof CleaningsRoute
@@ -228,16 +253,19 @@ export interface FileRoutesByFullPath {
   '/dental-crowns': typeof DentalCrownsRoute
   '/dental-fillings': typeof DentalFillingsRoute
   '/dental-implants': typeof DentalImplantsRoute
+  '/dental-implants-bangalore': typeof DentalImplantsBangaloreRoute
   '/dentures': typeof DenturesRoute
   '/emergency-dentist': typeof EmergencyDentistRoute
   '/full-mouth-rehabilitation': typeof FullMouthRehabilitationRoute
   '/gum-treatment': typeof GumTreatmentRoute
   '/insurance': typeof InsuranceRoute
   '/invisalign': typeof InvisalignRoute
+  '/invisalign-bangalore': typeof InvisalignBangaloreRoute
   '/kids-dentist': typeof KidsDentistRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/reviews': typeof ReviewsRoute
+  '/root-canal': typeof RootCanalRoute
   '/root-canal-treatment': typeof RootCanalTreatmentRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -255,6 +283,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/all-on-4-dental-implants': typeof AllOn4DentalImplantsRoute
+  '/all-on-4-implants': typeof AllOn4ImplantsRoute
   '/braces': typeof BracesRoute
   '/cleanings': typeof CleaningsRoute
   '/clear-aligners': typeof ClearAlignersRoute
@@ -263,16 +292,19 @@ export interface FileRoutesByTo {
   '/dental-crowns': typeof DentalCrownsRoute
   '/dental-fillings': typeof DentalFillingsRoute
   '/dental-implants': typeof DentalImplantsRoute
+  '/dental-implants-bangalore': typeof DentalImplantsBangaloreRoute
   '/dentures': typeof DenturesRoute
   '/emergency-dentist': typeof EmergencyDentistRoute
   '/full-mouth-rehabilitation': typeof FullMouthRehabilitationRoute
   '/gum-treatment': typeof GumTreatmentRoute
   '/insurance': typeof InsuranceRoute
   '/invisalign': typeof InvisalignRoute
+  '/invisalign-bangalore': typeof InvisalignBangaloreRoute
   '/kids-dentist': typeof KidsDentistRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/reviews': typeof ReviewsRoute
+  '/root-canal': typeof RootCanalRoute
   '/root-canal-treatment': typeof RootCanalTreatmentRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -291,6 +323,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/all-on-4-dental-implants': typeof AllOn4DentalImplantsRoute
+  '/all-on-4-implants': typeof AllOn4ImplantsRoute
   '/blog': typeof BlogRouteWithChildren
   '/braces': typeof BracesRoute
   '/cleanings': typeof CleaningsRoute
@@ -300,16 +333,19 @@ export interface FileRoutesById {
   '/dental-crowns': typeof DentalCrownsRoute
   '/dental-fillings': typeof DentalFillingsRoute
   '/dental-implants': typeof DentalImplantsRoute
+  '/dental-implants-bangalore': typeof DentalImplantsBangaloreRoute
   '/dentures': typeof DenturesRoute
   '/emergency-dentist': typeof EmergencyDentistRoute
   '/full-mouth-rehabilitation': typeof FullMouthRehabilitationRoute
   '/gum-treatment': typeof GumTreatmentRoute
   '/insurance': typeof InsuranceRoute
   '/invisalign': typeof InvisalignRoute
+  '/invisalign-bangalore': typeof InvisalignBangaloreRoute
   '/kids-dentist': typeof KidsDentistRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/reviews': typeof ReviewsRoute
+  '/root-canal': typeof RootCanalRoute
   '/root-canal-treatment': typeof RootCanalTreatmentRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -329,6 +365,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/all-on-4-dental-implants'
+    | '/all-on-4-implants'
     | '/blog'
     | '/braces'
     | '/cleanings'
@@ -338,16 +375,19 @@ export interface FileRouteTypes {
     | '/dental-crowns'
     | '/dental-fillings'
     | '/dental-implants'
+    | '/dental-implants-bangalore'
     | '/dentures'
     | '/emergency-dentist'
     | '/full-mouth-rehabilitation'
     | '/gum-treatment'
     | '/insurance'
     | '/invisalign'
+    | '/invisalign-bangalore'
     | '/kids-dentist'
     | '/pricing'
     | '/privacy'
     | '/reviews'
+    | '/root-canal'
     | '/root-canal-treatment'
     | '/services'
     | '/sitemap.xml'
@@ -365,6 +405,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/all-on-4-dental-implants'
+    | '/all-on-4-implants'
     | '/braces'
     | '/cleanings'
     | '/clear-aligners'
@@ -373,16 +414,19 @@ export interface FileRouteTypes {
     | '/dental-crowns'
     | '/dental-fillings'
     | '/dental-implants'
+    | '/dental-implants-bangalore'
     | '/dentures'
     | '/emergency-dentist'
     | '/full-mouth-rehabilitation'
     | '/gum-treatment'
     | '/insurance'
     | '/invisalign'
+    | '/invisalign-bangalore'
     | '/kids-dentist'
     | '/pricing'
     | '/privacy'
     | '/reviews'
+    | '/root-canal'
     | '/root-canal-treatment'
     | '/services'
     | '/sitemap.xml'
@@ -400,6 +444,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/all-on-4-dental-implants'
+    | '/all-on-4-implants'
     | '/blog'
     | '/braces'
     | '/cleanings'
@@ -409,16 +454,19 @@ export interface FileRouteTypes {
     | '/dental-crowns'
     | '/dental-fillings'
     | '/dental-implants'
+    | '/dental-implants-bangalore'
     | '/dentures'
     | '/emergency-dentist'
     | '/full-mouth-rehabilitation'
     | '/gum-treatment'
     | '/insurance'
     | '/invisalign'
+    | '/invisalign-bangalore'
     | '/kids-dentist'
     | '/pricing'
     | '/privacy'
     | '/reviews'
+    | '/root-canal'
     | '/root-canal-treatment'
     | '/services'
     | '/sitemap.xml'
@@ -437,6 +485,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AllOn4DentalImplantsRoute: typeof AllOn4DentalImplantsRoute
+  AllOn4ImplantsRoute: typeof AllOn4ImplantsRoute
   BlogRoute: typeof BlogRouteWithChildren
   BracesRoute: typeof BracesRoute
   CleaningsRoute: typeof CleaningsRoute
@@ -446,16 +495,19 @@ export interface RootRouteChildren {
   DentalCrownsRoute: typeof DentalCrownsRoute
   DentalFillingsRoute: typeof DentalFillingsRoute
   DentalImplantsRoute: typeof DentalImplantsRoute
+  DentalImplantsBangaloreRoute: typeof DentalImplantsBangaloreRoute
   DenturesRoute: typeof DenturesRoute
   EmergencyDentistRoute: typeof EmergencyDentistRoute
   FullMouthRehabilitationRoute: typeof FullMouthRehabilitationRoute
   GumTreatmentRoute: typeof GumTreatmentRoute
   InsuranceRoute: typeof InsuranceRoute
   InvisalignRoute: typeof InvisalignRoute
+  InvisalignBangaloreRoute: typeof InvisalignBangaloreRoute
   KidsDentistRoute: typeof KidsDentistRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   ReviewsRoute: typeof ReviewsRoute
+  RootCanalRoute: typeof RootCanalRoute
   RootCanalTreatmentRoute: typeof RootCanalTreatmentRoute
   ServicesRoute: typeof ServicesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -489,6 +541,13 @@ declare module '@tanstack/react-router' {
       path: '/all-on-4-dental-implants'
       fullPath: '/all-on-4-dental-implants'
       preLoaderRoute: typeof AllOn4DentalImplantsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/all-on-4-implants': {
+      id: '/all-on-4-implants'
+      path: '/all-on-4-implants'
+      fullPath: '/all-on-4-implants'
+      preLoaderRoute: typeof AllOn4ImplantsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog': {
@@ -554,6 +613,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DentalImplantsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dental-implants-bangalore': {
+      id: '/dental-implants-bangalore'
+      path: '/dental-implants-bangalore'
+      fullPath: '/dental-implants-bangalore'
+      preLoaderRoute: typeof DentalImplantsBangaloreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dentures': {
       id: '/dentures'
       path: '/dentures'
@@ -596,6 +662,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InvisalignRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/invisalign-bangalore': {
+      id: '/invisalign-bangalore'
+      path: '/invisalign-bangalore'
+      fullPath: '/invisalign-bangalore'
+      preLoaderRoute: typeof InvisalignBangaloreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/kids-dentist': {
       id: '/kids-dentist'
       path: '/kids-dentist'
@@ -622,6 +695,13 @@ declare module '@tanstack/react-router' {
       path: '/reviews'
       fullPath: '/reviews'
       preLoaderRoute: typeof ReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/root-canal': {
+      id: '/root-canal'
+      path: '/root-canal'
+      fullPath: '/root-canal'
+      preLoaderRoute: typeof RootCanalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/root-canal-treatment': {
@@ -727,6 +807,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AllOn4DentalImplantsRoute: AllOn4DentalImplantsRoute,
+  AllOn4ImplantsRoute: AllOn4ImplantsRoute,
   BlogRoute: BlogRouteWithChildren,
   BracesRoute: BracesRoute,
   CleaningsRoute: CleaningsRoute,
@@ -736,16 +817,19 @@ const rootRouteChildren: RootRouteChildren = {
   DentalCrownsRoute: DentalCrownsRoute,
   DentalFillingsRoute: DentalFillingsRoute,
   DentalImplantsRoute: DentalImplantsRoute,
+  DentalImplantsBangaloreRoute: DentalImplantsBangaloreRoute,
   DenturesRoute: DenturesRoute,
   EmergencyDentistRoute: EmergencyDentistRoute,
   FullMouthRehabilitationRoute: FullMouthRehabilitationRoute,
   GumTreatmentRoute: GumTreatmentRoute,
   InsuranceRoute: InsuranceRoute,
   InvisalignRoute: InvisalignRoute,
+  InvisalignBangaloreRoute: InvisalignBangaloreRoute,
   KidsDentistRoute: KidsDentistRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   ReviewsRoute: ReviewsRoute,
+  RootCanalRoute: RootCanalRoute,
   RootCanalTreatmentRoute: RootCanalTreatmentRoute,
   ServicesRoute: ServicesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
