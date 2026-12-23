@@ -6,7 +6,7 @@ import { providerRef, breadcrumbJsonLd } from "@/lib/business-jsonld";
 export function serviceJsonLd(opts: {
   name: string;
   description: string;
-  /** Path, e.g. "/dental-implants". Made absolute here. */
+  /** Path, e.g. "/dental-implants-bangalore". Made absolute here. */
   url: string;
   faqs: FAQItem[];
   priceFrom?: string;

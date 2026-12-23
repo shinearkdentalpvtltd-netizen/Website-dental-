@@ -150,21 +150,22 @@ export function openingHoursSpecification() {
  * relevant page to match.
  */
 export const SERVICE_AREAS = [
+  // Order matters: the first entries appear in page copy (SEO target areas).
   "RT Nagar",
   "Dinnur",
-  "Kaval Byrasandra",
+  "Hebbal",
   "Ganganagar",
   "Sanjaynagar",
-  "Hebbal",
+  "Sahakara Nagar",
+  "Nagavara",
   "Sultanpalya",
+  "Kaval Byrasandra",
   "HMT Layout",
   "Matadahalli",
   "Cholanayakanahalli",
   "Jayamahal",
   "Dollars Colony",
   "Mekhri Circle",
-  "Sahakara Nagar",
-  "Nagavara",
   "Kempapura",
 ] as const;
 

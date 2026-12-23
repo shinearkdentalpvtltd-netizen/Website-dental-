@@ -18,16 +18,16 @@ const LINKS_PRACTICE = [
 ];
 
 const LINKS_TREATMENTS = [
-  { label: "Root canal treatment", to: "/root-canal-treatment" as const },
+  { label: "Root canal treatment", to: "/root-canal" as const },
   { label: "Braces", to: "/braces" as const },
   { label: "Kids dentist", to: "/kids-dentist" as const },
   { label: "Tooth extraction", to: "/tooth-extraction" as const },
   { label: "Crowns & bridges", to: "/dental-crowns" as const },
   { label: "Cleanings & exams", to: "/cleanings" as const },
   { label: "Clear aligners", to: "/clear-aligners" as const },
-  { label: "Invisalign", to: "/invisalign" as const },
-  { label: "Dental implants", to: "/dental-implants" as const },
-  { label: "All-on-4 implants", to: "/all-on-4-dental-implants" as const },
+  { label: "Invisalign", to: "/invisalign-bangalore" as const },
+  { label: "Dental implants", to: "/dental-implants-bangalore" as const },
+  { label: "All-on-4 implants", to: "/all-on-4-implants" as const },
   { label: "Porcelain veneers", to: "/veneers" as const },
   { label: "Teeth whitening", to: "/teeth-whitening" as const },
   { label: "Tooth-coloured fillings", to: "/dental-fillings" as const },

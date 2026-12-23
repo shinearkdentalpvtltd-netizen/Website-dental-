@@ -5,7 +5,7 @@ import { serviceHead } from "@/lib/service-jsonld";
 const DATA: ServiceDetail = {
   eyebrow: "Including wisdom teeth",
   title: "Tooth Extraction",
-  accent: "& wisdom tooth removal in RT Nagar.",
+  accent: "& wisdom tooth removal in RT Nagar, Bangalore",
   localName: "tooth extraction or wisdom tooth removal",
   intro:
     "When a tooth is too damaged to save, or a wisdom tooth is impacted and causing pain, a careful extraction brings relief. At Shine Ark Dental in RT Nagar we assess with an X-ray first, numb thoroughly, and remove teeth as gently as possible — then talk you through options to replace the gap.",
@@ -44,7 +44,7 @@ export const Route = createFileRoute("/tooth-extraction")({
   head: () =>
     serviceHead({
       path: "/tooth-extraction",
-      title: "Tooth Extraction & Wisdom Tooth Removal in RT Nagar, Bangalore | Shine Ark Dental",
+      title: "Wisdom Tooth Removal & Tooth Extraction in Bangalore | Shine Ark Dental",
       description: "Gentle tooth extraction and wisdom tooth removal in RT Nagar, Bengaluru with X-ray assessment and clear aftercare. Extractions from ₹1,200. Same-day slots for pain.",
       schemaName: "Tooth Extraction",
       faqs: DATA.faqs,

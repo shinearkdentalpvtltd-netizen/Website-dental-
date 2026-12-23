@@ -6,8 +6,9 @@ import { serviceHead } from "@/lib/service-jsonld";
 const DATA: ServiceDetail = {
   image: { src: digitalScanImg, alt: "3D digital intraoral scan at Shine Ark Dental — a comfortable scan without messy moulds, used to plan orthodontic treatment", width: 1200, height: 800 },
   eyebrow: "Orthodontics for teens & adults",
-  title: "Braces",
-  accent: "for straighter teeth in RT Nagar.",
+  title: "Braces Treatment",
+  shortName: "Braces",
+  accent: "in RT Nagar, Bangalore",
   localName: "braces",
   intro:
     "Crowded, gapped or protruding teeth and bite problems can be corrected at any age. At Shine Ark Dental in RT Nagar we offer metal braces, tooth-coloured ceramic braces and clear aligners, and help you choose the option that fits your teeth, budget and lifestyle.",
@@ -46,8 +47,8 @@ export const Route = createFileRoute("/braces")({
   head: () =>
     serviceHead({
       path: "/braces",
-      title: "Braces in RT Nagar, Bangalore | Metal, Ceramic & Clear – Shine Ark Dental",
-      description: "Braces for teens and adults in RT Nagar, Bengaluru — metal, ceramic and clear aligners with no-cost EMI. Braces from ₹30,000. Book an orthodontic consultation.",
+      title: "Braces Treatment in Bangalore | Braces Cost from ₹30,000 – Shine Ark Dental",
+      description: "Braces treatment in Bangalore for teens and adults at our RT Nagar clinic — metal, ceramic and clear aligners with no-cost EMI. Braces from ₹30,000. Book an orthodontic consultation.",
       schemaName: "Orthodontic Braces",
       faqs: DATA.faqs,
       priceFrom: "30000",

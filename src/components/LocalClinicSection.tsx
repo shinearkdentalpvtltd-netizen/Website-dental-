@@ -32,9 +32,15 @@ export function LocalClinicSection({ service }: { service?: string }) {
         <SectionHeader
           eyebrow="Find us"
           title={heading}
-          description={`Shine Ark Dental is on Dinnur Main Road, RT Nagar, Bengaluru ${NAP.postalCode} — easy to reach from ${areas
-            .slice(0, 6)
-            .join(", ")} and nearby areas of North Bengaluru.`}
+          description={
+            service
+              ? `Shine Ark Dental is on Dinnur Main Road, RT Nagar, Bangalore ${NAP.postalCode}. Patients come to us for ${service} from ${areas
+                  .slice(0, 7)
+                  .join(", ")} and across North Bengaluru.`
+              : `Shine Ark Dental is on Dinnur Main Road, RT Nagar, Bengaluru ${NAP.postalCode} — easy to reach from ${areas
+                  .slice(0, 7)
+                  .join(", ")} and nearby areas of North Bengaluru.`
+          }
         />
 
         <div className="mt-12 grid lg:grid-cols-2 gap-6 items-stretch">

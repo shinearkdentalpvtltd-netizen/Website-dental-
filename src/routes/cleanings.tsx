@@ -42,11 +42,11 @@ const DATA = {
 export const Route = createFileRoute("/cleanings")({
   head: () => ({
     meta: [
-      { title: "Dental Cleaning & Exam in RT Nagar from ₹1,500 | Shine Ark Dental" },
+      { title: "Teeth Cleaning in Bangalore | Dental Cleaning from ₹1,500 in RT Nagar – Shine Ark Dental" },
       { name: "description", content: "Gentle 45-60 min dental cleanings in RT Nagar, Bengaluru using Guided Biofilm Therapy (GBT). Same hygienist every visit, no upselling. From ₹1,500." },
       { name: "keywords", content: "dental cleaning RT Nagar, teeth cleaning Bengaluru, dental hygienist RT Nagar, dental exam Bangalore, Guided Biofilm Therapy, GBT, AirFlow, prophy, professional cleaning Bengaluru, deep cleaning dentist RT Nagar" },
-      { property: "og:title", content: "Dental Cleaning & Exam in RT Nagar from ₹1,500 | Shine Ark Dental" },
-      { property: "og:description", content: "Unhurried, thorough cleanings that actually feel good." },
+      { property: "og:title", content: "Teeth Cleaning in Bangalore | Dental Cleaning from ₹1,500 in RT Nagar – Shine Ark Dental" },
+      { property: "og:description", content: "Gentle 45-60 min dental cleanings in RT Nagar, Bengaluru using Guided Biofilm Therapy (GBT). Same hygienist every visit, no upselling. From ₹1,500." },
       { property: "og:url", content: absoluteUrl("/cleanings") },
     ],
     links: [{ rel: "canonical", href: absoluteUrl("/cleanings") }],

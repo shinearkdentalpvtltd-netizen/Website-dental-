@@ -39,6 +39,17 @@ async function buildVercelOutput() {
         status: 308,
         headers: { Location: "https://www.shinearkdental.com/$1" },
       },
+      // Pages moved to keyword URLs (SEO plan, Dec 2026). 301 keeps rankings.
+      ...[
+        ["/invisalign", "/invisalign-bangalore"],
+        ["/dental-implants", "/dental-implants-bangalore"],
+        ["/all-on-4-dental-implants", "/all-on-4-implants"],
+        ["/root-canal-treatment", "/root-canal"],
+      ].map(([from, to]) => ({
+        src: `${from}/?`,
+        status: 301,
+        headers: { Location: to },
+      })),
       {
         handle: "filesystem",
       },

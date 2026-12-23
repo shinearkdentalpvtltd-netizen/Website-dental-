@@ -42,7 +42,7 @@ export const Route = createFileRoute("/dentures")({
   head: () =>
     serviceHead({
       path: "/dentures",
-      title: "Dentures in RT Nagar, Bangalore | Complete, Partial & Implant Dentures – Shine Ark Dental",
+      title: "Dentures in Bangalore | Complete, Partial & Implant Dentures Cost – Shine Ark Dental",
       description: "Complete dentures, partial and flexible dentures, and implant-supported dentures in RT Nagar, Bengaluru. Wax try-in before the final fit and follow-up adjustments.",
       schemaName: "Dentures",
       faqs: DATA.faqs,

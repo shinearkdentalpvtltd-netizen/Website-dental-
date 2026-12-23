@@ -82,10 +82,10 @@ const STEPS = [
 export const Route = createFileRoute("/emergency-dentist")({
   head: () => ({
     meta: [
-      { title: "Emergency Dentist in RT Nagar, Bengaluru | Shine Ark Dental" },
+      { title: "Emergency Dentist in RT Nagar, Bangalore | Same-Day Dental Care – Shine Ark Dental" },
       { name: "description", content: "Same-day emergency dental care in RT Nagar, Bengaluru for tooth pain, broken teeth, swelling, abscesses, lost crowns, and urgent dental problems." },
       { name: "keywords", content: "emergency dentist RT Nagar, emergency dentist Bengaluru, same-day dentist Bangalore, tooth pain treatment Bengaluru, broken tooth RT Nagar" },
-      { property: "og:title", content: "Emergency Dentist in RT Nagar, Bengaluru | Shine Ark Dental" },
+      { property: "og:title", content: "Emergency Dentist in RT Nagar, Bangalore | Same-Day Dental Care – Shine Ark Dental" },
       { property: "og:description", content: "Same-day emergency dental care in RT Nagar, Bengaluru for tooth pain, broken teeth, swelling, abscesses, lost crowns, and urgent dental problems." },
       { property: "og:url", content: absoluteUrl("/emergency-dentist") },
       { property: "og:type", content: "website" },
@@ -149,7 +149,7 @@ function EmergencyPage() {
         <div className="relative max-w-5xl mx-auto px-5 py-20 lg:py-28 text-center">
           <span className="badge-pill mx-auto"><AlertCircle className="w-3 h-3" /> Same-day emergency care</span>
           <h1 className="font-display mt-5 text-5xl lg:text-6xl font-bold tracking-tight" style={{ lineHeight: "1.05" }}>
-            Emergency dental care, <span className="italic font-normal text-gradient">same-day relief.</span>
+            Emergency dentist in RT Nagar, <span className="italic font-normal text-gradient">same-day relief.</span>
           </h1>
           <p className="mt-5 text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed">
             Dealing with a broken tooth, a lost crown, or agonizing throbbing nerve pain? We hold triage slots open daily in our RT Nagar, Bengaluru clinic specifically to resolve pain immediately.

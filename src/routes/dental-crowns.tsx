@@ -43,7 +43,7 @@ export const Route = createFileRoute("/dental-crowns")({
   head: () =>
     serviceHead({
       path: "/dental-crowns",
-      title: "Dental Crowns & Bridges in RT Nagar, Bangalore | Zirconia Caps – Shine Ark Dental",
+      title: "Dental Crowns & Bridges in Bangalore | Crown Cost from ₹6,000 – Shine Ark Dental",
       description: "Dental crowns and bridges in RT Nagar, Bengaluru — metal-ceramic, zirconia and all-ceramic caps, shade-matched. Crowns from ₹6,000. Book a consultation.",
       schemaName: "Dental Crowns and Bridges",
       faqs: DATA.faqs,

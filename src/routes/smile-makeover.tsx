@@ -5,7 +5,7 @@ import { serviceHead } from "@/lib/service-jsonld";
 const DATA: ServiceDetail = {
   eyebrow: "Designed around your face",
   title: "Smile Makeover",
-  accent: "in RT Nagar, from subtle to striking.",
+  accent: "in RT Nagar, Bangalore",
   localName: "a smile makeover",
   intro:
     "Stained, chipped, gapped, uneven or crooked teeth can make you hide your smile. A smile makeover combines cosmetic treatments — whitening, composite bonding, veneers, crowns, gum contouring and aligners — into one plan designed around your face. At Shine Ark Dental in RT Nagar we show you a preview of the planned result before any tooth is touched.",
@@ -43,7 +43,7 @@ export const Route = createFileRoute("/smile-makeover")({
   head: () =>
     serviceHead({
       path: "/smile-makeover",
-      title: "Smile Makeover in RT Nagar, Bangalore | Smile Design, Bonding & Veneers – Shine Ark Dental",
+      title: "Smile Makeover in Bangalore | Smile Design Dentist in RT Nagar – Shine Ark Dental",
       description: "Smile makeover and smile design in RT Nagar, Bengaluru — whitening, composite bonding, veneers and aligners planned around your face. Preview before treatment. Bonding from ₹3,000.",
       schemaName: "Smile Makeover",
       faqs: DATA.faqs,
