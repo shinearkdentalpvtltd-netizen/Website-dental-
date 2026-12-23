@@ -61,7 +61,7 @@ export const Route = createFileRoute("/")({
             { "@type": "Question", name: "How much will my first visit cost?", acceptedAnswer: { "@type": "Answer", text: "A new patient consultation is ₹500, including a full examination, digital X-rays as needed, and a written treatment plan. You will know the cost of any recommended treatment before we begin." } },
             { "@type": "Question", name: "I'm anxious about the dentist. What can you do?", acceptedAnswer: { "@type": "Answer", text: "We offer noise-cancelling headphones, weighted blankets, dimmable lights, longer appointment slots, and nitrous oxide for procedures. Tell us how you're feeling — we'll go at your pace." } },
             { "@type": "Question", name: "Do you see kids?", acceptedAnswer: { "@type": "Answer", text: "Yes — from age 2 onward. We have a kid-friendly hygienist, parent-in-room policy, and dedicated pediatric appointment slots." } },
-            { "@type": "Question", name: "What if I have a dental emergency?", acceptedAnswer: { "@type": "Answer", text: "Call us first. We hold same-day slots every day for emergencies. After hours, our team rotates an on-call line for triage." } },
+            { "@type": "Question", name: "What if I have a dental emergency?", acceptedAnswer: { "@type": "Answer", text: "Call us first. We hold same-day slots for emergencies during clinic hours. Outside hours, call or WhatsApp and we'll arrange the earliest possible appointment." } },
           ],
         }),
       },
@@ -484,7 +484,7 @@ function FAQSection() {
     { q: "How much will my first visit cost?", a: "A new patient consultation is ₹500, including a full examination, digital X-rays as needed, and a written treatment plan. You will know the cost of any recommended treatment before we begin." },
     { q: "I'm anxious about the dentist. What can you do?", a: "A lot. We offer noise-cancelling headphones, weighted blankets, dimmable lights, longer appointment slots, and nitrous oxide ('happy gas') for procedures. Just tell us how you're feeling — we'll go at your pace." },
     { q: "Do you see kids?", a: "Yes — from age 2 onward. We have a kid-friendly hygienist, parent-in-room policy, and dedicated pediatric appointment slots." },
-    { q: "What if I have a dental emergency?", a: `Call us first — ${NAP.phoneDisplay}. We hold same-day slots every day for emergencies. After hours, our team rotates an on-call line for triage.` },
+    { q: "What if I have a dental emergency?", a: `Call us first — ${NAP.phoneDisplay}. We hold same-day slots for emergencies during clinic hours. Outside hours, call or WhatsApp and we'll arrange the earliest possible appointment.` },
     { q: "How do I get there?", a: `We're on Dinnur Main Road in ${NAP.city}, opposite Nandini Mother Dairy — a short auto ride from Mekhri Circle, with two-wheeler and car parking available at the building.` },
   ];
   const { data: cmsFaqs } = useCmsFaqs();
@@ -638,7 +638,7 @@ function SafetyAndCredentials() {
           {[
             { k: "0", v: "Surprise bills, ever" },
             { k: "100%", v: "Insurance verified upfront" },
-            { k: "24/7", v: "Emergency on-call line" },
+            { k: "7", v: "Days a week open, incl. Sunday evening" },
           ].map((s) => (
             <div key={s.v} className="rounded-2xl border border-border/60 bg-secondary/40 px-6 py-5 flex items-center gap-4">
               <p className="font-display text-3xl font-bold text-primary tracking-tight">{s.k}</p>

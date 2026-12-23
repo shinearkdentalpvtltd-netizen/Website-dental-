@@ -23,6 +23,10 @@ import { Route as DentalCrownsRouteImport } from './routes/dental-crowns'
 import { Route as DentalFillingsRouteImport } from './routes/dental-fillings'
 import { Route as DentalImplantsRouteImport } from './routes/dental-implants'
 import { Route as DentalImplantsBangaloreRouteImport } from './routes/dental-implants-bangalore'
+import { Route as DentistDinnurRouteImport } from './routes/dentist-dinnur'
+import { Route as DentistGanganagarRouteImport } from './routes/dentist-ganganagar'
+import { Route as DentistHebbalRouteImport } from './routes/dentist-hebbal'
+import { Route as DentistSanjaynagarRouteImport } from './routes/dentist-sanjaynagar'
 import { Route as DenturesRouteImport } from './routes/dentures'
 import { Route as EmergencyDentistRouteImport } from './routes/emergency-dentist'
 import { Route as FullMouthRehabilitationRouteImport } from './routes/full-mouth-rehabilitation'
@@ -116,6 +120,26 @@ const DentalImplantsRoute = DentalImplantsRouteImport.update({
 const DentalImplantsBangaloreRoute = DentalImplantsBangaloreRouteImport.update({
   id: '/dental-implants-bangalore',
   path: '/dental-implants-bangalore',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DentistDinnurRoute = DentistDinnurRouteImport.update({
+  id: '/dentist-dinnur',
+  path: '/dentist-dinnur',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DentistGanganagarRoute = DentistGanganagarRouteImport.update({
+  id: '/dentist-ganganagar',
+  path: '/dentist-ganganagar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DentistHebbalRoute = DentistHebbalRouteImport.update({
+  id: '/dentist-hebbal',
+  path: '/dentist-hebbal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DentistSanjaynagarRoute = DentistSanjaynagarRouteImport.update({
+  id: '/dentist-sanjaynagar',
+  path: '/dentist-sanjaynagar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DenturesRoute = DenturesRouteImport.update({
@@ -254,6 +278,10 @@ export interface FileRoutesByFullPath {
   '/dental-fillings': typeof DentalFillingsRoute
   '/dental-implants': typeof DentalImplantsRoute
   '/dental-implants-bangalore': typeof DentalImplantsBangaloreRoute
+  '/dentist-dinnur': typeof DentistDinnurRoute
+  '/dentist-ganganagar': typeof DentistGanganagarRoute
+  '/dentist-hebbal': typeof DentistHebbalRoute
+  '/dentist-sanjaynagar': typeof DentistSanjaynagarRoute
   '/dentures': typeof DenturesRoute
   '/emergency-dentist': typeof EmergencyDentistRoute
   '/full-mouth-rehabilitation': typeof FullMouthRehabilitationRoute
@@ -293,6 +321,10 @@ export interface FileRoutesByTo {
   '/dental-fillings': typeof DentalFillingsRoute
   '/dental-implants': typeof DentalImplantsRoute
   '/dental-implants-bangalore': typeof DentalImplantsBangaloreRoute
+  '/dentist-dinnur': typeof DentistDinnurRoute
+  '/dentist-ganganagar': typeof DentistGanganagarRoute
+  '/dentist-hebbal': typeof DentistHebbalRoute
+  '/dentist-sanjaynagar': typeof DentistSanjaynagarRoute
   '/dentures': typeof DenturesRoute
   '/emergency-dentist': typeof EmergencyDentistRoute
   '/full-mouth-rehabilitation': typeof FullMouthRehabilitationRoute
@@ -334,6 +366,10 @@ export interface FileRoutesById {
   '/dental-fillings': typeof DentalFillingsRoute
   '/dental-implants': typeof DentalImplantsRoute
   '/dental-implants-bangalore': typeof DentalImplantsBangaloreRoute
+  '/dentist-dinnur': typeof DentistDinnurRoute
+  '/dentist-ganganagar': typeof DentistGanganagarRoute
+  '/dentist-hebbal': typeof DentistHebbalRoute
+  '/dentist-sanjaynagar': typeof DentistSanjaynagarRoute
   '/dentures': typeof DenturesRoute
   '/emergency-dentist': typeof EmergencyDentistRoute
   '/full-mouth-rehabilitation': typeof FullMouthRehabilitationRoute
@@ -376,6 +412,10 @@ export interface FileRouteTypes {
     | '/dental-fillings'
     | '/dental-implants'
     | '/dental-implants-bangalore'
+    | '/dentist-dinnur'
+    | '/dentist-ganganagar'
+    | '/dentist-hebbal'
+    | '/dentist-sanjaynagar'
     | '/dentures'
     | '/emergency-dentist'
     | '/full-mouth-rehabilitation'
@@ -415,6 +455,10 @@ export interface FileRouteTypes {
     | '/dental-fillings'
     | '/dental-implants'
     | '/dental-implants-bangalore'
+    | '/dentist-dinnur'
+    | '/dentist-ganganagar'
+    | '/dentist-hebbal'
+    | '/dentist-sanjaynagar'
     | '/dentures'
     | '/emergency-dentist'
     | '/full-mouth-rehabilitation'
@@ -455,6 +499,10 @@ export interface FileRouteTypes {
     | '/dental-fillings'
     | '/dental-implants'
     | '/dental-implants-bangalore'
+    | '/dentist-dinnur'
+    | '/dentist-ganganagar'
+    | '/dentist-hebbal'
+    | '/dentist-sanjaynagar'
     | '/dentures'
     | '/emergency-dentist'
     | '/full-mouth-rehabilitation'
@@ -496,6 +544,10 @@ export interface RootRouteChildren {
   DentalFillingsRoute: typeof DentalFillingsRoute
   DentalImplantsRoute: typeof DentalImplantsRoute
   DentalImplantsBangaloreRoute: typeof DentalImplantsBangaloreRoute
+  DentistDinnurRoute: typeof DentistDinnurRoute
+  DentistGanganagarRoute: typeof DentistGanganagarRoute
+  DentistHebbalRoute: typeof DentistHebbalRoute
+  DentistSanjaynagarRoute: typeof DentistSanjaynagarRoute
   DenturesRoute: typeof DenturesRoute
   EmergencyDentistRoute: typeof EmergencyDentistRoute
   FullMouthRehabilitationRoute: typeof FullMouthRehabilitationRoute
@@ -618,6 +670,34 @@ declare module '@tanstack/react-router' {
       path: '/dental-implants-bangalore'
       fullPath: '/dental-implants-bangalore'
       preLoaderRoute: typeof DentalImplantsBangaloreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dentist-dinnur': {
+      id: '/dentist-dinnur'
+      path: '/dentist-dinnur'
+      fullPath: '/dentist-dinnur'
+      preLoaderRoute: typeof DentistDinnurRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dentist-ganganagar': {
+      id: '/dentist-ganganagar'
+      path: '/dentist-ganganagar'
+      fullPath: '/dentist-ganganagar'
+      preLoaderRoute: typeof DentistGanganagarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dentist-hebbal': {
+      id: '/dentist-hebbal'
+      path: '/dentist-hebbal'
+      fullPath: '/dentist-hebbal'
+      preLoaderRoute: typeof DentistHebbalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dentist-sanjaynagar': {
+      id: '/dentist-sanjaynagar'
+      path: '/dentist-sanjaynagar'
+      fullPath: '/dentist-sanjaynagar'
+      preLoaderRoute: typeof DentistSanjaynagarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dentures': {
@@ -818,6 +898,10 @@ const rootRouteChildren: RootRouteChildren = {
   DentalFillingsRoute: DentalFillingsRoute,
   DentalImplantsRoute: DentalImplantsRoute,
   DentalImplantsBangaloreRoute: DentalImplantsBangaloreRoute,
+  DentistDinnurRoute: DentistDinnurRoute,
+  DentistGanganagarRoute: DentistGanganagarRoute,
+  DentistHebbalRoute: DentistHebbalRoute,
+  DentistSanjaynagarRoute: DentistSanjaynagarRoute,
   DenturesRoute: DenturesRoute,
   EmergencyDentistRoute: EmergencyDentistRoute,
   FullMouthRehabilitationRoute: FullMouthRehabilitationRoute,
