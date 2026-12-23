@@ -32,6 +32,9 @@ const DATA: ServiceDetail = {
     "Post-treatment review",
     "Written estimate for the crown, if needed",
   ],
+  related: [
+    { label: "Root canal cost in Bangalore", to: "/blog/root-canal-cost-bangalore" },
+  ],
   faqs: [
     { q: "How much does a root canal cost in RT Nagar?", a: "At Shine Ark Dental a root canal starts from ₹4,500 for a front tooth and from ₹7,000 for a molar. A crown, if needed, is extra — from ₹6,000 for metal-ceramic and ₹12,000 for zirconia. You receive a written estimate after the X-ray." },
     { q: "Is root canal treatment painful?", a: "With modern anaesthesia, most patients feel pressure but not pain. The toothache you came in with usually goes away after the first visit. Mild soreness for 2–3 days is normal and settles with the medicine we prescribe." },

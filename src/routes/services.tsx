@@ -117,7 +117,7 @@ const TIERS: Tier[] = [
   { id: "sedation", tier: "Tier 13", icon: Wind, title: "Sedation Dentistry", tagline: "However calm you need to be.",
     services: ["Nitrous oxide (laughing gas)", "Oral conscious sedation", "IV sedation", "General anesthesia (hospital referral)", "Anxiety-management protocols"] },
   { id: "emergency", tier: "Tier 14", icon: Siren, title: "Emergency Services", tagline: "We're here when it hurts.",
-    services: ["24/7 emergency consultations", "Trauma management", "Avulsed-tooth replantation", "Broken or lost crown re-cementation", "Dry-socket treatment", "Post-op bleeding control", "Swollen-gum drainage (I&D)", "Same-day pain relief", "Emergency night guards"] },
+    services: ["Same-day emergency consultations", "Trauma management", "Avulsed-tooth replantation", "Broken or lost crown re-cementation", "Dry-socket treatment", "Post-op bleeding control", "Swollen-gum drainage (I&D)", "Same-day pain relief", "Emergency night guards"] },
   { id: "special-needs", tier: "Tier 15", icon: Accessibility, title: "Geriatric & Special-Needs Dentistry", tagline: "Care that meets you where you are.",
     services: ["Wheelchair-accessible operatories", "Denture care for seniors", "Dementia-friendly visits", "Mobility-assisted appointments", "Caregiver coordination"] },
   { id: "concierge", tier: "Tier 16", icon: Plane, title: "Dental Tourism & Concierge", tagline: "For patients travelling in.",

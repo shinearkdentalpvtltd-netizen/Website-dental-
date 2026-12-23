@@ -8,8 +8,9 @@ import { FAQ } from "@/components/FAQ";
 import { NAP, TEL_HREF, absoluteUrl } from "@/lib/site-config";
 import { BUSINESS_ID, POSTAL_ADDRESS } from "@/lib/business-jsonld";
 
-const TRIAGE_PHONE_DISPLAY = "(415) 555-0199";
-const TRIAGE_TEL_HREF = "tel:+14155550199";
+/** Emergency calls go to the clinic's main number. */
+const TRIAGE_PHONE_DISPLAY = NAP.phoneDisplay;
+const TRIAGE_TEL_HREF = TEL_HREF;
 
 const SYMPTOMS = [
   {
@@ -75,7 +76,7 @@ const FAQ_ITEMS = [
 
 const STEPS = [
   { icon: AlertCircle, title: "Stay calm, call us first", description: `Call ${NAP.phoneDisplay}. We'll triage in under a minute and tell you exactly what to do next.` },
-  { icon: Clock, title: "Same-day appointment", description: "During open hours we see emergencies within 90 minutes. Outside hours, our on-call dentist responds within 30 minutes." },
+  { icon: Clock, title: "Same-day appointment", description: "During open hours we fit emergencies in the same day. Outside hours, call or WhatsApp and we'll arrange the earliest possible slot, including during the afternoon break and on Sunday." },
   { icon: CheckCircle2, title: "Pain relief first", description: "Our priority is getting you out of pain at this visit. Definitive treatment can be scheduled afterwards." },
 ];
 
@@ -160,7 +161,7 @@ function EmergencyPage() {
               className="inline-flex items-center gap-2 rounded-xl px-8 py-5 text-base font-semibold text-primary-foreground hover:opacity-95 transition active:scale-[0.97]"
               style={{ background: "var(--gradient-primary)", boxShadow: "var(--shadow-elevated)" }}
             >
-              <Phone className="w-5 h-5" /> Call Triage: {TRIAGE_PHONE_DISPLAY}
+              <Phone className="w-5 h-5" /> Call now: {TRIAGE_PHONE_DISPLAY}
             </a>
             <Link
               to="/contact"
@@ -273,7 +274,7 @@ function EmergencyPage() {
               href={TRIAGE_TEL_HREF}
               className="mt-2 w-full inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold border border-border bg-background hover:bg-secondary/40 transition"
             >
-              <Phone className="w-4 h-4" /> Triage: {TRIAGE_PHONE_DISPLAY}
+              <Phone className="w-4 h-4" /> Call: {TRIAGE_PHONE_DISPLAY}
             </a>
           </aside>
         </div>

@@ -31,6 +31,9 @@ const DATA = {
     "Custom take-home top-up trays",
     "30-day touch-up promise",
   ],
+  related: [
+    { label: "Teeth whitening cost in Bangalore", to: "/blog/teeth-whitening-cost-bangalore" },
+  ],
   faqs: [
     { q: "How long does it last?", a: "1-3 years on average. Coffee, tea, red wine and smoking will shorten that — but your take-home kit lets you top up whenever needed." },
     { q: "Does it hurt?", a: "Our protocol uses pre- and post-treatment desensitizing gels. About 80% of patients report zero sensitivity. Mild zing for 24 hrs is the most common side effect." },

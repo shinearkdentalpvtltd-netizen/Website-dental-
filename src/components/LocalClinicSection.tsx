@@ -1,4 +1,5 @@
 import { MapPin, Phone, Clock, Navigation, MessageCircle, Star, Instagram } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { SectionHeader } from "@/components/SectionHeader";
 import {
   NAP,
@@ -21,6 +22,14 @@ import {
  *
  * `service` adapts the heading on treatment pages, e.g. "root canal treatment".
  */
+/** Areas with their own landing page. */
+const AREA_PAGES: Partial<Record<string, "/dentist-hebbal" | "/dentist-dinnur" | "/dentist-ganganagar" | "/dentist-sanjaynagar">> = {
+  Hebbal: "/dentist-hebbal",
+  Dinnur: "/dentist-dinnur",
+  Ganganagar: "/dentist-ganganagar",
+  Sanjaynagar: "/dentist-sanjaynagar",
+};
+
 export function LocalClinicSection({ service }: { service?: string }) {
   const heading = service
     ? `Looking for ${service} in RT Nagar?`
@@ -129,11 +138,20 @@ export function LocalClinicSection({ service }: { service?: string }) {
                 Patients visit us from
               </h3>
               <ul className="mt-3 flex flex-wrap gap-2">
-                {SERVICE_AREAS.map((a) => (
-                  <li key={a} className="text-xs font-medium text-muted-foreground bg-secondary px-3 py-1.5 rounded-full">
-                    {a}
-                  </li>
-                ))}
+                {SERVICE_AREAS.map((a) => {
+                  const page = AREA_PAGES[a];
+                  return (
+                    <li key={a} className="text-xs font-medium text-muted-foreground bg-secondary px-3 py-1.5 rounded-full">
+                      {page ? (
+                        <Link to={page} className="text-primary hover:underline">
+                          Dentist near {a}
+                        </Link>
+                      ) : (
+                        a
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>

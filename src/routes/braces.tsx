@@ -34,6 +34,9 @@ const DATA: ServiceDetail = {
     "Removal and polishing",
     "Retainers at the end of treatment",
   ],
+  related: [
+    { label: "Braces cost in Bangalore", to: "/blog/braces-cost-bangalore" },
+  ],
   faqs: [
     { q: "What is the cost of braces in RT Nagar, Bangalore?", a: "Metal braces at Shine Ark Dental start from ₹30,000. Ceramic braces cost more, and clear aligners start from ₹90,000. The final fee depends on how complex your case is — we give you a written estimate at the consultation." },
     { q: "What is the right age for braces?", a: "An orthodontic check around age 7–8 helps spot problems early, and most children start braces between 11 and 14. Adults can have braces at any age as long as the gums are healthy." },
